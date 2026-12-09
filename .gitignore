@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# CMSC471 Assignment 3 - Project-specific
+# ==========================================
+
+# Raw datasets and intermediate processing files
+data/raw/
+data/intermediate/
+*.zip
+
+# Trained machine learning model artifacts
+models/
+*.pkl
+*.joblib
+
+# Local VS Code settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Node.js dependencies (if needed later)
+node_modules/
