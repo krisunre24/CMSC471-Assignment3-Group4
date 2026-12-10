@@ -383,3 +383,363 @@ as simulated purchasing costs, rather than model predictions.
 
 The final model selection and visualization integration
 remain pending completion of the remaining experiments.
+
+
+---
+
+## Experiment A3: XGBoost — Configuration A
+
+### Objective
+
+Experiment A3 evaluates whether gradient-boosted decision
+trees can improve player market valuation estimation relative
+to the Linear Regression model evaluated in Experiment A1.
+
+XGBoost can represent nonlinear relationships and interactions
+between player attributes, including age, overall ability,
+potential, technical skills, and league context.
+
+### Experimental Configuration
+
+A3 uses the same prepared Configuration A dataset, player
+identities, target valuations, input features, training
+assignments, testing assignments, and cross-validation folds
+as A1.
+
+| Experimental setting | Value |
+|---|---|
+| Model | XGBoost Regressor |
+| Configuration | A: FC26 attributes only |
+| Total players | 9,086 |
+| Training players | 7,268 |
+| Held-out players | 1,818 |
+| Numerical features | 43 |
+| Categorical features | 4 |
+| Total raw features | 47 |
+| Cross-validation folds | 5 |
+| Random seed | 42 |
+| Numerical standardization | No |
+| Target transformations | Raw and log1p |
+| Selection metric | Pooled training CV MAE |
+| Baseline | Training median valuation |
+
+All preprocessing is fitted within the relevant training
+partition. Held-out players are excluded from model fitting
+and target transformation selection.
+
+### Model Hyperparameters
+
+| Hyperparameter | Value |
+|---|---|
+| n_estimators | 300 |
+| max_depth | 4 |
+| learning_rate | 0.05 |
+| subsample | 0.8 |
+| colsample_bytree | 0.8 |
+| min_child_weight | 5 |
+| reg_alpha | 0.0 |
+| reg_lambda | 1.0 |
+| objective | reg:squarederror |
+| tree_method | hist |
+| random_state | 42 |
+| n_jobs | 4 |
+| verbosity | 0 |
+
+These fixed hyperparameters were selected before training
+as a moderately conservative initial configuration.
+
+An extensive hyperparameter search was intentionally not
+performed because the primary project objective is an
+interactive educational visualization rather than maximizing
+predictive performance alone.
+
+### Target Transformation Comparison
+
+Both target transformations were evaluated using the same
+five predetermined training cross-validation folds.
+
+All reported MAE and RMSE values are expressed in euros.
+R² is dimensionless.
+
+| Target transformation | Pooled CV MAE | Pooled CV RMSE | Pooled CV R² |
+|---|---:|---:|---:|
+| Raw | €1,493,199.69 | €3,656,114.29 | 0.8873 |
+| Log1p | €1,411,014.30 | €3,842,994.04 | 0.8755 |
+
+The logarithmic target transformation was selected because
+it achieved the lowest pooled training CV MAE, consistent
+with the predetermined model selection methodology.
+
+Compared with the raw target, log1p reduced MAE by
+approximately 5.50%, but increased RMSE by approximately
+5.11%. The raw transformation also achieved a higher R².
+
+This demonstrates that the preferred target transformation
+depends on the evaluation objective. Log1p was not superior
+under every evaluation metric.
+
+### Held-Out Evaluation
+
+The selected XGBoost configuration was fitted on all 7,268
+training players and evaluated on the 1,818 held-out players.
+
+| Metric | Median baseline | XGBoost A3 |
+|---|---:|---:|
+| MAE | €3,835,376.79 | €1,293,704.25 |
+| RMSE | €11,611,287.78 | €4,037,700.50 |
+| R² | -0.0856 | 0.8687 |
+
+Additional results:
+
+- MAE improvement over median baseline: 66.27%.
+- Median absolute error: €307,455.41.
+- Negative held-out predictions clipped: 0.
+- Total exported predictions: 9,086.
+
+The selected model achieved reasonably consistent
+cross-validation and held-out performance.
+
+Pooled cross-validation R² was 0.8755, compared with
+held-out R² of 0.8687. These aggregate results do not
+indicate an obvious severe generalization gap, but they
+do not establish the absence of overfitting or selection
+bias.
+
+### Comparison with Linear Regression A1
+
+A1 and A3 were evaluated using identical player populations,
+target valuations, raw feature columns, split assignments,
+and baseline metrics.
+
+Numerical standardization was applied to Linear Regression
+but was not required for the tree-based XGBoost model.
+
+| Metric | Linear Regression A1 | XGBoost A3 |
+|---|---:|---:|
+| Selected transformation | Log1p | Log1p |
+| Pooled CV MAE | €1,672,103.60 | €1,411,014.30 |
+| Pooled CV RMSE | €5,227,977.09 | €3,842,994.04 |
+| Pooled CV R² | 0.7696 | 0.8755 |
+| Held-out MAE | €1,488,100.20 | €1,293,704.25 |
+| Held-out RMSE | €5,407,798.38 | €4,037,700.50 |
+| Held-out R² | 0.7645 | 0.8687 |
+| Median absolute error | €349,318.12 | €307,455.41 |
+| MAE improvement over baseline | 61.20% | 66.27% |
+
+Relative to Linear Regression, XGBoost achieved:
+
+- Approximately 15.61% lower pooled CV MAE.
+- Approximately 26.49% lower pooled CV RMSE.
+- Approximately 13.06% lower held-out MAE.
+- Approximately 25.34% lower held-out RMSE.
+- Approximately 11.98% lower median absolute error.
+- An increase of approximately 0.1042 in held-out R².
+
+XGBoost is the strongest model among A1 and A3 under the
+predetermined primary selection metric. Final model
+selection remains pending the remaining experiments.
+
+### Individual Player Comparison
+
+The held-out predictions from A1 and A3 were joined using
+both Transfermarkt and FC26 player identifiers.
+
+| Comparison outcome | Players | Percentage |
+|---|---:|---:|
+| XGBoost smaller absolute error | 1,039 | 57.15% |
+| Linear Regression smaller absolute error | 779 | 42.85% |
+| Identical absolute errors | 0 | 0.00% |
+| Total | 1,818 | 100.00% |
+
+Although XGBoost improves aggregate performance, Linear
+Regression remains more accurate for a substantial portion
+of individual players.
+
+Aggregate model superiority does not imply superior
+predictions for every player.
+
+### Performance by Market Valuation Range
+
+Held-out players were grouped using their listed market
+valuations to examine differences in prediction reliability.
+
+| Valuation range | Players | A1 MAE | A3 MAE | A3 mean signed error |
+|---|---:|---:|---:|---:|
+| Under €500K | 554 | €185,450.06 | €139,984.23 | +€100,155.00 |
+| €500K–1M | 326 | €319,584.70 | €266,046.38 | +€109,466.51 |
+| €1M–5M | 593 | €845,936.45 | €875,858.69 | -€173,012.81 |
+| €5M–10M | 154 | €2,401,907.11 | €2,245,648.42 | -€521,116.19 |
+| €10M–25M | 120 | €5,282,562.37 | €4,175,015.25 | -€1,718,245.74 |
+| €25M–50M | 53 | €9,390,166.05 | €7,712,471.25 | -€4,661,011.33 |
+| €50M+ | 18 | €27,517,884.50 | €22,927,504.00 | -€20,489,101.33 |
+
+Signed error is calculated as predicted market valuation
+minus listed market valuation.
+
+Positive values indicate average overestimation, while
+negative values indicate average underestimation.
+
+XGBoost achieved lower MAE in six of the seven valuation
+ranges. Linear Regression performed slightly better in
+the €1M–5M range.
+
+XGBoost tended to overestimate lower-valued players and
+underestimate higher-valued players.
+
+The highest valuation range contains only 18 held-out
+players, limiting the strength of conclusions about that
+subgroup.
+
+These diagnostics describe observed held-out performance
+and were not used to modify model hyperparameters or
+target transformation selection.
+
+### Prediction Exports
+
+Generated files:
+
+- data/intermediate/model_results/a3_results.json
+- data/intermediate/model_results/a3_predictions.csv
+
+The prediction table contains 9,086 rows and seven columns:
+
+- player_id
+- fc26_player_id
+- market_value_in_eur
+- predicted_market_value_eur
+- valuation_gap_eur
+- absolute_error_eur
+- prediction_source
+
+Prediction source distribution:
+
+| Prediction source | Players |
+|---|---:|
+| Training cross-validation | 7,268 |
+| Held-out testing | 1,818 |
+| Total | 9,086 |
+
+Training-player predictions are generated out of fold,
+while held-out predictions are generated using the model
+fitted on the full training partition.
+
+The training cross-validation predictions are not fully
+independent of target transformation selection because
+the same folds are used to select the transformation.
+
+### Exported Prediction Distribution
+
+| Statistic | Predicted valuation |
+|---|---:|
+| Count | 9,086 |
+| Mean | €4,060,766.12 |
+| Standard deviation | €9,256,398.52 |
+| Minimum | €49,961.83 |
+| First quartile | €425,047.40 |
+| Median | €979,579.28 |
+| Third quartile | €3,168,212.75 |
+| Maximum | €120,705,680.00 |
+| Zero-valued predictions | 0 |
+
+All exported predictions were finite and nonnegative.
+
+### Shared Evaluation Infrastructure
+
+A3 reuses the shared regression evaluation infrastructure
+implemented during A1.
+
+A model parameter serialization helper was introduced
+to support XGBoost's default NaN missing-value parameter.
+
+Special floating-point parameter values are represented
+using descriptive strings in exported metadata without
+modifying the original estimator.
+
+Strict JSON validation remains enabled for evaluation
+results, preventing invalid nonfinite metrics from being
+silently exported.
+
+### Validation and Automated Testing
+
+Output validation confirmed:
+
+- Exactly 9,086 unique player predictions.
+- Correct player identity alignment.
+- Correct training and held-out prediction assignments.
+- Consistent original target valuations.
+- Finite and nonnegative predicted valuations.
+- Correct valuation gap and absolute error calculations.
+- Identical A1 and A3 player populations and feature columns.
+- Identical A1 and A3 median baseline metrics.
+- Successful strict JSON serialization.
+- Independently recalculated held-out evaluation metrics.
+
+Ten additional automated tests were introduced to verify
+XGBoost configuration, model parameter serialization,
+target transformation compatibility, shared evaluator
+integration, and strict JSON export behavior.
+
+All ten focused tests passed.
+
+The complete repository test suite passed with 244 tests.
+
+### Implications for the Interactive Visualization
+
+The model provides a data-driven reference estimate that
+can support player exploration and scouting comparisons.
+
+Predicted market valuation should not be interpreted as
+objective player worth or a guaranteed achievable transfer
+fee.
+
+A positive valuation gap identifies a difference between
+the model estimate and the listed market valuation, not
+conclusive evidence that a player is undervalued.
+
+The observed systematic valuation biases should be
+communicated when interpreting scouting opportunities.
+
+Listed Transfermarkt valuations remain the simulated
+acquisition costs used for squad budget constraints.
+
+### Limitations and Remaining Experiments
+
+The experiment estimates historical market valuations
+using a common FC26 attribute snapshot. It does not
+establish prospective forecasting performance.
+
+The evaluation uses a selected population of matched
+players with eligible historical valuations and excludes
+identities requiring review. Results may not generalize
+to all professional soccer players.
+
+The fixed hyperparameter configuration has not been
+established as optimal.
+
+Random Forest A2 and the combined-feature Configuration B
+experiments remain necessary before final model selection.
+
+Final model selection should primarily use pooled training
+cross-validation MAE rather than repeatedly selecting
+models based on held-out results.
+
+### Reproduction
+
+From the repository root, with the prepared Configuration A
+features and split assignments available:
+
+```bash
+python -m scripts.ml.xgboost_model
+```
+
+Run focused automated tests:
+
+```bash
+python -m pytest tests/test_xgboost_model.py -v
+```
+
+Run the complete repository test suite:
+
+```bash
+python -m pytest tests/ -q
+```
