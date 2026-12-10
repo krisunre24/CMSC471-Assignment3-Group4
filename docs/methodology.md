@@ -112,3 +112,82 @@ Transfermarkt market valuations are estimated player values rather than actual t
 Identity review flags are retained for downstream eligibility screening. Excluding flagged identities or players without recent valuations may introduce selection bias.
 
 The resulting dataset supports contemporaneous market value estimation rather than forecasting future transfer prices.
+
+## Historical Transfer History Preprocessing
+
+### Approach
+
+Historical Transfermarkt transfer records are aligned with the FC26 dataset snapshot of September 19, 2025. All available transfer records on or before the snapshot date are considered for players with accepted cross-dataset identities.
+
+Unlike market valuation preprocessing, transfer history does not impose a recency threshold because older transactions remain relevant to a player's career history.
+
+Transfer fees and market valuations associated with transfers are maintained as separate financial measures. Recorded zero fees are preserved, while missing, negative, nonnumeric, and nonfinite monetary values are represented as missing.
+
+Identical standardized records are consolidated without removing distinct transfers occurring on the same date. When multiple transfers on a player's latest recorded transfer date contain different fee values, the latest fee is marked as ambiguous rather than arbitrarily selecting an amount.
+
+Canonical Transfermarkt identifiers, original FC26 identifiers, and identity review flags are preserved throughout preprocessing.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Raw transfer records | 175,165 |
+| Historical transfer records | 165,815 |
+| Future records excluded | 9,350 |
+| Invalid transfer dates | 0 |
+| Historical records associated with unmatched players | 84,494 |
+| Duplicate records removed | 0 |
+| Retained transfer records | 81,321 |
+| Matched players | 12,941 |
+| Players with recorded transfer history | 10,739 |
+| Players without recorded transfer history | 2,202 |
+| Transfer history coverage | 82.98% |
+| Known transfer fees | 53,160 |
+| Missing transfer fees | 28,161 |
+| Missing transfer fee percentage | 34.63% |
+| Recorded zero fees | 42,381 |
+| Positive transfer fees | 10,779 |
+| Players with at least one known fee | 9,778 |
+| Players with history but no known fees | 961 |
+| Players with ambiguous latest fees | 1 |
+| Median known transfer fee | €0 |
+| Mean known transfer fee | €1,179,802.86 |
+| Maximum known transfer fee | €180,000,000 |
+| Earliest retained transfer | July 1, 1994 |
+| Latest retained transfer | September 19, 2025 |
+
+### Generated Outputs
+
+- `transfer_history.csv`: Individual historical transfer records for matched players.
+- `transfer_summary.csv`: Player-level transfer statistics, including players without recorded transfer histories.
+- `transfer_report.json`: Transfer coverage, financial data availability, temporal filtering, and data quality statistics.
+
+Player-level summaries include recorded transfer counts, known and missing fee counts, total known fees, highest known fees, and first and latest recorded transfer dates.
+
+All generated files are stored in the local intermediate data directory and excluded from version control.
+
+### Validation and Reproducibility
+
+The pipeline verifies historical cutoff compliance, identifier preservation, monetary value integrity, duplicate handling, complete player accounting, and consistency between individual transfer records and player-level summaries.
+
+All 38 transfer preprocessing unit tests passed. The combined project test suite passed all 133 tests.
+
+To reproduce transfer preprocessing:
+
+`python scripts/preprocessing/prepare_transfers.py`
+
+To execute the transfer preprocessing unit tests:
+
+`python -m pytest tests/test_prepare_transfers.py -q`
+
+### Limitations
+
+Transfermarkt records may contain incomplete historical information and undisclosed transfer fees. Missing transfer histories do not establish that a player has never transferred, and recorded zero fees do not necessarily establish the nature of a transaction.
+
+Total known transfer fees represent the sum of available recorded amounts rather than a guaranteed complete career transfer expenditure.
+
+Transfer fees, historical market valuations, and model-predicted market valuations represent distinct financial concepts and should not be treated as interchangeable.
+
+Exact duplicate removal does not guarantee that every possible duplicate real-world transaction has been identified.
+
+Transfer history is primarily intended to provide historical context for interactive player scouting profiles. Transfer fees and transfer-associated market valuations are excluded from the primary market value prediction experiments to reduce potential target leakage.
