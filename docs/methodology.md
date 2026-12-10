@@ -57,3 +57,58 @@ The matching procedure is heuristic and does not guarantee that every accepted m
 Matching coverage varies across leagues and player rating categories, with higher-rated players generally having greater representation. This introduces potential selection bias into downstream analyses.
 
 The pipeline prioritizes identity reliability over maximum coverage. Unresolved identities are excluded from cross-dataset analyses, while flagged identities are retained separately for additional eligibility screening.
+
+## Historical Market Valuation Preprocessing
+
+### Approach
+
+Historical Transfermarkt market valuations are aligned with the FC26 dataset snapshot of September 19, 2025. For each matched player, the pipeline selects the most recent recorded valuation on or before the snapshot date.
+
+Valuations must be positive, finite, and no more than 180 days old. Records dated after the snapshot are excluded to prevent future valuation information from entering the dataset.
+
+Identical duplicate observations are consolidated, while conflicting valuations recorded on the same latest date are rejected. Invalid latest valuations are not replaced with older positive observations.
+
+Canonical Transfermarkt identifiers, original FC26 identifiers, and identity review flags are preserved throughout preprocessing.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Raw historical valuation records | 656,301 |
+| Records on or before snapshot | 613,753 |
+| Future records excluded | 42,548 |
+| Invalid valuation dates | 0 |
+| Matched players | 12,941 |
+| Eligible player valuations | 9,712 |
+| Excluded players | 3,229 |
+| Eligibility rate | 75.05% |
+| Excluded due to outdated valuations | 1,858 |
+| Excluded due to missing historical valuations | 1,371 |
+| Eligible unflagged identities | 9,086 |
+| Eligible flagged identities | 626 |
+| Median market valuation | €1,000,000 |
+| Mean market valuation | €4,379,733.83 |
+| Median valuation age | 105 days |
+| Maximum eligible valuation age | 172 days |
+
+### Validation and Reproducibility
+
+The pipeline verifies identifier uniqueness, complete player accounting, identity preservation, positive monetary values, historical cutoff compliance, and valuation age calculations.
+
+All 39 valuation preprocessing unit tests passed. The combined project test suite passed all 95 tests.
+
+To reproduce valuation preprocessing:
+
+`python scripts/preprocessing/prepare_valuations.py`
+
+To execute the valuation unit tests:
+
+`python -m pytest tests/test_prepare_valuations.py -q`
+
+### Limitations
+
+Transfermarkt market valuations are estimated player values rather than actual transfer fees. The 180-day recency threshold balances data availability against temporal consistency but does not guarantee that every valuation precisely represents a player's value on the snapshot date.
+
+Identity review flags are retained for downstream eligibility screening. Excluding flagged identities or players without recent valuations may introduce selection bias.
+
+The resulting dataset supports contemporaneous market value estimation rather than forecasting future transfer prices.
