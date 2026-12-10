@@ -284,3 +284,121 @@ The merged dataset is not itself a finalized machine learning feature matrix. Pl
 Market valuation estimation is treated as a snapshot-based estimation task rather than a strictly prospective forecasting task because individual valuation dates may precede the FC26 snapshot.
 
 Historical chemistry relationships, formation statistics, and individual transfer records remain separate datasets because their structures differ from the one-row-per-player integration format.
+
+## Machine Learning Feature Preparation
+
+### Objective
+
+Prepare a consistent, reproducible feature dataset for estimating Transfermarkt player market valuations using FC26 attributes. The shared preparation pipeline supports Linear Regression, Random Forest, and XGBoost while preventing direct target and preprocessing leakage.
+
+### Primary Modeling Population
+
+The integrated dataset contains 9,712 players with eligible historical market valuations. The primary modeling population excludes 626 identities requiring additional review, leaving 9,086 players. Flagged identities remain available in the original integrated dataset for potential sensitivity analysis.
+
+### Feature Selection
+
+Configuration A uses 47 explicitly approved FC26 features:
+
+- 43 numerical features covering general player characteristics, physical attributes, technical abilities, attacking, defending, movement, mentality, and goalkeeping skills.
+- Four categorical features: primary position, preferred foot, league name, and body type.
+
+The primary position is derived from the first listed FC26 position.
+
+Player identifiers, financial estimates, transfer fees, valuation metadata, and identity-matching diagnostics are excluded from model inputs.
+
+Aggregate outfield ratings and goalkeeper speed are excluded from the initial modeling configuration because of their structurally different availability across player roles. Detailed underlying attributes remain included. All original ratings remain available for downstream scouting visualizations.
+
+Position-specific rating strings are excluded until their suffix interpretation is established.
+
+### Prediction Target
+
+The prediction target is `market_value_in_eur`, representing the historical Transfermarkt market valuation associated with each eligible player.
+
+The task estimates market valuations rather than predicting future transfer fees.
+
+The target distribution is strongly right-skewed. Raw and logarithmically transformed targets will be compared using training cross-validation, with final evaluation performed in euros.
+
+### Reproducible Data Splitting
+
+All models use the same player-level training and testing assignments.
+
+- Training proportion: 80%.
+- Testing proportion: 20%.
+- Random seed: 42.
+- Cross-validation: five fixed folds within the training population.
+- Player identifiers are sorted before splitting to ensure reproducibility independent of input row order.
+
+The held-out testing population is excluded from model development and cross-validation.
+
+### Preprocessing
+
+Reusable scikit-learn preprocessing pipelines provide:
+
+- Median imputation for numerical features.
+- Explicit missing categories for categorical features.
+- One-hot encoding with safe handling of previously unseen categories.
+- Optional numerical standardization for Linear Regression.
+
+Preprocessing transformations are fitted exclusively on the relevant training population, including within individual cross-validation folds.
+
+### Feature Preparation Results
+
+| Metric | Result |
+|---|---:|
+| Integrated players | 9,712 |
+| Primary modeling population | 9,086 |
+| Excluded flagged identities | 626 |
+| Numerical features | 43 |
+| Categorical features | 4 |
+| Total raw model features | 47 |
+| Encoded features after full training-set preprocessing | 109 |
+| Training players | 7,268 |
+| Testing players | 1,818 |
+| Overlapping training/testing identities | 0 |
+| Missing league-level observations | 70 |
+| Missing league-name observations | 70 |
+| Missing values after preprocessing | 0 |
+| Minimum market valuation | €10,000 |
+| Median market valuation | €1,000,000 |
+| Mean market valuation | €4,505,676.87 |
+| Maximum market valuation | €200,000,000 |
+| Target skewness | 6.6886 |
+
+### Validation
+
+The implementation was validated against the actual integrated dataset. Training and testing populations demonstrated reasonably comparable valuation and positional distributions.
+
+Additional validation confirmed:
+
+- Complete and unique player assignments.
+- Reproducible training, testing, and cross-validation splits.
+- Exclusion of prohibited model inputs.
+- Successful handling of missing numerical values and unseen categorical values.
+- Finite transformed feature matrices.
+- Successful export and reloading of prepared datasets.
+
+All 31 feature preparation tests passed, bringing the complete project test suite to 195 passing tests at this development milestone.
+
+### Generated Outputs
+
+Run the feature preparation pipeline from the repository root:
+
+`python scripts/ml/prepare_features.py`
+
+Generated files:
+
+- `data/intermediate/ml_features_a.csv`
+- `data/intermediate/ml_split_assignments.csv`
+- `data/intermediate/ml_feature_report.json`
+
+These intermediate outputs are generated locally and excluded from version control.
+
+### Limitations and Remaining Work
+
+Configuration A currently uses FC26 attributes only. Configuration B will incorporate approved historical player performance features once the corresponding preprocessing and integration are completed.
+
+The selected feature set represents an initial modeling configuration rather than an empirically established optimal feature combination. Excluding flagged identities reduces potential matching errors but does not guarantee perfect identity accuracy or eliminate population selection bias.
+
+Historical valuation dates may precede the FC26 snapshot date. Consequently, the modeling task should be interpreted as cross-sectional market valuation estimation rather than prospective forecasting.
+
+Predictive model training, target transformation comparisons, held-out evaluation, and website prediction exports remain outstanding.
