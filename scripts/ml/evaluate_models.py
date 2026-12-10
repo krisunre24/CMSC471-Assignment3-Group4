@@ -350,6 +350,45 @@ def create_prediction_table(
     return table
 
 
+def serialize_model_parameters(estimator):
+    """Convert estimator parameters into JSON-compatible metadata."""
+
+    def normalize(value):
+        # Convert NumPy scalars into ordinary Python values.
+        if isinstance(value, np.generic):
+            return normalize(value.item())
+
+        # Preserve the meaning of special floating-point settings
+        # without introducing invalid values into strict JSON.
+        if isinstance(value, float):
+            if np.isnan(value):
+                return "NaN"
+
+            if np.isposinf(value):
+                return "Infinity"
+
+            if np.isneginf(value):
+                return "-Infinity"
+
+            return value
+
+        # Recursively normalize nested parameter structures.
+        if isinstance(value, dict):
+            return {str(key): normalize(item) for key, item in value.items()}
+
+        if isinstance(value, (list, tuple)):
+            return [normalize(item) for item in value]
+
+        if isinstance(value, np.ndarray):
+            return normalize(value.tolist())
+
+        return value
+
+    parameters = estimator.get_params(deep=False)
+
+    return normalize(parameters)
+
+
 def run_regression_experiment(
     data,
     estimator,
@@ -479,7 +518,7 @@ def run_regression_experiment(
         "total_feature_count": len(feature_columns),
         "feature_columns": feature_columns,
         "numerical_scaling": scale_numeric,
-        "model_parameters": estimator.get_params(deep=False),
+        "model_parameters": serialize_model_parameters(estimator),
         "selection_metric": "pooled_cv_mae",
         "selected_target_transformation": selected,
         "cross_validation": cv_results,
