@@ -191,3 +191,96 @@ Transfer fees, historical market valuations, and model-predicted market valuatio
 Exact duplicate removal does not guarantee that every possible duplicate real-world transaction has been identified.
 
 Transfer history is primarily intended to provide historical context for interactive player scouting profiles. Transfer fees and transfer-associated market valuations are excluded from the primary market value prediction experiments to reduce potential target leakage.
+
+## Base Player Data Integration
+
+### Approach
+
+The base integration combines FC26 player attributes, matched Transfermarkt identities, eligible historical market valuations, and historical transfer summaries into a unified player-level dataset.
+
+The integration uses September 19, 2025, as the common historical snapshot. Eligible Transfermarkt market valuations determine the base player population, ensuring that every retained player has a valid, positive market valuation recorded within 180 days of the snapshot.
+
+Transfermarkt `player_id` serves as the canonical player identifier, while `fc26_player_id` preserves the corresponding FC26 identity. One-to-one joins and explicit identifier validation prevent accidental player duplication, population changes, and inconsistent identity assignments.
+
+All eligible players are retained, including identities requiring additional review. The `review_required` flag is preserved to support conservative downstream population selection.
+
+FC26 financial attributes are renamed to distinguish them from Transfermarkt financial information:
+
+- `value_eur` becomes `fc26_value_eur`.
+- `wage_eur` becomes `fc26_wage_eur`.
+- `release_clause_eur` becomes `fc26_release_clause_eur`.
+
+Transfermarkt `market_value_in_eur` remains the prediction target for subsequent machine learning experiments.
+
+Missing information and original position-specific rating strings are preserved during integration. Feature transformations and machine learning input selection are handled separately.
+
+### Integration Results
+
+| Metric | Result |
+|---|---:|
+| Original FC26 players | 18,405 |
+| Matched player identities | 12,941 |
+| Eligible historical valuations | 9,712 |
+| Successfully integrated players | 9,712 |
+| Integrated columns | 137 |
+| Unflagged eligible identities | 9,086 |
+| Flagged eligible identities | 626 |
+| Duplicate Transfermarkt player IDs | 0 |
+| Duplicate FC26 player IDs | 0 |
+| Missing market valuations | 0 |
+| Eligible players with recorded transfer history | 9,712 |
+| Eligible players with known transfer fees | 9,000 |
+| Transfer history coverage among eligible players | 100% |
+
+All eligible players were successfully preserved during integration. The resulting dataset contains one row per eligible player.
+
+### Generated Outputs
+
+- `data/intermediate/merged_features.csv`: Unified player-level dataset containing identity information, FC26 attributes, eligible market valuations, transfer summaries, and a historical performance availability indicator.
+- `data/intermediate/integration_report.json`: Summary of integration results, population coverage, identifier integrity, and historical performance availability.
+
+Both files are generated locally and excluded from version control.
+
+### Validation and Reproducibility
+
+The integration validates required input columns, unique identifiers, identity alignment, historical snapshot consistency, valuation eligibility, population preservation, and prediction target integrity.
+
+The implementation also supports optional historical performance integration through validated one-to-one joins while preserving players without historical observations.
+
+Run the integration using:
+
+```bash
+python scripts/preprocessing/merge_features.py
+```
+
+Run the integration-specific tests using:
+
+```bash
+python -m pytest tests/test_merge_features.py -q
+```
+
+Run the complete project test suite using:
+
+```bash
+python -m pytest -q
+```
+
+All 31 integration-specific tests and all 164 project-wide tests passed at the completion of base integration.
+
+### Limitations and Downstream Considerations
+
+The current implementation integrates the four available base datasets. Historical player performance data has not yet been incorporated because its shared schema and temporal validation requirements remain to be finalized.
+
+The `has_performance_data` indicator is therefore false for all players in the current base dataset. This indicates that historical performance data has not been integrated, rather than that these players have no real-world performance history.
+
+The proposed primary machine learning population consists of the 9,086 unflagged eligible identities. Flagged identities remain available for potential sensitivity analyses, subject to downstream validation and agreement.
+
+The merged population represents approximately 52.77% of the original FC26 dataset. Matching and valuation eligibility requirements may introduce selection bias toward better-documented players.
+
+Although every eligible player has recorded transfer history, individual transfer fees and historical records may remain incomplete.
+
+The merged dataset is not itself a finalized machine learning feature matrix. Player identifiers, names, financial estimates, transfer fees, prediction targets, and other inappropriate input variables must be excluded through explicit downstream feature selection.
+
+Market valuation estimation is treated as a snapshot-based estimation task rather than a strictly prospective forecasting task because individual valuation dates may precede the FC26 snapshot.
+
+Historical chemistry relationships, formation statistics, and individual transfer records remain separate datasets because their structures differ from the one-row-per-player integration format.
