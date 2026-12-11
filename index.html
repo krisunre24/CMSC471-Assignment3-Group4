@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Building the Best XI
+        CMSC471 Assignment 3 | Group 4
+        Main entry point for the interactive soccer squad explainer.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Building the Best XI | Soccer Squad Construction</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/scouting.css">
+
+    <!-- D3 provides the scales, axes, marks, and interactions. -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="page-container header-content">
+            <a class="site-brand" href="#introduction">
+                Building the Best XI
+            </a>
+
+            <span class="course-label">
+                CMSC471 | Group 4
+            </span>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <!-- Introduce the constrained optimization problem. -->
+        <section id="introduction" class="hero">
+            <p class="eyebrow">An interactive soccer explainer</p>
+
+            <h1>Building the Best XI</h1>
+
+            <p class="hero-subtitle">
+                The trade-offs behind soccer squad construction
+            </p>
+
+            <p class="hero-description">
+                Building a strong soccer team is about more than signing
+                the highest-rated players. Clubs must balance player
+                ability, positional needs, teammate compatibility,
+                and a limited transfer budget.
+            </p>
+
+            <p class="hero-description">
+                Explore these trade-offs using historical player valuations
+                and FC26 ratings, and discover why the best individual
+                players do not necessarily make the best team.
+            </p>
+
+            <a class="primary-button" href="#scouting">
+                Start exploring
+            </a>
+        </section>
+
+        <!-- Report loading failures instead of displaying an empty chart. -->
+        <div id="app-status" class="app-status"
+             role="status" aria-live="polite">
+            Loading player data...
+        </div>
+
+        <section id="scouting" class="chapter" hidden>
+            <div class="chapter-heading">
+                <p class="eyebrow">01 / Explore the players</p>
+
+                <h2>Does a better player always cost more?</h2>
+
+                <p>
+                    Before constructing a squad, explore the relationship
+                    between player ability and market valuation. Players
+                    with similar overall ratings can have very different
+                    valuations, creating important financial trade-offs.
+                </p>
+            </div>
+
+            <article class="visualization-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Player rating vs. market valuation</h3>
+
+                        <p class="panel-description">
+                            Each circle represents one player.
+                            Color indicates their primary positional group.
+                        </p>
+                    </div>
+
+                    <span id="player-count" class="player-count"></span>
+                </div>
+
+                <div id="position-legend"
+                     class="chart-legend"
+                     aria-label="Positional group legend">
+                </div>
+
+                <div id="player-scatterplot"
+                     class="scatterplot-container">
+                </div>
+
+                <p class="chart-instructions">
+                    Hover over a player to inspect their information.
+                    Click a point to select that player.
+                </p>
+
+                <p class="chart-note">
+                    Market valuations use a logarithmic scale to make
+                    differences across inexpensive and expensive players
+                    easier to distinguish.
+                </p>
+
+                <div id="selected-player-summary"
+                     class="selected-player-summary"
+                     aria-live="polite">
+                    Select a player to explore their rating and valuation.
+                </div>
+            </article>
+
+            <aside class="learning-note">
+                <h3>What should you notice?</h3>
+
+                <p>
+                    Look for players with similar ratings but different
+                    valuations. Choosing a less expensive player with
+                    comparable ability could leave more money available
+                    for other positions in your starting XI.
+                </p>
+            </aside>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-container">
+            <p>CMSC471: Introduction to Information Visualization</p>
+
+            <p id="dataset-source-note">
+                Data sources:
+                <a href="https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data">
+                    FC26 Player Data
+                </a>
+                and
+                <a href="https://www.kaggle.com/datasets/davidcariboo/player-scores">
+                    Transfermarkt Player Scores
+                </a>.
+            </p>
+
+            <p>
+                FC26 ratings are game-derived assessments.
+                Listed market valuations are estimates, not guaranteed
+                transfer prices.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
