@@ -14,6 +14,10 @@ import {
     createScatterplot
 } from "./scouting/scatterplot.js";
 
+import {
+    createPlayerFilters
+} from "./scouting/playerFilters.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json"
@@ -143,6 +147,9 @@ async function initializeApp() {
             document.querySelector("#position-legend"),
             appState
         );
+
+        // Connect scouting controls and results to the shared player state.
+        createPlayerFilters(appState);
 
         const initialState = appState.getState();
 

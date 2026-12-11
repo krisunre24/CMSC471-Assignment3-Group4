@@ -455,3 +455,108 @@ Players with identical ratings and valuations may overlap. Subsequent filtering 
 FC26 ratings are game-derived assessments rather than objective measurements of real-world performance. Transfermarkt valuations are estimated market values rather than guaranteed transfer fees.
 
 Local browser performance does not establish public deployment performance. Mobile responsiveness, keyboard accessibility, and final deployment testing remain necessary.
+
+
+## Interactive Player Filtering and Sorting
+
+### Purpose
+
+The filtering and sorting interface allows users to narrow the player population according to specific scouting requirements. It supports identifying players who satisfy positional, financial, and ability constraints before constructing a starting XI.
+
+The interface complements the rating and market valuation scatterplot by providing structured access to individual players, including those whose points overlap within dense chart regions.
+
+### Filtering and Sorting
+
+Users can filter the player population using:
+
+- Short or full player names.
+- Primary positional group.
+- Specific primary position.
+- League.
+- Club.
+- Nationality.
+- Minimum and maximum overall rating.
+- Minimum and maximum listed market valuation.
+
+Name searching is case-insensitive and accent-insensitive. Multiple search terms can appear in different orders.
+
+All active filtering conditions are applied together. Rating and valuation boundaries are inclusive. Market valuation inputs are expressed in millions of euros and converted to full euro amounts internally.
+
+Specific position options depend on the selected positional group, while available club options depend on the selected league.
+
+Nine sorting options are supported:
+
+- Overall rating: highest or lowest first.
+- Listed market valuation: lowest or highest first.
+- Potential: highest first.
+- Age: youngest or oldest first.
+- Model valuation gap: highest first.
+- Player name: alphabetical order.
+
+Canonical player identifiers provide deterministic ordering when sorting values are identical.
+
+### Visual Design and Interaction
+
+The results table displays player names, primary positions, clubs, ages, overall ratings, potential ratings, and listed market valuations.
+
+The scatterplot and results table share the same filtered player population. Selecting a player in either component highlights the corresponding player in both components and updates the selected-player summary.
+
+Selecting a player on the scatterplot automatically navigates the results table to the corresponding page. A primary selection is cleared when the active filters exclude that player.
+
+The interface includes result counts, pagination, empty-result feedback, invalid-input messages, and a reset control.
+
+The results table displays 20 players per page to maintain readability and reduce unnecessary rendering.
+
+### Implementation
+
+The implementation uses HTML, CSS, JavaScript, and D3.js without introducing additional frontend dependencies.
+
+Shared application state manages filtering, sorting, player selection, comparison selection, and component subscriptions.
+
+Normalized player names are indexed during initialization. Filtered and sorted results are cached until filter settings change. Search input uses a 150-millisecond debounce to reduce unnecessary rendering during typing.
+
+Invalid numerical ranges and unsupported sorting options are rejected before shared application state is modified.
+
+The interface uses responsive CSS layouts that adapt to desktop, tablet, and mobile viewport widths. The results table supports horizontal scrolling on narrower screens to preserve column readability.
+
+### Validation
+
+Manual browser testing covered:
+
+- Individual and combined filtering conditions.
+- Case-insensitive and accent-insensitive name searching.
+- Dependent position and club dropdowns.
+- All nine sorting options.
+- Pagination and result counts.
+- Bidirectional scatterplot and table selection.
+- Invalid numerical ranges and empty results.
+- Filter reset behavior.
+- Desktop, tablet, and mobile layouts.
+
+All 31 desktop browser checks passed. Additional responsive layout verification was completed using browser device emulation.
+
+The shared application state passed all 97 automated JavaScript tests covering utility functions, filtering, sorting, validation, selection, caching, state isolation, and subscription behavior.
+
+The existing Python regression suite passed all 281 tests, bringing the combined automated test count to 378 passing tests.
+
+Run the JavaScript tests from the repository root:
+
+```bash
+node --test tests/test_player_state.mjs
+```
+
+Run the Python regression suite using:
+
+```bash
+python -m pytest -q
+```
+
+### Limitations
+
+Position filtering uses each player's primary FC26 position rather than every position the player can potentially occupy.
+
+Model valuation gaps represent differences between estimated and listed market valuations. Positive gaps do not establish that a player is undervalued or available at the listed price.
+
+Automated JavaScript tests validate shared application state rather than browser-specific rendering and DOM interactions. These interactions were evaluated through manual browser testing.
+
+Responsive testing was performed using browser device emulation rather than physical mobile and tablet devices. Comprehensive accessibility and public deployment testing remain necessary.

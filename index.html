@@ -83,6 +83,170 @@
                     valuations, creating important financial trade-offs.
                 </p>
             </div>
+            <!-- Scouting controls shared by the chart and player results. -->
+            <section id="player-filters"
+                    class="visualization-panel filter-panel"
+                    aria-labelledby="filter-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="filter-heading">Find the right players</h3>
+
+                        <p class="panel-description">
+                            Narrow your search by position, ability,
+                            club, nationality, and available budget.
+                        </p>
+                    </div>
+
+                    <button id="reset-filters"
+                            class="secondary-button"
+                            type="button">
+                        Reset filters
+                    </button>
+                </div>
+
+                <!-- Search supports both abbreviated and full player names. -->
+                <div class="filter-field search-field">
+                    <label for="player-search">Search players</label>
+
+                    <input id="player-search"
+                        type="search"
+                        placeholder="Search by player name..."
+                        autocomplete="off">
+                </div>
+
+                <!-- Categorical filters are populated from the player dataset. -->
+                <div class="filter-grid">
+
+                    <div class="filter-field">
+                        <label for="position-group-filter">
+                            Positional group
+                        </label>
+
+                        <select id="position-group-filter">
+                            <option value="All">All groups</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="position-filter">
+                            Primary position
+                        </label>
+
+                        <select id="position-filter">
+                            <option value="All">All positions</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="league-filter">League</label>
+
+                        <select id="league-filter">
+                            <option value="All">All leagues</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="club-filter">Club</label>
+
+                        <select id="club-filter">
+                            <option value="All">All clubs</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="nationality-filter">Nationality</label>
+
+                        <select id="nationality-filter">
+                            <option value="All">All nationalities</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Numerical ranges use inclusive minimum and maximum values. -->
+                <div class="filter-range-grid">
+
+                    <fieldset class="range-filter">
+                        <legend>Overall rating</legend>
+
+                        <div class="range-inputs">
+
+                            <div class="filter-field">
+                                <label for="minimum-rating">Minimum</label>
+
+                                <input id="minimum-rating"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value="0">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="maximum-rating">Maximum</label>
+
+                                <input id="maximum-rating"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value="100">
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="range-filter">
+                        <legend>Listed market valuation (€ millions)</legend>
+
+                        <div class="range-inputs">
+
+                            <div class="filter-field">
+                                <label for="minimum-valuation">Minimum</label>
+
+                                <input id="minimum-valuation"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value="0">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="maximum-valuation">Maximum</label>
+
+                                <input id="maximum-valuation"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="No limit">
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <p class="filter-help">
+                    All active filters are applied together.
+                    For example, enter 20 as the maximum valuation
+                    to find players valued at €20 million or less.
+                </p>
+
+                <p id="filter-error"
+                class="filter-error"
+                role="alert"
+                hidden>
+                </p>
+
+                <div class="filter-footer">
+                    <span id="filter-result-count"
+                        aria-live="polite">
+                        Loading players...
+                    </span>
+                </div>
+
+            </section>
 
             <article class="visualization-panel">
                 <div class="panel-heading">
@@ -124,6 +288,141 @@
                     Select a player to explore their rating and valuation.
                 </div>
             </article>
+
+
+            <!-- Paginated results provide access to overlapping chart points. -->
+            <section id="player-results"
+                    class="visualization-panel results-panel"
+                    aria-labelledby="results-heading">
+
+                <div class="panel-heading results-heading">
+                    <div>
+                        <h3 id="results-heading">Player scouting results</h3>
+
+                        <p class="panel-description">
+                            Compare matching players and select one
+                            to explore their individual characteristics.
+                        </p>
+                    </div>
+
+                    <div class="filter-field sort-field">
+                        <label for="player-sort">Sort by</label>
+
+                        <select id="player-sort">
+                            <option value="rating">
+                                Rating: high to low
+                            </option>
+
+                            <option value="ratingAscending">
+                                Rating: low to high
+                            </option>
+
+                            <option value="price">
+                                Valuation: low to high
+                            </option>
+
+                            <option value="priceDescending">
+                                Valuation: high to low
+                            </option>
+
+                            <option value="potential">
+                                Potential: high to low
+                            </option>
+
+                            <option value="ageAscending">
+                                Age: youngest first
+                            </option>
+
+                            <option value="ageDescending">
+                                Age: oldest first
+                            </option>
+
+                            <option value="valuationGap">
+                                Model valuation gap: highest first
+                            </option>
+
+                            <option value="name">
+                                Player name: A to Z
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-table-container">
+
+                    <table class="player-results-table"
+                        aria-label="Matching soccer players">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Player</th>
+                                <th scope="col">Position</th>
+                                <th scope="col">Club</th>
+                                <th scope="col">Age</th>
+                                <th scope="col">Rating</th>
+                                <th scope="col">Potential</th>
+                                <th scope="col">Listed value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="player-results-body">
+                            <!-- Player rows are rendered by playerFilters.js. -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="no-player-results"
+                    class="empty-results"
+                    hidden>
+
+                    <h4>No matching players</h4>
+
+                    <p>
+                        Try adjusting your filters or increasing
+                        your maximum valuation.
+                    </p>
+
+                </div>
+
+                <p class="chart-note">
+                    Listed valuations are market estimates.
+                    Model valuation gaps are based on statistical predictions,
+                    not guaranteed transfer opportunities.
+                </p>
+
+                <!-- Pagination limits the number of rendered table rows. -->
+                <div class="pagination-controls">
+
+                    <span id="results-page-summary"
+                        aria-live="polite">
+                        Showing 0 players
+                    </span>
+
+                    <div class="pagination-buttons">
+
+                        <button id="previous-page"
+                                class="secondary-button"
+                                type="button"
+                                disabled>
+                            Previous
+                        </button>
+
+                        <span id="current-page">Page 1 of 1</span>
+
+                        <button id="next-page"
+                                class="secondary-button"
+                                type="button"
+                                disabled>
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
 
             <aside class="learning-note">
                 <h3>What should you notice?</h3>
