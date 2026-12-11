@@ -402,3 +402,56 @@ The selected feature set represents an initial modeling configuration rather tha
 Historical valuation dates may precede the FC26 snapshot date. Consequently, the modeling task should be interpreted as cross-sectional market valuation estimation rather than prospective forecasting.
 
 Predictive model training, target transformation comparisons, held-out evaluation, and website prediction exports remain outstanding.
+
+## Interactive Player Rating and Market Valuation Scatterplot
+
+### Purpose
+
+The scatterplot introduces the financial trade-offs involved in soccer squad construction. It allows users to explore the relationship between individual player ratings and listed market valuations before constructing a starting XI under a limited budget.
+
+### Dataset
+
+The visualization uses 9,086 eligible, unflagged players from the integrated FC26 and Transfermarkt datasets, using September 19, 2025, as the reference snapshot date.
+
+### Visual Encodings
+
+- **Mark:** Each circle represents one player.
+- **Horizontal position:** FC26 overall player rating, represented using a linear scale.
+- **Vertical position:** Listed market valuation in euros, represented using a logarithmic scale.
+- **Color:** Primary positional group (forward, midfielder, defender, or goalkeeper).
+- **Highlighting:** The selected player is visually emphasized while other players are de-emphasized.
+
+The logarithmic valuation scale improves readability across several orders of magnitude. Intermediate currency tick labels provide additional reference points without altering the underlying scale.
+
+### Interaction
+
+Users can hover over player points to inspect their name, club, primary position, age, overall rating, and listed market valuation.
+
+Clicking a player highlights the corresponding point and updates the selected-player summary. Selecting another player replaces the previous selection. Clicking the selected player again or clicking empty chart space clears the selection.
+
+### Implementation
+
+The visualization uses HTML, CSS, JavaScript, and D3.js. Data loading, shared application state, visualization rendering, and styling are organized into separate files to support maintainability and integration with subsequent scouting and squad construction components.
+
+Player data and metadata are loaded during initialization. Transfer history is not loaded during initial scatterplot rendering.
+
+### Validation
+
+Manual desktop browser testing confirmed:
+
+- Successful rendering of all 9,086 player points.
+- Correct hover tooltips and selected-player highlighting.
+- Correct selected-player summary updates.
+- Successful selection replacement and clearing.
+- Smooth hovering, clicking, and scrolling during local testing.
+- No application-specific JavaScript errors observed during console inspection.
+
+The existing Python regression suite also passed all 281 tests following frontend implementation.
+
+### Limitations
+
+Players with identical ratings and valuations may overlap. Subsequent filtering and sorting functionality will improve access to individual players within dense regions.
+
+FC26 ratings are game-derived assessments rather than objective measurements of real-world performance. Transfermarkt valuations are estimated market values rather than guaranteed transfer fees.
+
+Local browser performance does not establish public deployment performance. Mobile responsiveness, keyboard accessibility, and final deployment testing remain necessary.

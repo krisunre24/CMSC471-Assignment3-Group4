@@ -1,0 +1,192 @@
+/*
+ * Scouting visualization styles.
+ * Covers the scatterplot, legend, tooltips, and player selection.
+ */
+
+.player-count {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    color: var(--color-text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Positional group legend. */
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-block: 22px 12px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.legend-marker {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Scatterplot axes and player marks. */
+
+.scatterplot-container {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+}
+
+.scatterplot-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.chart-axis text {
+    fill: var(--color-text-muted);
+    font-family: var(--font-family);
+    font-size: 12px;
+}
+
+.chart-axis path,
+.chart-axis line {
+    stroke: var(--color-border);
+}
+
+.chart-grid line {
+    stroke: var(--color-border);
+    stroke-opacity: 0.65;
+}
+
+.chart-grid path {
+    display: none;
+}
+
+.axis-label {
+    fill: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.player-point {
+    cursor: pointer;
+    fill-opacity: 0.48;
+}
+
+.player-point.is-dimmed {
+    fill-opacity: 0.12;
+}
+
+.player-point.is-selected {
+    fill-opacity: 1;
+    stroke: var(--color-text);
+    stroke-width: 2px;
+}
+
+.player-point:hover {
+    fill-opacity: 1;
+    stroke: var(--color-text);
+    stroke-width: 1.5px;
+}
+
+/* The selection marker remains visible above overlapping points. */
+
+.selection-marker {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 2px;
+    pointer-events: none;
+}
+
+/* Hover information follows the pointer without blocking interaction. */
+
+.chart-tooltip {
+    position: absolute;
+    z-index: 10;
+    max-width: 250px;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 13px;
+    line-height: 1.5;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+.tooltip-name {
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tooltip-context {
+    margin-bottom: 8px;
+    color: var(--color-text-muted);
+}
+
+.chart-instructions,
+.chart-note {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.chart-instructions {
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+.chart-note {
+    margin-bottom: 20px;
+}
+
+/* Initial selection summary, later extended by scouting profiles. */
+
+.selected-player-summary {
+    padding: 16px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.selected-player-summary strong {
+    color: var(--color-text);
+}
+
+.selected-player-summary p {
+    margin-bottom: 4px;
+}
+
+.selected-player-summary p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+    .chart-legend {
+        gap: 8px 14px;
+    }
+
+    .scatterplot-container {
+        min-height: 240px;
+    }
+
+    .chart-axis text {
+        font-size: 11px;
+    }
+
+    .chart-tooltip {
+        max-width: 200px;
+        font-size: 12px;
+    }
+}
