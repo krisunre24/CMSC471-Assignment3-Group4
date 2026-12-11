@@ -190,3 +190,384 @@
         font-size: 12px;
     }
 }
+
+/* Player filtering controls and scouting results. */
+
+#scouting {
+    color-scheme: dark;
+}
+
+#scouting > .visualization-panel + .visualization-panel {
+    margin-top: 24px;
+}
+
+/* Shared buttons within the scouting interface. */
+
+#scouting .secondary-button {
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+#scouting .secondary-button:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: var(--color-background);
+    color: var(--color-accent);
+}
+
+#scouting .secondary-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Filter fields share consistent labels, spacing, and input styles. */
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.filter-field label {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 14px;
+    transition: border-color 150ms ease;
+}
+
+.filter-field input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.75;
+}
+
+.filter-field input:hover,
+.filter-field select:hover {
+    border-color: var(--color-text-muted);
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: var(--color-accent);
+}
+
+.filter-field select {
+    cursor: pointer;
+}
+
+.filter-field select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.filter-field input[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+/* Organize search and categorical filters into responsive rows. */
+
+.search-field {
+    margin-top: 24px;
+    margin-bottom: 20px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+/* Numerical ranges remain grouped by their corresponding attribute. */
+
+.filter-range-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.range-filter {
+    min-width: 0;
+    margin: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.range-filter legend {
+    padding-inline: 8px;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.range-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Supporting instructions and filter feedback. */
+
+.filter-help {
+    margin-top: 16px;
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.filter-error {
+    margin-top: 14px;
+    margin-bottom: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-small);
+    background: var(--color-background);
+    color: var(--color-error);
+    font-size: 13px;
+}
+
+.filter-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Results heading and sorting controls. */
+
+.results-heading {
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.sort-field {
+    flex: 0 1 270px;
+    min-width: 200px;
+}
+
+/* Keep the table readable without overflowing the page. */
+
+.results-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.player-results-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+.player-results-table th {
+    padding: 13px 14px;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+
+.player-results-table td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.player-results-table tbody tr:nth-child(even) {
+    background: rgb(255 255 255 / 2%);
+}
+
+.player-results-table tbody tr:hover {
+    background: var(--color-surface-raised);
+}
+
+/* Align quantitative attributes for easier numerical comparison. */
+
+.player-results-table th:nth-child(n+4),
+.player-results-table td:nth-child(n+4) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-results-table td:nth-child(2),
+.player-results-table td:nth-child(3) {
+    color: var(--color-text-muted);
+}
+
+/* Player names act as selection controls rather than generic buttons. */
+
+.player-results-table td button {
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.player-results-table td button:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Match the table selection to the scatterplot selection. */
+
+.player-results-table tbody tr.is-selected,
+.player-results-table tbody tr[aria-selected="true"] {
+    background: rgb(100 217 160 / 10%);
+}
+
+.player-results-table tbody tr.is-selected td:first-child,
+.player-results-table tbody tr[aria-selected="true"] td:first-child {
+    box-shadow: inset 3px 0 var(--color-accent);
+}
+
+.player-results-table tbody tr.is-selected button,
+.player-results-table tbody tr[aria-selected="true"] button,
+.player-results-table button[aria-pressed="true"] {
+    color: var(--color-accent);
+}
+
+/* Empty results and interpretation notes. */
+
+.empty-results {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.empty-results h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: 17px;
+}
+
+.empty-results p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.results-panel > .chart-note {
+    margin-top: 14px;
+    margin-bottom: 18px;
+}
+
+/* Pagination controls remain separate from the table content. */
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#current-page {
+    min-width: 90px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Adapt the scouting interface to smaller screens. */
+
+@media (max-width: 900px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-range-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    #scouting > .visualization-panel + .visualization-panel {
+        margin-top: 16px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .filter-range-grid {
+        gap: 14px;
+    }
+
+    .range-filter {
+        padding-inline: 12px;
+    }
+
+    .sort-field {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .pagination-controls {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .pagination-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .player-results-table th,
+    .player-results-table td {
+        padding: 10px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #scouting .secondary-button,
+    .filter-field input,
+    .filter-field select {
+        transition: none;
+    }
+}
