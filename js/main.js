@@ -26,6 +26,10 @@ import {
     createPlayerRadar
 } from "./scouting/radarChart.js";
 
+import {
+    createPlayerValuation
+} from "./scouting/valuationChart.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
@@ -176,6 +180,12 @@ async function initializeApp() {
         // Compare role-specific player strengths using shared selection state.
         createPlayerRadar(
             document.querySelector("#player-radar"),
+            appState
+        );
+
+        // Connect model-predicted valuations to shared scouting state.
+        createPlayerValuation(
+            document.querySelector("#player-valuation"),
             appState
         );
 

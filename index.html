@@ -740,6 +740,197 @@
 
             </section>
 
+            <!-- Machine learning valuation analysis. -->
+            <section id="player-valuation"
+                    class="valuation-section"
+                    aria-labelledby="valuation-heading">
+
+                <div class="valuation-section-header">
+                    <div>
+                        <p class="valuation-eyebrow">
+                            Intelligent scouting
+                        </p>
+
+                        <h3 id="valuation-heading">
+                            Can a model identify potential value?
+                        </h3>
+
+                        <p class="valuation-description">
+                            Compare listed market valuations with machine
+                            learning estimates to discover players worth
+                            investigating further.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Model information is populated from dataset metadata. -->
+                <div id="valuation-model"
+                    class="valuation-model-panel">
+
+                    <div class="valuation-model-header">
+                        <div>
+                            <h4 id="valuation-model-name">
+                                Valuation prediction model
+                            </h4>
+
+                            <p id="valuation-model-description"
+                            class="valuation-muted">
+                            </p>
+                        </div>
+
+                        <span id="valuation-model-status"
+                            class="valuation-model-status">
+                        </span>
+                    </div>
+
+                    <div id="valuation-model-metrics"
+                        class="valuation-metrics-grid">
+                    </div>
+
+                    <p id="valuation-model-note"
+                    class="valuation-muted">
+                    </p>
+                </div>
+
+                <!-- Dataset-level valuation exploration. -->
+                <div class="valuation-chart-panel">
+
+                    <div class="valuation-chart-header">
+                        <div>
+                            <h4>
+                                Listed vs. predicted market valuation
+                            </h4>
+
+                            <p class="valuation-muted">
+                                Each point represents one player.
+                                Both axes use the same logarithmic scale.
+                            </p>
+                        </div>
+
+                        <p id="valuation-player-count"
+                        class="valuation-player-count"
+                        aria-live="polite">
+                        </p>
+                    </div>
+
+                    <div id="valuation-distribution"
+                        class="valuation-distribution">
+                    </div>
+
+                    <div id="valuation-legend"
+                        class="valuation-legend"
+                        aria-label="Valuation chart legend">
+                    </div>
+
+                    <div id="valuation-scatterplot"
+                        class="valuation-scatterplot">
+                    </div>
+
+                    <p id="valuation-chart-status"
+                    class="valuation-muted"
+                    role="status"
+                    hidden>
+                    </p>
+
+                    <p class="valuation-chart-note">
+                        Points above the dashed equality line have
+                        predicted valuations higher than their listed
+                        valuations. Points below the line have lower
+                        predicted valuations.
+                    </p>
+
+                    <p class="valuation-muted">
+                        Select a point to examine the player in more
+                        detail. Use the scouting filters above to narrow
+                        the displayed population.
+                    </p>
+                </div>
+
+                <!-- Selected-player valuation analysis. -->
+                <div class="valuation-detail-panel">
+
+                    <h4>Individual valuation comparison</h4>
+
+                    <div id="valuation-empty"
+                        class="valuation-empty">
+
+                        <p>
+                            Select a player from either scatterplot
+                            or the scouting results table to compare
+                            their listed and predicted valuations.
+                        </p>
+                    </div>
+
+                    <div id="valuation-content" hidden>
+
+                        <div id="valuation-player-summary"
+                            class="valuation-player-summary">
+                        </div>
+
+                        <p id="valuation-data-status"
+                        class="valuation-muted"
+                        role="status"
+                        hidden>
+                        </p>
+
+                        <div id="valuation-analysis" hidden>
+
+                            <div id="valuation-summary"
+                                class="valuation-summary-grid">
+                            </div>
+
+                            <div id="valuation-bars"
+                                class="valuation-bars"
+                                aria-label="Individual valuation comparison">
+                            </div>
+
+                            <div id="valuation-insight"
+                                class="valuation-insight"
+                                aria-live="polite">
+                            </div>
+
+                            <p id="valuation-prediction-source"
+                            class="valuation-muted">
+                            </p>
+
+                            <p id="valuation-budget-note"
+                            class="valuation-budget-note">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explain the model's purpose and limitations. -->
+                <aside class="valuation-limitations"
+                    aria-labelledby="valuation-limitations-heading">
+
+                    <h4 id="valuation-limitations-heading">
+                        How should you interpret these estimates?
+                    </h4>
+
+                    <p>
+                        The model estimates market valuations using
+                        available player information. Differences between
+                        predicted and listed valuations can help guide
+                        further investigation, but they do not prove that
+                        a player is undervalued or overpriced.
+                    </p>
+
+                    <p>
+                        Predictions may be less reliable for unusual
+                        players and extreme market valuations. Listed
+                        valuations are historical estimates, not guaranteed
+                        transfer prices.
+                    </p>
+
+                    <p>
+                        Squad construction uses listed market valuations
+                        as its budget costs. Predicted valuations are
+                        provided as additional scouting information.
+                    </p>
+                </aside>
+            </section>
+
             <aside class="learning-note">
                 <h3>What should you notice?</h3>
 

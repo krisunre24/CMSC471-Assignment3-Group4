@@ -787,3 +787,153 @@ FC26 attributes are game-derived estimates of player abilities rather than direc
 The visualization does not account directly for every aspect of tactical suitability, chemistry, historical performance, or squad-level optimization. These considerations are addressed separately within the broader squad construction workflow.
 
 The radar unit tests validate computational behavior, while DOM interactions and responsive layouts are evaluated through manual browser testing.
+
+
+## Interactive Player Market Valuation Analysis
+
+### Purpose
+
+The market valuation visualization helps users investigate differences between listed player valuations and machine learning estimates. It introduces model-based scouting as an additional source of information when evaluating players under financial constraints.
+
+A positive valuation gap may identify a player worth investigating further, but it does not establish that the player is undervalued. Similarly, a negative gap does not establish that a player is overpriced.
+
+### Valuation Data
+
+The visualization uses the listed and model-predicted valuations exported to `data/processed/players.json`. All monetary values are expressed in euros.
+
+The initial implementation uses the provisional XGBoost model from Experiment A3, which predicts market valuation using FC26 player attributes. The visualization retrieves model information and held-out evaluation metrics dynamically from `data/processed/metadata.json`, allowing the prediction model to be replaced without redesigning the interface.
+
+The current dataset contains 9,086 eligible, unflagged matched players, including 8,056 outfield players and 1,030 goalkeepers.
+
+### Valuation Gap Calculation
+
+The absolute valuation gap is calculated as:
+
+`Valuation gap = Predicted valuation - Listed valuation`
+
+The relative valuation gap is calculated as:
+
+`Percentage gap = (Valuation gap / Listed valuation) * 100`
+
+Both quantities are calculated from the original monetary values rather than relying on previously stored differences.
+
+Players are classified into three categories:
+
+- **Above:** Predicted valuation exceeds listed valuation.
+- **Below:** Predicted valuation is lower than listed valuation.
+- **Equal:** Predicted and listed valuations are identical.
+
+### Population-Level Visual Encoding
+
+The interactive scatterplot represents each eligible player as a point, with listed valuation on the horizontal axis and predicted valuation on the vertical axis.
+
+Both axes use logarithmic scales because player valuations span several orders of magnitude. A shared monetary domain is calculated from the complete dataset, with proportional padding to prevent points from being clipped at the chart boundaries.
+
+The axis domains remain fixed when users filter the player population, preserving a consistent visual reference for comparisons.
+
+A dashed equality line represents identical listed and predicted valuations. The point colors encode the direction of the valuation difference:
+
+- **Green:** Predictions above listed valuations.
+- **Blue:** Predictions below listed valuations.
+- **Gray:** Equal valuations.
+
+Population statistics summarize the number and percentage of valid players in each category. Players with unavailable or invalid valuation pairs are excluded from the plotted population and reported separately.
+
+### Individual Player Comparison
+
+Selecting a player displays their listed valuation, predicted valuation, absolute valuation gap, and percentage difference.
+
+Two horizontal bars compare the monetary values using a shared zero-based linear scale. The larger valuation determines the maximum bar length, preserving the proportional relationship between the two values.
+
+The accompanying explanation describes the direction and magnitude of the difference without presenting the model prediction as proof of a player's true market value.
+
+### Interaction and Shared State
+
+The valuation visualization uses the existing shared application state rather than maintaining independent player selections or filters.
+
+Users can select players directly from the valuation scatterplot, the rating-versus-valuation scatterplot, or the player results table. The selected player is synchronized across the scouting visualizations.
+
+Hovering over a point reveals detailed valuation information. Selecting the same point again or clicking empty chart space clears the primary selection.
+
+Existing scouting filters update the plotted population and its distribution statistics. If a filter excludes the selected player, the individual valuation comparison is cleared.
+
+Changes to the radar comparison player do not affect the primary player's valuation analysis.
+
+### Prediction Sources and Model Evaluation
+
+Predictions are identified as either cross-validation predictions or held-out test predictions.
+
+- **Cross-validation predictions:** Generated using models trained without the corresponding player's record in that fold. Cross-validation also informs model selection, so these predictions should not be interpreted as an entirely independent evaluation of the selected modeling procedure.
+- **Held-out test predictions:** Generated for players reserved for test evaluation rather than model training.
+
+The provisional A3 model achieved the following held-out evaluation results:
+
+| Metric | Result |
+| --- | ---: |
+| Mean Absolute Error (MAE) | €1.29 million |
+| Root Mean Squared Error (RMSE) | €4.04 million |
+| R-squared | 0.869 |
+
+These metrics describe aggregate predictive performance and do not guarantee the accuracy of individual estimates.
+
+### Implementation
+
+The visualization is implemented using JavaScript, D3.js, SVG, HTML, and CSS.
+
+The `js/scouting/valuationChart.js` module separates valuation validation, comparison calculations, population summaries, scale construction, formatting, model metadata processing, educational explanations, and rendering.
+
+The module integrates with the existing application state and reuses the shared currency formatting utility. No additional frontend dependencies or backend services are required.
+
+### Validation and Testing
+
+The valuation module is tested using 270 automated unit tests in `tests/test_valuation_chart.mjs`.
+
+The tests cover all 16 computational exports, including:
+
+- Valuation input validation and invalid data handling.
+- Absolute and percentage valuation gap calculations.
+- Valuation category classification and visual encodings.
+- Scatterplot point preparation and population statistics.
+- Shared logarithmic domains and axis ticks.
+- Monetary and percentage formatting.
+- Individual proportional valuation bars.
+- Prediction source identification.
+- Educational explanations and budget interpretation.
+- Dynamic model metadata and evaluation metrics.
+- Preservation of original player records and metadata.
+
+Deterministic fixtures allow the tests to run independently of the generated datasets.
+
+Manual browser testing verified selection synchronization, tooltip behavior, filtering, empty results, reset behavior, sorting, individual comparisons, and independence from radar comparison selections.
+
+Responsive behavior was verified at the following viewport sizes:
+
+| Device | Width | Height |
+| --- | ---: | ---: |
+| Desktop | 1440 px | 900 px |
+| Tablet | 768 px | 1024 px |
+| Mobile | 390 px | 844 px |
+
+At the completion of this feature, the automated regression testing results were:
+
+| Test Suite | Passed | Failed |
+| --- | ---: | ---: |
+| Player state | 97 | 0 |
+| Player scouting profiles | 107 | 0 |
+| Player radar chart | 220 | 0 |
+| Market valuation visualization | 270 | 0 |
+| Python backend | 281 | 0 |
+| **Total** | **975** | **0** |
+
+All JavaScript syntax checks and the Git whitespace check also passed.
+
+### Limitations
+
+- The model estimates historical snapshot valuations rather than forecasting future transfer prices.
+- Listed valuations are estimates and may differ substantially from actual negotiated transfer fees.
+- The prediction model may omit relevant financial, contractual, tactical, and contextual factors.
+- Large valuation differences can reflect model error rather than genuine market inefficiency. In particular, predictions for exceptionally expensive players may underestimate their listed valuations.
+- The logarithmic visualization and individual comparison currently require strictly positive listed and predicted valuations. Zero, negative, missing, and non-finite valuation pairs are treated as unavailable. All players in the current exported dataset have valid positive valuation pairs.
+- The model remains provisional until the remaining model configurations have been evaluated and the final model selection process is complete.
+
+Squad budget calculations use listed valuations rather than model predictions, ensuring that estimated valuation differences do not artificially increase the available squad budget.

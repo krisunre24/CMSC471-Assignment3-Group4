@@ -1621,3 +1621,777 @@
         transition: none;
     }
 }
+
+/* =========================================================
+   MACHINE LEARNING VALUATION ANALYSIS
+   ========================================================= */
+
+.valuation-section {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
+}
+
+.valuation-section,
+.valuation-section * {
+    box-sizing: border-box;
+}
+
+.valuation-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.valuation-eyebrow {
+    margin: 0 0 8px;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.valuation-section-header h3 {
+    margin: 0 0 10px;
+    color: var(--color-text);
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    line-height: 1.3;
+}
+
+.valuation-description {
+    max-width: 800px;
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+}
+
+.valuation-muted {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+/* Shared panel appearance. */
+
+.valuation-model-panel,
+.valuation-chart-panel,
+.valuation-detail-panel,
+.valuation-limitations {
+    min-width: 0;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.valuation-model-panel,
+.valuation-chart-panel,
+.valuation-detail-panel {
+    display: grid;
+    gap: 20px;
+}
+
+.valuation-section h4 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.valuation-model-header,
+.valuation-chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.valuation-model-header > div,
+.valuation-chart-header > div {
+    min-width: 0;
+}
+
+.valuation-model-header .valuation-muted,
+.valuation-chart-header .valuation-muted {
+    margin-top: 6px;
+}
+
+/* Model information and evaluation metrics. */
+
+.valuation-model-status {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    color: var(--color-text-muted);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.valuation-model-status[data-status="provisional"] {
+    color: #f1ba65;
+    border-color: rgba(241, 186, 101, 0.4);
+}
+
+.valuation-metrics-grid,
+.valuation-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.valuation-metric-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 18px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.valuation-metric-label {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.valuation-metric-value {
+    color: var(--color-text);
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.valuation-metric-description {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.valuation-metric-card[data-category="above"]
+.valuation-metric-value {
+    color: #64d9a0;
+}
+
+.valuation-metric-card[data-category="below"]
+.valuation-metric-value {
+    color: #72a7e9;
+}
+
+.valuation-metric-card[data-category="equal"]
+.valuation-metric-value {
+    color: #a6b7c7;
+}
+
+/* Filtered population statistics. */
+
+.valuation-player-count {
+    flex-shrink: 0;
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.valuation-distribution {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.valuation-distribution-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.valuation-distribution-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.valuation-distribution-label {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.valuation-distribution-count {
+    color: var(--color-text);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.valuation-distribution-percentage {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.valuation-distribution-item[data-category="above"]
+.valuation-distribution-count {
+    color: #64d9a0;
+}
+
+.valuation-distribution-item[data-category="below"]
+.valuation-distribution-count {
+    color: #72a7e9;
+}
+
+.valuation-distribution-item[data-category="equal"]
+.valuation-distribution-count {
+    color: #a6b7c7;
+}
+
+.valuation-distribution-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-radius: 5px;
+}
+
+.valuation-distribution-segment {
+    flex-shrink: 0;
+    height: 100%;
+}
+
+/* Valuation scatterplot legend. */
+
+.valuation-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.valuation-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.valuation-legend-marker {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.valuation-legend-reference {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 24px;
+    border-top: 2px dashed #dce5ed;
+}
+
+/* D3 chart and reference encodings. */
+
+.valuation-scatterplot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.valuation-chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.valuation-grid .domain {
+    display: none;
+}
+
+.valuation-grid .tick line {
+    stroke: var(--color-border);
+    stroke-opacity: 0.6;
+    shape-rendering: crispEdges;
+}
+
+.valuation-axis .domain,
+.valuation-axis .tick line {
+    stroke: var(--color-text-muted);
+    stroke-opacity: 0.65;
+}
+
+.valuation-axis .tick text {
+    fill: var(--color-text-muted);
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.valuation-axis-label {
+    fill: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.valuation-equality-line {
+    stroke: #dce5ed;
+    stroke-width: 1.8;
+    stroke-dasharray: 7 5;
+    stroke-opacity: 0.85;
+}
+
+.valuation-region-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.valuation-region-above {
+    fill: #64d9a0;
+}
+
+.valuation-region-below {
+    fill: #72a7e9;
+}
+
+.valuation-point {
+    cursor: pointer;
+}
+
+.valuation-point:hover {
+    stroke: var(--color-text);
+    stroke-width: 1.2;
+    opacity: 1;
+}
+
+.valuation-plot-background {
+    cursor: default;
+}
+
+.valuation-selection-ring {
+    stroke: #f4f7fa;
+    stroke-width: 2;
+}
+
+.valuation-selected-point {
+    stroke: var(--color-background);
+    stroke-width: 1;
+}
+
+.valuation-chart-note {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+/* Interactive scatterplot tooltip. */
+
+.valuation-tooltip {
+    position: absolute;
+    z-index: 10;
+    width: max-content;
+    max-width: min(300px, calc(100% - 16px));
+    padding: 14px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+.valuation-tooltip-title {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.valuation-tooltip-details {
+    display: grid;
+    gap: 7px;
+}
+
+.valuation-tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.valuation-tooltip-label {
+    color: var(--color-text-muted);
+}
+
+.valuation-tooltip-row strong {
+    color: var(--color-text);
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Individual player valuation comparison. */
+
+.valuation-empty {
+    padding: 28px 20px;
+    color: var(--color-text-muted);
+    background: var(--color-background);
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.valuation-empty p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+#valuation-content,
+#valuation-analysis {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.valuation-player-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.valuation-player-identity {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.valuation-player-identity h4 {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.valuation-player-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    min-width: 76px;
+    padding: 12px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.valuation-player-rating span {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.valuation-player-rating strong {
+    color: var(--color-accent);
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Zero-based monetary comparison bars. */
+
+.valuation-bars {
+    display: grid;
+    gap: 16px;
+    padding: 18px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.valuation-bars-heading {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.valuation-bar-row {
+    display: grid;
+    gap: 8px;
+}
+
+.valuation-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.valuation-bar-label strong {
+    flex-shrink: 0;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.valuation-bar-track {
+    width: 100%;
+    height: 16px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-radius: 4px;
+}
+
+.valuation-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+/* Neutral colors distinguish valuation sources without
+   reusing the scatterplot's positive/negative encoding. */
+
+.valuation-bar-row[data-series="listed"]
+.valuation-bar-fill {
+    background: #a6b7c7;
+}
+
+.valuation-bar-row[data-series="predicted"]
+.valuation-bar-fill {
+    background: #b99bea;
+}
+
+/* Educational interpretation and limitations. */
+
+.valuation-insight {
+    display: grid;
+    gap: 8px;
+    padding: 16px 18px;
+    background: var(--color-background);
+    border-left: 3px solid var(--color-text-muted);
+    border-radius: 0 8px 8px 0;
+}
+
+.valuation-insight strong {
+    color: var(--color-text);
+    font-size: 0.9rem;
+}
+
+.valuation-insight p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.valuation-insight[data-category="above"] {
+    border-left-color: #64d9a0;
+}
+
+.valuation-insight[data-category="below"] {
+    border-left-color: #72a7e9;
+}
+
+.valuation-insight[data-category="above"] strong {
+    color: #64d9a0;
+}
+
+.valuation-insight[data-category="below"] strong {
+    color: #72a7e9;
+}
+
+.valuation-budget-note {
+    margin: 0;
+    padding: 12px 14px;
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.valuation-limitations {
+    display: grid;
+    gap: 12px;
+    border-left: 3px solid #f1ba65;
+}
+
+.valuation-limitations p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+/* Responsive valuation layouts. */
+
+@media (max-width: 900px) {
+    .valuation-model-panel,
+    .valuation-chart-panel,
+    .valuation-detail-panel,
+    .valuation-limitations {
+        padding: 20px;
+    }
+
+    .valuation-metric-card {
+        padding: 14px;
+    }
+
+    .valuation-legend {
+        gap: 10px 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .valuation-section {
+        gap: 16px;
+        margin-top: 28px;
+        padding-top: 24px;
+    }
+
+    .valuation-model-panel,
+    .valuation-chart-panel,
+    .valuation-detail-panel,
+    .valuation-limitations {
+        gap: 16px;
+        padding: 14px;
+    }
+
+    .valuation-model-header,
+    .valuation-chart-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .valuation-metrics-grid,
+    .valuation-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .valuation-metric-card {
+        gap: 6px;
+        padding: 14px;
+    }
+
+    .valuation-distribution {
+        padding: 12px;
+    }
+
+    .valuation-distribution-summary {
+        gap: 10px;
+    }
+
+    .valuation-distribution-count {
+        font-size: 1.1rem;
+    }
+
+    .valuation-distribution-label {
+        font-size: 0.7rem;
+    }
+
+    .valuation-distribution-percentage {
+        font-size: 0.75rem;
+    }
+
+    .valuation-legend {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .valuation-legend-item {
+        font-size: 0.72rem;
+    }
+
+    .valuation-axis .tick text {
+        font-size: 22px;
+    }
+
+    .valuation-axis-label {
+        font-size: 23px;
+    }
+
+    .valuation-region-label {
+        font-size: 19px;
+    }
+
+    .valuation-player-summary {
+        gap: 12px;
+    }
+
+    .valuation-player-identity h4 {
+        font-size: 1.05rem;
+    }
+
+    .valuation-player-rating {
+        min-width: 64px;
+        padding: 10px;
+    }
+
+    .valuation-bars,
+    .valuation-insight {
+        padding: 12px;
+    }
+
+    .valuation-bar-label {
+        font-size: 0.78rem;
+    }
+
+    .valuation-tooltip {
+        padding: 10px;
+    }
+
+    .valuation-tooltip-row {
+        gap: 8px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .valuation-distribution-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .valuation-distribution-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .valuation-legend {
+        grid-template-columns: 1fr;
+    }
+}
