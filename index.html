@@ -83,6 +83,38 @@
                     valuations, creating important financial trade-offs.
                 </p>
             </div>
+
+            <!-- Quick navigation between the main scouting features. -->
+            <nav class="scouting-navigation"
+                 aria-label="Scouting section navigation">
+
+                <p class="scouting-navigation-label">
+                    Jump to section
+                </p>
+
+                <ul class="scouting-navigation-links">
+                    <li>
+                        <a href="#player-filters">Filters</a>
+                    </li>
+                    <li>
+                        <a href="#player-rating-chart">Rating vs. value</a>
+                    </li>
+                    <li>
+                        <a href="#player-results">Player results</a>
+                    </li>
+                    <li>
+                        <a href="#player-profile">Player profile</a>
+                    </li>
+                    <li>
+                        <a href="#player-radar">Compare players</a>
+                    </li>
+                    <li>
+                        <a href="#player-valuation">ML valuation</a>
+                    </li>
+                </ul>
+
+            </nav>
+
             <!-- Scouting controls shared by the chart and player results. -->
             <section id="player-filters"
                     class="visualization-panel filter-panel"
@@ -248,10 +280,15 @@
 
             </section>
 
-            <article class="visualization-panel">
+            <article id="player-rating-chart"
+                     class="visualization-panel"
+                     aria-labelledby="rating-chart-heading">
+
                 <div class="panel-heading">
                     <div>
-                        <h3>Player rating vs. market valuation</h3>
+                        <h3 id="rating-chart-heading">
+                            Player rating vs. market valuation
+                        </h3>
 
                         <p class="panel-description">
                             Each circle represents one player.

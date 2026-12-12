@@ -596,8 +596,8 @@
 /* Empty state provides guidance before a player is selected. */
 
 .profile-empty {
-    margin-top: 24px;
-    padding: 32px 20px;
+    margin-top: 20px;
+    padding: 20px;
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-medium);
     background: var(--color-background);
@@ -873,26 +873,26 @@
 
 #transfer-history-records {
     display: grid;
-    gap: 12px;
+    gap: 8px;
 }
 
 .profile-transfer-record {
     min-width: 0;
-    padding: 16px;
+    padding: 12px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
     background: var(--color-surface);
 }
 
 .profile-transfer-date {
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     color: var(--color-text-muted);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
 }
 
 .profile-transfer-clubs {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
     color: var(--color-text);
     font-size: 15px;
     font-weight: 600;
@@ -905,7 +905,7 @@
 }
 
 .profile-transfer-financials .profile-fact {
-    padding: 10px 12px;
+    padding: 8px 12px;
 }
 
 .profile-transfer-financials .profile-fact dd {
@@ -2059,7 +2059,7 @@
 /* Individual player valuation comparison. */
 
 .valuation-empty {
-    padding: 28px 20px;
+    padding: 20px;
     color: var(--color-text-muted);
     background: var(--color-background);
     border: 1px dashed var(--color-border);
@@ -2393,5 +2393,86 @@
 
     .valuation-legend {
         grid-template-columns: 1fr;
+    }
+}
+
+
+/* Quick navigation between scouting features. */
+
+.scouting-navigation {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+}
+
+.scouting-navigation-label {
+    margin-bottom: 10px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.scouting-navigation-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.scouting-navigation-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.scouting-navigation-links a:hover,
+.scouting-navigation-links a:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Leave space above each destination after anchor navigation. */
+
+#player-filters,
+#player-rating-chart,
+#player-results,
+#player-profile,
+#player-radar,
+#player-valuation {
+    scroll-margin-top: 24px;
+}
+
+/* Keep navigation compact and accessible on mobile screens. */
+
+@media (max-width: 640px) {
+    .scouting-navigation {
+        padding: 14px;
+    }
+
+    .scouting-navigation-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .scouting-navigation-links a {
+        width: 100%;
+        padding-inline: 8px;
+        font-size: 13px;
+        text-align: center;
     }
 }
