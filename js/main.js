@@ -35,6 +35,13 @@ import {
     getRoleName
 } from "./squad/pitch.js";
 
+import {
+    DEFAULT_FORMATION_ID,
+    FORMATION_NOTES,
+    createFormationSelector,
+    matchSlots
+} from "./squad/formations.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
@@ -143,15 +150,18 @@ function updateSelectedPlayer(state) {
 }
 
 /**
- * Show the pitch. It loads separately so that a problem here does not
- * take down the scouting interface.
+ * Show the formation menu and pitch. They load separately so that a
+ * problem here does not take down the scouting interface.
  */
 async function initializePitch() {
     try {
         const { formations } = await d3.json(DATA_PATHS.formations);
-        const formation = formations[0];
         const status = document.querySelector("#pitch-status");
+        const note = document.querySelector("#formation-note");
 
+        let formation = formations.find(
+            item => item.id === DEFAULT_FORMATION_ID
+        );
         let selectedSlotId = null;
 
         const pitch = createPitch(
@@ -163,17 +173,47 @@ async function initializePitch() {
                         ? null
                         : slot.slot_id;
 
-                    pitch.render(formation, selectedSlotId);
-
-                    status.textContent = selectedSlotId
-                        ? `${getRoleName(slot.role)} selected.`
-                        : `${formation.id} formation.`;
+                    render();
                 }
             }
         );
 
-        pitch.render(formation);
-        status.textContent = `${formation.id} formation.`;
+        function render() {
+            pitch.render(formation, selectedSlotId);
+            note.textContent = FORMATION_NOTES[formation.id] ?? "";
+
+            const selected = formation.slots.find(
+                slot => slot.slot_id === selectedSlotId
+            );
+
+            status.textContent = selected
+                ? `${getRoleName(selected.role)} selected.`
+                : `${formation.id} formation.`;
+        }
+
+        createFormationSelector(
+            document.querySelector("#formation-selector"),
+            formations,
+            {
+                selectedId: formation.id,
+                onChange(nextFormation) {
+                    // Keep the same marker selected in its new position.
+                    const matches = matchSlots(
+                        formation.slots,
+                        nextFormation.slots
+                    );
+
+                    selectedSlotId = [...matches].find(
+                        ([, oldId]) => oldId === selectedSlotId
+                    )?.[0] ?? null;
+
+                    formation = nextFormation;
+                    render();
+                }
+            }
+        );
+
+        render();
         document.querySelector("#squad-builder").hidden = false;
 
     } catch (error) {

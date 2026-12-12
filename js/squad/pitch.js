@@ -6,12 +6,15 @@
  * handled by other modules.
  */
 
+import { matchSlots } from "./formations.js";
+
 // A 68 m x 105 m pitch at ten SVG units per meter.
 export const PITCH_WIDTH = 680;
 export const PITCH_LENGTH = 1050;
 
 const PITCH_PADDING = 12;
 const SLOT_RADIUS = 40;
+const MOVE_DURATION = 600;
 
 const ROLE_NAMES = {
     GK: "Goalkeeper",
@@ -129,19 +132,39 @@ export function createPitch(container, { onSlotSelect } = {}) {
 
     const slotLayer = svg.append("g");
 
+    // Each marker keeps a token as formations change, so it can slide to
+    // its new position instead of being redrawn.
+    let previousSlots = [];
+    let tokens = new Map();
+
+    const getTransform = slot => {
+        const point = toPitchPoint(slot);
+
+        return `translate(${point.x}, ${point.y})`;
+    };
+
     function render(formation, selectedSlotId = null) {
         svg.attr(
             "aria-label",
             `${formation.id} formation, attacking toward the top`
         );
 
+        const matches = matchSlots(previousSlots, formation.slots);
+
+        tokens = new Map(formation.slots.map((slot, index) => [
+            slot.slot_id,
+            tokens.get(matches.get(slot.slot_id)) ?? index
+        ]));
+        previousSlots = formation.slots;
+
         const slots = slotLayer.selectAll(".pitch-slot")
-            .data(formation.slots, slot => slot.slot_id)
+            .data(formation.slots, slot => tokens.get(slot.slot_id))
             .join(enter => {
                 const group = enter.append("g")
                     .attr("class", "pitch-slot")
                     .attr("role", "button")
-                    .attr("tabindex", 0);
+                    .attr("tabindex", 0)
+                    .attr("transform", getTransform);
 
                 group.append("circle")
                     .attr("r", SLOT_RADIUS);
@@ -159,11 +182,6 @@ export function createPitch(container, { onSlotSelect } = {}) {
                 "aria-label",
                 slot => `${getRoleName(slot.role)} (${slot.slot_id})`
             )
-            .attr("transform", slot => {
-                const point = toPitchPoint(slot);
-
-                return `translate(${point.x}, ${point.y})`;
-            })
             .on("click", (event, slot) => onSlotSelect?.(slot))
             .on("keydown", (event, slot) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -175,6 +193,14 @@ export function createPitch(container, { onSlotSelect } = {}) {
 
         slots.select("text")
             .text(slot => slot.role);
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        slots.transition()
+            .duration(reduceMotion ? 0 : MOVE_DURATION)
+            .attr("transform", getTransform);
     }
 
     return {

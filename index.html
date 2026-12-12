@@ -988,12 +988,20 @@
                 <h2>Every position asks for something different</h2>
 
                 <p>
-                    A starting XI has eleven roles to fill. Select a
-                    position on the pitch to see which role it plays.
+                    A starting XI has eleven roles to fill. Choose a
+                    formation to see how those roles change, then select
+                    a position on the pitch.
                 </p>
             </div>
 
             <div class="visualization-panel">
+                <fieldset id="formation-selector" class="formation-selector">
+                    <legend>Formation</legend>
+                </fieldset>
+
+                <p id="formation-note" class="formation-note"
+                   aria-live="polite"></p>
+
                 <div class="pitch-layout">
                     <div id="squad-pitch"></div>
 
