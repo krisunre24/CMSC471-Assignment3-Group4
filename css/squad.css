@@ -1,0 +1,85 @@
+/*
+ * Squad builder styles: the interactive pitch and its slots.
+ */
+
+.pitch-layout {
+    max-width: 520px;
+    margin: 20px auto 0;
+}
+
+.pitch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1d6b45;
+    border-radius: var(--radius-medium);
+}
+
+.pitch-markings rect,
+.pitch-markings line,
+.pitch-markings circle,
+.pitch-markings path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 3;
+}
+
+.pitch-markings .pitch-stripe {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: none;
+}
+
+.pitch-slot {
+    cursor: pointer;
+}
+
+.pitch-slot circle {
+    fill: var(--color-surface);
+    stroke: var(--color-text);
+    stroke-width: 3;
+    transition: fill 150ms, stroke 150ms;
+}
+
+.pitch-slot text {
+    fill: var(--color-text);
+    font-size: 26px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.pitch-slot:hover circle {
+    fill: var(--color-surface-raised);
+    stroke: var(--color-accent);
+}
+
+.pitch-slot:focus {
+    outline: none;
+}
+
+.pitch-slot:focus-visible circle {
+    stroke: var(--color-midfielder);
+    stroke-width: 9;
+}
+
+.pitch-slot.is-selected circle {
+    fill: var(--color-accent);
+    stroke: var(--color-text);
+}
+
+.pitch-slot.is-selected text {
+    fill: var(--color-background);
+}
+
+.pitch-status {
+    margin: 14px 0 0;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pitch-slot circle {
+        transition: none;
+    }
+}

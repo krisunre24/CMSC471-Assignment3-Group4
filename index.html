@@ -14,6 +14,7 @@
 
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/scouting.css">
+    <link rel="stylesheet" href="css/squad.css">
 
     <!-- D3 provides the scales, axes, marks, and interactions. -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -978,6 +979,28 @@
                     for other positions in your starting XI.
                 </p>
             </aside>
+        </section>
+
+        <section id="squad-builder" class="chapter" hidden>
+            <div class="chapter-heading">
+                <p class="eyebrow">02 / Build your squad</p>
+
+                <h2>Every position asks for something different</h2>
+
+                <p>
+                    A starting XI has eleven roles to fill. Select a
+                    position on the pitch to see which role it plays.
+                </p>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="pitch-layout">
+                    <div id="squad-pitch"></div>
+
+                    <p id="pitch-status" class="pitch-status"
+                       aria-live="polite"></p>
+                </div>
+            </div>
         </section>
 
     </main>

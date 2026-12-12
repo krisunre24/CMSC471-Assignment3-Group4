@@ -30,10 +30,16 @@ import {
     createPlayerValuation
 } from "./scouting/valuationChart.js";
 
+import {
+    createPitch,
+    getRoleName
+} from "./squad/pitch.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
-    transferHistory: "./data/processed/transfer_history.json"
+    transferHistory: "./data/processed/transfer_history.json",
+    formations: "./data/processed/formations.json"
 };
 
 /**
@@ -137,6 +143,45 @@ function updateSelectedPlayer(state) {
 }
 
 /**
+ * Show the pitch. It loads separately so that a problem here does not
+ * take down the scouting interface.
+ */
+async function initializePitch() {
+    try {
+        const { formations } = await d3.json(DATA_PATHS.formations);
+        const formation = formations[0];
+        const status = document.querySelector("#pitch-status");
+
+        let selectedSlotId = null;
+
+        const pitch = createPitch(
+            document.querySelector("#squad-pitch"),
+            {
+                onSlotSelect(slot) {
+                    // Choosing the selected slot again clears it.
+                    selectedSlotId = slot.slot_id === selectedSlotId
+                        ? null
+                        : slot.slot_id;
+
+                    pitch.render(formation, selectedSlotId);
+
+                    status.textContent = selectedSlotId
+                        ? `${getRoleName(slot.role)} selected.`
+                        : `${formation.id} formation.`;
+                }
+            }
+        );
+
+        pitch.render(formation);
+        status.textContent = `${formation.id} formation.`;
+        document.querySelector("#squad-builder").hidden = false;
+
+    } catch (error) {
+        console.error("Pitch initialization failed:", error);
+    }
+}
+
+/**
  * Initialize the website after its required datasets have loaded.
  */
 async function initializeApp() {
@@ -228,3 +273,4 @@ async function initializeApp() {
 }
 
 initializeApp();
+initializePitch();
