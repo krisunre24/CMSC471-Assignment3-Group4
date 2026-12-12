@@ -424,6 +424,143 @@
 
             </section>
 
+            <!-- Detailed scouting information for the selected player. -->
+            <section id="player-profile"
+                    class="visualization-panel profile-panel"
+                    aria-labelledby="profile-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="profile-heading">Explore an individual player</h3>
+
+                        <p class="panel-description">
+                            Examine player abilities, positional suitability,
+                            and financial history before making squad decisions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Provide guidance when no player is selected. -->
+                <div id="profile-empty" class="profile-empty">
+                    <h4>No player selected</h4>
+
+                    <p>
+                        Select a player from the scatterplot or scouting results
+                        to explore their detailed profile.
+                    </p>
+                </div>
+
+                <!-- Player information is populated from shared application state. -->
+                <div id="profile-content" hidden>
+
+                    <div id="profile-identity" class="profile-identity">
+                    </div>
+
+                    <dl id="profile-facts" class="profile-facts">
+                    </dl>
+
+                    <div class="profile-analysis-grid">
+
+                        <!-- Position ratings explain suitability for different roles. -->
+                        <section class="profile-subsection"
+                                aria-labelledby="position-ratings-heading">
+
+                            <h4 id="position-ratings-heading">
+                                Position suitability
+                            </h4>
+
+                            <p class="profile-description">
+                                Compare the player's FC26 base ratings across
+                                different positions.
+                            </p>
+
+                            <div id="profile-position-ratings">
+                            </div>
+
+                            <p class="profile-note">
+                                Ratings use a 0–100 scale. Position modifiers
+                                are excluded from the displayed values.
+                            </p>
+
+                        </section>
+
+                        <!-- Attributes depend on the player's primary role. -->
+                        <section class="profile-subsection"
+                                aria-labelledby="player-attributes-heading">
+
+                            <h4 id="player-attributes-heading">
+                                Detailed player attributes
+                            </h4>
+
+                            <p id="profile-attribute-description"
+                            class="profile-description">
+                            </p>
+
+                            <div id="profile-attributes">
+                            </div>
+
+                            <p class="profile-note">
+                                FC26 attributes are game-derived assessments,
+                                not direct measurements of real-world performance.
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                    <!-- Historical records are requested only when needed. -->
+                    <section class="profile-subsection profile-transfer-section"
+                            aria-labelledby="transfer-history-heading">
+
+                        <h4 id="transfer-history-heading">
+                            Historical transfer information
+                        </h4>
+
+                        <p class="profile-description">
+                            Explore previous club movements and recorded
+                            financial information.
+                        </p>
+
+                        <dl id="profile-transfer-summary"
+                            class="profile-transfer-summary">
+                        </dl>
+
+                        <button id="toggle-transfer-history"
+                                class="secondary-button"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="profile-transfer-history">
+                            View transfer history
+                        </button>
+
+                        <div id="profile-transfer-history" hidden>
+
+                            <p id="transfer-history-status"
+                            class="profile-description"
+                            role="status"
+                            aria-live="polite">
+                            </p>
+
+                            <div id="transfer-history-records">
+                            </div>
+
+                        </div>
+
+                        <p class="profile-note">
+                            Recorded transfer fees and market valuations are
+                            different financial measures. Unknown fees are not
+                            equivalent to zero fees.
+                        </p>
+
+                    </section>
+
+                    <p id="profile-source-note" class="profile-note">
+                    </p>
+
+                </div>
+
+            </section>
+
             <aside class="learning-note">
                 <h3>What should you notice?</h3>
 

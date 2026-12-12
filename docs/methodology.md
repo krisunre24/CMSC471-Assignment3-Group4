@@ -560,3 +560,120 @@ Model valuation gaps represent differences between estimated and listed market v
 Automated JavaScript tests validate shared application state rather than browser-specific rendering and DOM interactions. These interactions were evaluated through manual browser testing.
 
 Responsive testing was performed using browser device emulation rather than physical mobile and tablet devices. Comprehensive accessibility and public deployment testing remain necessary.
+
+## Interactive Player Scouting Profiles
+
+### Purpose
+
+The player scouting profile extends the rating and market valuation scatterplot and filtered player results by providing a detailed view of an individual player. It helps users understand why players with similar overall ratings may differ in positional suitability, technical ability, physical characteristics, and financial history.
+
+Rather than relying exclusively on overall ratings, users can inspect the characteristics that may influence squad construction decisions.
+
+### Player Information
+
+Each profile presents the selected player's:
+
+- Short and full name, club, league, and nationality.
+- Primary and additional listed positions.
+- Overall and potential ratings.
+- Age, height, and weight.
+- Preferred foot, weak foot rating, and skill moves rating.
+- Listed market valuation and valuation date.
+- Position-specific ratings and individual attributes.
+- Historical transfer summary and detailed transfer records.
+
+Unavailable information is displayed as unknown rather than being replaced with misleading numerical values.
+
+### Position Suitability
+
+Position suitability is visualized using horizontal bars on a consistent 0–100 scale. Outfield players are evaluated across common tactical positions, with additional listed tactical variants included when available.
+
+The bars are sorted from highest to lowest rating. Colors follow the positional group encoding established in the scatterplot:
+
+- Green: forwards.
+- Gold: midfielders.
+- Blue: defenders.
+- Purple: goalkeepers.
+
+Primary and additional listed positions are explicitly identified. Goalkeepers display their goalkeeper-specific position rating rather than irrelevant outfield suitability ratings.
+
+The visualization uses the base FC26 position ratings without applying their associated modifiers. This provides a consistent, provisional measure of positional suitability while avoiding unsupported assumptions about the meaning of the modifiers.
+
+### Individual Player Attributes
+
+Individual attributes are displayed using horizontal bars with numerical labels and a consistent 0–100 scale.
+
+Outfield profiles include 15 technical and physical attributes covering acceleration, sprint speed, stamina, strength, vision, finishing, crossing, passing, interceptions, tackling, marking, composure, ball control, and heading.
+
+Goalkeeper profiles instead display six role-specific attributes: diving, handling, kicking, reflexes, speed, and positioning.
+
+Attributes are sorted by rating to make individual strengths and weaknesses easier to identify. Missing or invalid ratings are excluded rather than treated as zero.
+
+### Historical Transfer Information
+
+The profile initially displays a compact transfer summary containing the number of recorded transfers, number of known fees, latest recorded transfer date, and latest recorded fee.
+
+Users can expand the detailed transfer history to inspect historical club movements, transfer dates, seasons, recorded fees, and market valuations at the time of transfer.
+
+Records are ordered from most recent to oldest. Distinct transfers occurring on the same date are preserved.
+
+Missing transfer fees are distinguished from recorded zero fees. Ambiguous latest transfer fees are explicitly identified instead of being presented as confirmed numerical amounts.
+
+### Lazy Loading and Performance
+
+The historical transfer dataset is approximately 12.7 MB and is not required for initial player exploration.
+
+To reduce unnecessary startup requests, detailed transfer history is loaded only when explicitly requested by the user. Successful requests are cached for subsequent use, and concurrent requests share the same loading operation.
+
+Failed requests can be retried. Outdated asynchronous responses are ignored when the user changes their selection or closes the transfer history, preventing information from a previously selected player from appearing in the current profile.
+
+### Interaction and Shared State
+
+The profile subscribes to the existing application state, ensuring consistent player selection across the scatterplot, filtered results table, compact selection summary, and detailed scouting profile.
+
+Selecting a player updates all profile sections. Clearing the selection or applying filters that exclude the selected player returns the profile to its empty state.
+
+A navigation link beneath the scatterplot provides direct access to the detailed profile without changing the selected player.
+
+The implementation uses D3 data joins, linear scales, and event-driven updates alongside semantic HTML and responsive CSS.
+
+### Implementation
+
+The feature is organized across the following files:
+
+- `index.html`: profile structure, explanatory text, and transfer history controls.
+- `js/scouting/playerProfile.js`: profile rendering, data formatting, position and attribute extraction, transfer history retrieval, and lazy loading.
+- `js/main.js`: integration with the shared application state and existing scouting components.
+- `css/scouting.css`: profile layout, rating bars, transfer records, responsive styling, and visual consistency.
+- `tests/test_player_profile.mjs`: automated unit tests for profile logic and transfer history loading.
+
+Reusable helper functions separate data processing from visual rendering, allowing the underlying logic to be tested independently of the browser.
+
+### Validation
+
+The feature was evaluated through manual browser testing and automated unit and regression tests.
+
+Manual testing covered player selection synchronization, profile navigation, switching between players, goalkeeper-specific displays, deselection, filtering, transfer history expansion, request caching, missing transfer fees, and network failure recovery.
+
+The automated testing results were:
+
+| Test category | Passed | Failed |
+|---|---:|---:|
+| Player scouting profile tests | 107 | 0 |
+| Existing JavaScript state tests | 97 | 0 |
+| Python preprocessing and machine learning tests | 281 | 0 |
+| Total | 485 | 0 |
+
+JavaScript syntax checks and Git whitespace checks also passed.
+
+The automated profile tests cover data formatting, date validation, positional suitability, role-specific attributes, transfer summaries, historical record retrieval, asynchronous loading, caching, and error recovery. Browser interactions were evaluated separately through manual testing.
+
+### Limitations
+
+FC26 ratings are game-derived assessments rather than direct measurements of real-world player performance. Position ratings should therefore be interpreted as approximate indicators of suitability.
+
+Historical transfer records may contain missing or ambiguous financial information. Listed market valuations are estimates and should not be interpreted as guaranteed transfer prices.
+
+Although lazy loading reduces initial network requests, the complete transfer history dataset is downloaded when first requested. Further dataset optimization may be beneficial before deployment.
+
+The profile supports individual player exploration. Dedicated radar chart comparisons and predicted-versus-listed market valuation visualizations are planned as separate features.

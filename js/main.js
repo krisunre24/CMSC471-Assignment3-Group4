@@ -18,9 +18,14 @@ import {
     createPlayerFilters
 } from "./scouting/playerFilters.js";
 
+import {
+    createPlayerProfile
+} from "./scouting/playerProfile.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
-    metadata: "./data/processed/metadata.json"
+    metadata: "./data/processed/metadata.json",
+    transferHistory: "./data/processed/transfer_history.json"
 };
 
 /**
@@ -80,12 +85,12 @@ function updatePlayerCount(state) {
 }
 
 /**
- * Display an initial player summary until the full profile is implemented.
+ * Display a compact player summary with access to the detailed profile.
  */
 function updateSelectedPlayer(state) {
     const container = d3.select("#selected-player-summary");
 
-    // Clear previous text and elements before rendering the selection.
+    // Clear the previous selection before rendering the current player.
     container.text("");
 
     const player = state.selectedPlayer;
@@ -105,7 +110,7 @@ function updateSelectedPlayer(state) {
     container.append("p")
         .text(
             `${player.club_name ?? "Unknown club"} · ` +
-            `${player.primary_position} · Age ${player.age}`
+            `${player.primary_position} · Age ${player.age ?? "Unknown"}`
         );
 
     container.append("p")
@@ -115,6 +120,12 @@ function updateSelectedPlayer(state) {
                 formatCurrency(player.market_value_in_eur)
             }`
         );
+
+    // Provide direct access without interrupting chart exploration.
+    container.append("a")
+        .attr("href", "#player-profile")
+        .attr("class", "profile-navigation-link")
+        .text("View full scouting profile →");
 }
 
 /**
@@ -150,6 +161,13 @@ async function initializeApp() {
 
         // Connect scouting controls and results to the shared player state.
         createPlayerFilters(appState);
+
+        // Connect the detailed profile to the same player selection.
+        createPlayerProfile(
+            document.querySelector("#player-profile"),
+            appState,
+            DATA_PATHS.transferHistory
+        );
 
         const initialState = appState.getState();
 
