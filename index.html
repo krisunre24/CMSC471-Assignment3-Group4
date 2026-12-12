@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Building the Best XI
+        CMSC471 Assignment 3 | Group 4
+        Main entry point for the interactive soccer squad explainer.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Building the Best XI | Soccer Squad Construction</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/scouting.css">
+
+    <!-- D3 provides the scales, axes, marks, and interactions. -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="page-container header-content">
+            <a class="site-brand" href="#introduction">
+                Building the Best XI
+            </a>
+
+            <span class="course-label">
+                CMSC471 | Group 4
+            </span>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <!-- Introduce the constrained optimization problem. -->
+        <section id="introduction" class="hero">
+            <p class="eyebrow">An interactive soccer explainer</p>
+
+            <h1>Building the Best XI</h1>
+
+            <p class="hero-subtitle">
+                The trade-offs behind soccer squad construction
+            </p>
+
+            <p class="hero-description">
+                Building a strong soccer team is about more than signing
+                the highest-rated players. Clubs must balance player
+                ability, positional needs, teammate compatibility,
+                and a limited transfer budget.
+            </p>
+
+            <p class="hero-description">
+                Explore these trade-offs using historical player valuations
+                and FC26 ratings, and discover why the best individual
+                players do not necessarily make the best team.
+            </p>
+
+            <a class="primary-button" href="#scouting">
+                Start exploring
+            </a>
+        </section>
+
+        <!-- Report loading failures instead of displaying an empty chart. -->
+        <div id="app-status" class="app-status"
+             role="status" aria-live="polite">
+            Loading player data...
+        </div>
+
+        <section id="scouting" class="chapter" hidden>
+            <div class="chapter-heading">
+                <p class="eyebrow">01 / Explore the players</p>
+
+                <h2>Does a better player always cost more?</h2>
+
+                <p>
+                    Before constructing a squad, explore the relationship
+                    between player ability and market valuation. Players
+                    with similar overall ratings can have very different
+                    valuations, creating important financial trade-offs.
+                </p>
+            </div>
+
+            <!-- Quick navigation between the main scouting features. -->
+            <nav class="scouting-navigation"
+                 aria-label="Scouting section navigation">
+
+                <p class="scouting-navigation-label">
+                    Jump to section
+                </p>
+
+                <ul class="scouting-navigation-links">
+                    <li>
+                        <a href="#player-filters">Filters</a>
+                    </li>
+                    <li>
+                        <a href="#player-rating-chart">Rating vs. value</a>
+                    </li>
+                    <li>
+                        <a href="#player-results">Player results</a>
+                    </li>
+                    <li>
+                        <a href="#player-profile">Player profile</a>
+                    </li>
+                    <li>
+                        <a href="#player-radar">Compare players</a>
+                    </li>
+                    <li>
+                        <a href="#player-valuation">ML valuation</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+            <!-- Scouting controls shared by the chart and player results. -->
+            <section id="player-filters"
+                    class="visualization-panel filter-panel"
+                    aria-labelledby="filter-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="filter-heading">Find the right players</h3>
+
+                        <p class="panel-description">
+                            Narrow your search by position, ability,
+                            club, nationality, and available budget.
+                        </p>
+                    </div>
+
+                    <button id="reset-filters"
+                            class="secondary-button"
+                            type="button">
+                        Reset filters
+                    </button>
+                </div>
+
+                <!-- Search supports both abbreviated and full player names. -->
+                <div class="filter-field search-field">
+                    <label for="player-search">Search players</label>
+
+                    <input id="player-search"
+                        type="search"
+                        placeholder="Search by player name..."
+                        autocomplete="off">
+                </div>
+
+                <!-- Categorical filters are populated from the player dataset. -->
+                <div class="filter-grid">
+
+                    <div class="filter-field">
+                        <label for="position-group-filter">
+                            Positional group
+                        </label>
+
+                        <select id="position-group-filter">
+                            <option value="All">All groups</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="position-filter">
+                            Primary position
+                        </label>
+
+                        <select id="position-filter">
+                            <option value="All">All positions</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="league-filter">League</label>
+
+                        <select id="league-filter">
+                            <option value="All">All leagues</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="club-filter">Club</label>
+
+                        <select id="club-filter">
+                            <option value="All">All clubs</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="nationality-filter">Nationality</label>
+
+                        <select id="nationality-filter">
+                            <option value="All">All nationalities</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Numerical ranges use inclusive minimum and maximum values. -->
+                <div class="filter-range-grid">
+
+                    <fieldset class="range-filter">
+                        <legend>Overall rating</legend>
+
+                        <div class="range-inputs">
+
+                            <div class="filter-field">
+                                <label for="minimum-rating">Minimum</label>
+
+                                <input id="minimum-rating"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value="0">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="maximum-rating">Maximum</label>
+
+                                <input id="maximum-rating"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value="100">
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="range-filter">
+                        <legend>Listed market valuation (€ millions)</legend>
+
+                        <div class="range-inputs">
+
+                            <div class="filter-field">
+                                <label for="minimum-valuation">Minimum</label>
+
+                                <input id="minimum-valuation"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value="0">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="maximum-valuation">Maximum</label>
+
+                                <input id="maximum-valuation"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="No limit">
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <p class="filter-help">
+                    All active filters are applied together.
+                    For example, enter 20 as the maximum valuation
+                    to find players valued at €20 million or less.
+                </p>
+
+                <p id="filter-error"
+                class="filter-error"
+                role="alert"
+                hidden>
+                </p>
+
+                <div class="filter-footer">
+                    <span id="filter-result-count"
+                        aria-live="polite">
+                        Loading players...
+                    </span>
+                </div>
+
+            </section>
+
+            <article id="player-rating-chart"
+                     class="visualization-panel"
+                     aria-labelledby="rating-chart-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="rating-chart-heading">
+                            Player rating vs. market valuation
+                        </h3>
+
+                        <p class="panel-description">
+                            Each circle represents one player.
+                            Color indicates their primary positional group.
+                        </p>
+                    </div>
+
+                    <span id="player-count" class="player-count"></span>
+                </div>
+
+                <div id="position-legend"
+                     class="chart-legend"
+                     aria-label="Positional group legend">
+                </div>
+
+                <div id="player-scatterplot"
+                     class="scatterplot-container">
+                </div>
+
+                <p class="chart-instructions">
+                    Hover over a player to inspect their information.
+                    Click a point to select that player.
+                </p>
+
+                <p class="chart-note">
+                    Market valuations use a logarithmic scale to make
+                    differences across inexpensive and expensive players
+                    easier to distinguish.
+                </p>
+
+                <div id="selected-player-summary"
+                     class="selected-player-summary"
+                     aria-live="polite">
+                    Select a player to explore their rating and valuation.
+                </div>
+            </article>
+
+
+            <!-- Paginated results provide access to overlapping chart points. -->
+            <section id="player-results"
+                    class="visualization-panel results-panel"
+                    aria-labelledby="results-heading">
+
+                <div class="panel-heading results-heading">
+                    <div>
+                        <h3 id="results-heading">Player scouting results</h3>
+
+                        <p class="panel-description">
+                            Compare matching players and select one
+                            to explore their individual characteristics.
+                        </p>
+                    </div>
+
+                    <div class="filter-field sort-field">
+                        <label for="player-sort">Sort by</label>
+
+                        <select id="player-sort">
+                            <option value="rating">
+                                Rating: high to low
+                            </option>
+
+                            <option value="ratingAscending">
+                                Rating: low to high
+                            </option>
+
+                            <option value="price">
+                                Valuation: low to high
+                            </option>
+
+                            <option value="priceDescending">
+                                Valuation: high to low
+                            </option>
+
+                            <option value="potential">
+                                Potential: high to low
+                            </option>
+
+                            <option value="ageAscending">
+                                Age: youngest first
+                            </option>
+
+                            <option value="ageDescending">
+                                Age: oldest first
+                            </option>
+
+                            <option value="valuationGap">
+                                Model valuation gap: highest first
+                            </option>
+
+                            <option value="name">
+                                Player name: A to Z
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-table-container">
+
+                    <table class="player-results-table"
+                        aria-label="Matching soccer players">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Player</th>
+                                <th scope="col">Position</th>
+                                <th scope="col">Club</th>
+                                <th scope="col">Age</th>
+                                <th scope="col">Rating</th>
+                                <th scope="col">Potential</th>
+                                <th scope="col">Listed value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="player-results-body">
+                            <!-- Player rows are rendered by playerFilters.js. -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="no-player-results"
+                    class="empty-results"
+                    hidden>
+
+                    <h4>No matching players</h4>
+
+                    <p>
+                        Try adjusting your filters or increasing
+                        your maximum valuation.
+                    </p>
+
+                </div>
+
+                <p class="chart-note">
+                    Listed valuations are market estimates.
+                    Model valuation gaps are based on statistical predictions,
+                    not guaranteed transfer opportunities.
+                </p>
+
+                <!-- Pagination limits the number of rendered table rows. -->
+                <div class="pagination-controls">
+
+                    <span id="results-page-summary"
+                        aria-live="polite">
+                        Showing 0 players
+                    </span>
+
+                    <div class="pagination-buttons">
+
+                        <button id="previous-page"
+                                class="secondary-button"
+                                type="button"
+                                disabled>
+                            Previous
+                        </button>
+
+                        <span id="current-page">Page 1 of 1</span>
+
+                        <button id="next-page"
+                                class="secondary-button"
+                                type="button"
+                                disabled>
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Detailed scouting information for the selected player. -->
+            <section id="player-profile"
+                    class="visualization-panel profile-panel"
+                    aria-labelledby="profile-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="profile-heading">Explore an individual player</h3>
+
+                        <p class="panel-description">
+                            Examine player abilities, positional suitability,
+                            and financial history before making squad decisions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Provide guidance when no player is selected. -->
+                <div id="profile-empty" class="profile-empty">
+                    <h4>No player selected</h4>
+
+                    <p>
+                        Select a player from the scatterplot or scouting results
+                        to explore their detailed profile.
+                    </p>
+                </div>
+
+                <!-- Player information is populated from shared application state. -->
+                <div id="profile-content" hidden>
+
+                    <div id="profile-identity" class="profile-identity">
+                    </div>
+
+                    <dl id="profile-facts" class="profile-facts">
+                    </dl>
+
+                    <div class="profile-analysis-grid">
+
+                        <!-- Position ratings explain suitability for different roles. -->
+                        <section class="profile-subsection"
+                                aria-labelledby="position-ratings-heading">
+
+                            <h4 id="position-ratings-heading">
+                                Position suitability
+                            </h4>
+
+                            <p class="profile-description">
+                                Compare the player's FC26 base ratings across
+                                different positions.
+                            </p>
+
+                            <div id="profile-position-ratings">
+                            </div>
+
+                            <p class="profile-note">
+                                Ratings use a 0–100 scale. Position modifiers
+                                are excluded from the displayed values.
+                            </p>
+
+                        </section>
+
+                        <!-- Attributes depend on the player's primary role. -->
+                        <section class="profile-subsection"
+                                aria-labelledby="player-attributes-heading">
+
+                            <h4 id="player-attributes-heading">
+                                Detailed player attributes
+                            </h4>
+
+                            <p id="profile-attribute-description"
+                            class="profile-description">
+                            </p>
+
+                            <div id="profile-attributes">
+                            </div>
+
+                            <p class="profile-note">
+                                FC26 attributes are game-derived assessments,
+                                not direct measurements of real-world performance.
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                    <!-- Historical records are requested only when needed. -->
+                    <section class="profile-subsection profile-transfer-section"
+                            aria-labelledby="transfer-history-heading">
+
+                        <h4 id="transfer-history-heading">
+                            Historical transfer information
+                        </h4>
+
+                        <p class="profile-description">
+                            Explore previous club movements and recorded
+                            financial information.
+                        </p>
+
+                        <dl id="profile-transfer-summary"
+                            class="profile-transfer-summary">
+                        </dl>
+
+                        <button id="toggle-transfer-history"
+                                class="secondary-button"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="profile-transfer-history">
+                            View transfer history
+                        </button>
+
+                        <div id="profile-transfer-history" hidden>
+
+                            <p id="transfer-history-status"
+                            class="profile-description"
+                            role="status"
+                            aria-live="polite">
+                            </p>
+
+                            <div id="transfer-history-records">
+                            </div>
+
+                        </div>
+
+                        <p class="profile-note">
+                            Recorded transfer fees and market valuations are
+                            different financial measures. Unknown fees are not
+                            equivalent to zero fees.
+                        </p>
+
+                    </section>
+
+                    <p id="profile-source-note" class="profile-note">
+                    </p>
+
+                </div>
+
+            </section>
+            <!-- Compare role-specific abilities across selected players. -->
+            <section id="player-radar"
+                    class="visualization-panel radar-panel"
+                    aria-labelledby="radar-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="radar-heading">Compare player strengths</h3>
+
+                        <p class="panel-description">
+                            Players with similar overall ratings can offer
+                            different strengths. Compare their abilities to
+                            identify which player better fits your squad's needs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Explain how to begin when no primary player is selected. -->
+                <div id="radar-empty" class="profile-empty">
+
+                    <h4>No player selected</h4>
+
+                    <p>
+                        Select a player from the scatterplot or scouting
+                        results to explore their abilities and compare them
+                        with another player.
+                    </p>
+
+                </div>
+
+                <div id="radar-content" hidden>
+
+                    <!-- Comparison selection is independent of scouting filters. -->
+                    <section class="radar-comparison-controls"
+                            aria-labelledby="radar-comparison-heading">
+
+                        <div class="radar-controls-heading">
+
+                            <h4 id="radar-comparison-heading">
+                                Compare with another player
+                            </h4>
+
+                            <button id="clear-radar-comparison"
+                                    class="secondary-button"
+                                    type="button"
+                                    disabled>
+                                Clear comparison
+                            </button>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="radar-player-search">
+                                Find a comparison player
+                            </label>
+
+                            <input id="radar-player-search"
+                                type="search"
+                                placeholder="Search by player name..."
+                                autocomplete="off"
+                                aria-describedby="radar-search-help">
+
+                        </div>
+
+                        <p id="radar-search-help" class="filter-help">
+                            Search across the full player dataset.
+                            Comparisons are restricted to players with
+                            compatible attribute types.
+                        </p>
+
+                        <p id="radar-search-status"
+                            class="radar-search-status"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+
+                        <div id="radar-search-results"
+                            class="radar-search-results"
+                            role="group"
+                            aria-label="Comparison player search results"
+                            hidden>
+                        </div>
+
+                    </section>
+
+                    <!-- Identify the players represented by each polygon. -->
+                    <div id="radar-player-summary"
+                        class="radar-player-summary">
+                    </div>
+
+                    <p id="radar-role-description"
+                        class="radar-role-description">
+                    </p>
+
+                    <p id="radar-data-status"
+                        class="radar-data-status"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+
+                    <!-- The radar and numerical table support complementary tasks. -->
+                    <div id="radar-analysis" class="radar-analysis-grid">
+
+                        <div class="radar-chart-panel">
+
+                            <div id="radar-legend"
+                                class="chart-legend radar-legend"
+                                aria-label="Player comparison legend">
+                            </div>
+
+                            <div id="radar-chart"
+                                class="radar-chart-container">
+                            </div>
+
+                            <p class="chart-instructions">
+                                Hover over or focus on an attribute marker
+                                to inspect its exact rating.
+                            </p>
+
+                            <p class="chart-note">
+                                All axes use the same 0–100 scale.
+                                Larger distances from the center indicate
+                                higher attribute ratings.
+                            </p>
+
+                        </div>
+
+                        <section class="radar-table-panel"
+                                aria-labelledby="radar-table-heading">
+
+                            <h4 id="radar-table-heading">
+                                Attribute comparison
+                            </h4>
+
+                            <p class="profile-description">
+                                Use exact ratings to identify individual
+                                strengths and weaknesses.
+                            </p>
+
+                            <div class="radar-table-container">
+
+                                <table class="radar-comparison-table"
+                                    aria-label="Player attribute ratings">
+
+                                    <thead id="radar-table-head">
+                                    </thead>
+
+                                    <tbody id="radar-table-body">
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- Explain the comparison without declaring a universal winner. -->
+                    <aside id="radar-insight"
+                        class="radar-insight"
+                        aria-live="polite"
+                        hidden>
+                    </aside>
+
+                    <p class="profile-note">
+                        FC26 attributes are game-derived assessments rather
+                        than direct measurements of real-world performance.
+                        Goalkeepers and outfield players use different
+                        attribute sets and are not compared on the same chart.
+                        A player's suitability depends on the role they need
+                        to fulfill within the squad.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Machine learning valuation analysis. -->
+            <section id="player-valuation"
+                    class="valuation-section"
+                    aria-labelledby="valuation-heading">
+
+                <div class="valuation-section-header">
+                    <div>
+                        <p class="valuation-eyebrow">
+                            Intelligent scouting
+                        </p>
+
+                        <h3 id="valuation-heading">
+                            Can a model identify potential value?
+                        </h3>
+
+                        <p class="valuation-description">
+                            Compare listed market valuations with machine
+                            learning estimates to discover players worth
+                            investigating further.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Model information is populated from dataset metadata. -->
+                <div id="valuation-model"
+                    class="valuation-model-panel">
+
+                    <div class="valuation-model-header">
+                        <div>
+                            <h4 id="valuation-model-name">
+                                Valuation prediction model
+                            </h4>
+
+                            <p id="valuation-model-description"
+                            class="valuation-muted">
+                            </p>
+                        </div>
+
+                        <span id="valuation-model-status"
+                            class="valuation-model-status">
+                        </span>
+                    </div>
+
+                    <div id="valuation-model-metrics"
+                        class="valuation-metrics-grid">
+                    </div>
+
+                    <p id="valuation-model-note"
+                    class="valuation-muted">
+                    </p>
+                </div>
+
+                <!-- Dataset-level valuation exploration. -->
+                <div class="valuation-chart-panel">
+
+                    <div class="valuation-chart-header">
+                        <div>
+                            <h4>
+                                Listed vs. predicted market valuation
+                            </h4>
+
+                            <p class="valuation-muted">
+                                Each point represents one player.
+                                Both axes use the same logarithmic scale.
+                            </p>
+                        </div>
+
+                        <p id="valuation-player-count"
+                        class="valuation-player-count"
+                        aria-live="polite">
+                        </p>
+                    </div>
+
+                    <div id="valuation-distribution"
+                        class="valuation-distribution">
+                    </div>
+
+                    <div id="valuation-legend"
+                        class="valuation-legend"
+                        aria-label="Valuation chart legend">
+                    </div>
+
+                    <div id="valuation-scatterplot"
+                        class="valuation-scatterplot">
+                    </div>
+
+                    <p id="valuation-chart-status"
+                    class="valuation-muted"
+                    role="status"
+                    hidden>
+                    </p>
+
+                    <p class="valuation-chart-note">
+                        Points above the dashed equality line have
+                        predicted valuations higher than their listed
+                        valuations. Points below the line have lower
+                        predicted valuations.
+                    </p>
+
+                    <p class="valuation-muted">
+                        Select a point to examine the player in more
+                        detail. Use the scouting filters above to narrow
+                        the displayed population.
+                    </p>
+                </div>
+
+                <!-- Selected-player valuation analysis. -->
+                <div class="valuation-detail-panel">
+
+                    <h4>Individual valuation comparison</h4>
+
+                    <div id="valuation-empty"
+                        class="valuation-empty">
+
+                        <p>
+                            Select a player from either scatterplot
+                            or the scouting results table to compare
+                            their listed and predicted valuations.
+                        </p>
+                    </div>
+
+                    <div id="valuation-content" hidden>
+
+                        <div id="valuation-player-summary"
+                            class="valuation-player-summary">
+                        </div>
+
+                        <p id="valuation-data-status"
+                        class="valuation-muted"
+                        role="status"
+                        hidden>
+                        </p>
+
+                        <div id="valuation-analysis" hidden>
+
+                            <div id="valuation-summary"
+                                class="valuation-summary-grid">
+                            </div>
+
+                            <div id="valuation-bars"
+                                class="valuation-bars"
+                                aria-label="Individual valuation comparison">
+                            </div>
+
+                            <div id="valuation-insight"
+                                class="valuation-insight"
+                                aria-live="polite">
+                            </div>
+
+                            <p id="valuation-prediction-source"
+                            class="valuation-muted">
+                            </p>
+
+                            <p id="valuation-budget-note"
+                            class="valuation-budget-note">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explain the model's purpose and limitations. -->
+                <aside class="valuation-limitations"
+                    aria-labelledby="valuation-limitations-heading">
+
+                    <h4 id="valuation-limitations-heading">
+                        How should you interpret these estimates?
+                    </h4>
+
+                    <p>
+                        The model estimates market valuations using
+                        available player information. Differences between
+                        predicted and listed valuations can help guide
+                        further investigation, but they do not prove that
+                        a player is undervalued or overpriced.
+                    </p>
+
+                    <p>
+                        Predictions may be less reliable for unusual
+                        players and extreme market valuations. Listed
+                        valuations are historical estimates, not guaranteed
+                        transfer prices.
+                    </p>
+
+                    <p>
+                        Squad construction uses listed market valuations
+                        as its budget costs. Predicted valuations are
+                        provided as additional scouting information.
+                    </p>
+                </aside>
+            </section>
+
+            <aside class="learning-note">
+                <h3>What should you notice?</h3>
+
+                <p>
+                    Look for players with similar ratings but different
+                    valuations. Choosing a less expensive player with
+                    comparable ability could leave more money available
+                    for other positions in your starting XI.
+                </p>
+            </aside>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-container">
+            <p>CMSC471: Introduction to Information Visualization</p>
+
+            <p id="dataset-source-note">
+                Data sources:
+                <a href="https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data">
+                    FC26 Player Data
+                </a>
+                and
+                <a href="https://www.kaggle.com/datasets/davidcariboo/player-scores">
+                    Transfermarkt Player Scores
+                </a>.
+            </p>
+
+            <p>
+                FC26 ratings are game-derived assessments.
+                Listed market valuations are estimates, not guaranteed
+                transfer prices.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

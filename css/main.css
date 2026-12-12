@@ -1,0 +1,300 @@
+/*
+ * Global website styles.
+ * Defines shared colors, typography, layout, and reusable components.
+ */
+
+:root {
+    --color-background: #101820;
+    --color-surface: #18242f;
+    --color-surface-raised: #20303d;
+    --color-border: #344450;
+
+    --color-text: #f4f7fa;
+    --color-text-muted: #a6b7c7;
+    --color-accent: #64d9a0;
+    --color-error: #ff9999;
+
+    --color-forward: #64d9a0;
+    --color-midfielder: #f1ba65;
+    --color-defender: #72a7e9;
+    --color-goalkeeper: #b99bea;
+    --color-unknown: #a6b7c7;
+
+    --font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    --page-width: 1200px;
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+a {
+    color: var(--color-accent);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a,
+input,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Shared page layout. */
+
+.page-container {
+    width: min(var(--page-width), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 70px;
+}
+
+.site-brand {
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.course-label {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* Introductory narrative. */
+
+.hero {
+    max-width: 850px;
+    padding-block: 80px 64px;
+}
+
+.eyebrow {
+    margin-bottom: 14px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: -0.045em;
+}
+
+.hero-subtitle {
+    margin-bottom: 26px;
+    color: var(--color-text);
+    font-size: clamp(20px, 3vw, 28px);
+}
+
+.hero-description {
+    max-width: 720px;
+    color: var(--color-text-muted);
+    font-size: 17px;
+}
+
+.primary-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 22px;
+    border-radius: var(--radius-small);
+    background: var(--color-accent);
+    color: var(--color-background);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.primary-button:hover {
+    filter: brightness(1.1);
+}
+
+/* Reusable chapter and visualization containers. */
+
+.chapter {
+    padding-block: 48px 64px;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: 24px;
+}
+
+.chapter-heading {
+    max-width: 800px;
+    margin-bottom: 30px;
+}
+
+.chapter-heading h2 {
+    margin-bottom: 16px;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -0.025em;
+}
+
+.chapter-heading > p:not(.eyebrow) {
+    color: var(--color-text-muted);
+}
+
+.visualization-panel {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.panel-heading h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.panel-description {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.learning-note {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
+}
+
+.learning-note h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.learning-note p {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+}
+
+/* Loading and error states. */
+
+.app-status {
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+.app-status.is-error {
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+/* Dataset acknowledgments and course information. */
+
+.site-footer {
+    padding-block: 32px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.site-footer p {
+    margin-bottom: 8px;
+}
+
+/* Keep the page readable on narrower screens. */
+
+@media (max-width: 640px) {
+    .page-container {
+        width: calc(100% - 28px);
+    }
+
+    .header-content {
+        min-height: 60px;
+    }
+
+    .site-brand {
+        font-size: 15px;
+    }
+
+    .course-label {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-block: 48px;
+    }
+
+    .chapter {
+        padding-block: 32px 48px;
+    }
+
+    .visualization-panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
