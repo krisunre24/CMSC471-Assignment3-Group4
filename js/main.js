@@ -42,6 +42,10 @@ import {
     matchSlots
 } from "./squad/formations.js";
 
+import {
+    createBudgetControl
+} from "./squad/budget.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
@@ -150,8 +154,8 @@ function updateSelectedPlayer(state) {
 }
 
 /**
- * Show the formation menu and pitch. They load separately so that a
- * problem here does not take down the scouting interface.
+ * Show the budget, formation menu and pitch. They load separately so that
+ * a problem here does not take down the scouting interface.
  */
 async function initializePitch() {
     try {
@@ -212,6 +216,9 @@ async function initializePitch() {
                 }
             }
         );
+
+        // The squad builder will pass its players to update() later.
+        createBudgetControl(document.querySelector("#budget-control"));
 
         render();
         document.querySelector("#squad-builder").hidden = false;

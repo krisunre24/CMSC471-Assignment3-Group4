@@ -147,3 +147,83 @@
     font-size: 14px;
     text-align: center;
 }
+
+/* Budget control. */
+
+.budget-control {
+    max-width: 520px;
+    margin: 0 auto 28px;
+}
+
+.budget-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.budget-amount {
+    color: var(--color-accent);
+    font-size: 26px;
+}
+
+.budget-control input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-accent);
+}
+
+.budget-meter {
+    height: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-small);
+}
+
+.budget-meter-fill {
+    height: 100%;
+    background: var(--color-accent);
+    transition: width 300ms;
+}
+
+.budget-totals {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0 0;
+}
+
+.budget-totals dt {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.budget-totals dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.budget-totals div:last-child {
+    text-align: right;
+}
+
+.budget-message {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.is-over-budget .budget-meter-fill {
+    background: var(--color-error);
+}
+
+.is-over-budget .budget-totals div:last-child dd,
+.is-over-budget .budget-message {
+    color: var(--color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .budget-meter-fill {
+        transition: none;
+    }
+}
