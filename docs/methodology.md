@@ -677,3 +677,113 @@ Historical transfer records may contain missing or ambiguous financial informati
 Although lazy loading reduces initial network requests, the complete transfer history dataset is downloaded when first requested. Further dataset optimization may be beneficial before deployment.
 
 The profile supports individual player exploration. Dedicated radar chart comparisons and predicted-versus-listed market valuation visualizations are planned as separate features.
+
+## Interactive Player Radar Chart
+
+### Purpose
+
+The radar chart helps users understand why players with similar overall ratings can offer different strengths and tactical benefits. Rather than relying exclusively on overall ratings or market valuations, users can compare individual attributes and consider which strengths best address their squad's positional and financial requirements.
+
+### Role-Specific Attributes
+
+The visualization uses six FC26 attributes for each player type.
+
+| Outfield players | Goalkeepers |
+|---|---|
+| Pace | Diving |
+| Shooting | Handling |
+| Passing | Kicking |
+| Dribbling | Reflexes |
+| Defending | Speed |
+| Physical | Positioning |
+
+Outfield players can be compared across different outfield positions. Goalkeepers can only be compared with other goalkeepers because their attribute sets measure different abilities.
+
+All six attributes must contain valid numerical ratings between 0 and 100. Missing or invalid ratings are not replaced with zero, and incomplete attribute sets are excluded from polygon rendering and comparison search.
+
+### Visual Encoding
+
+The radar chart uses six equally spaced radial axes with a fixed 0–100 rating scale. Reference rings appear at 20-point intervals, allowing users to compare attribute magnitudes consistently across players.
+
+The primary player is represented by a solid green polygon, while the comparison player is represented by a dashed blue polygon. Transparent fills help distinguish overlapping shapes without completely obscuring either player's attributes.
+
+Individual markers support hover and keyboard-focus tooltips that display the player's name, attribute, and exact rating.
+
+The accompanying numerical table provides precise values and signed differences, calculated as:
+
+`Attribute difference = Primary player rating - Comparison player rating`
+
+Positive differences favor the primary player, negative differences favor the comparison player, and zero indicates a tie. Higher ratings are highlighted using the corresponding player's color.
+
+Polygon area is not used as an overall player quality score.
+
+### Comparison Search and Interaction
+
+The primary player is selected through the existing scouting scatterplot or results table. The radar chart and scouting profile use the same shared player selection state.
+
+The comparison search operates independently of the main scouting filters, allowing users to search across the full eligible player dataset.
+
+Search supports abbreviated and full names, partial matches, case-insensitive matching, accent normalization, and multiple search terms. Results are ranked by overall rating, followed by player name and player ID for deterministic ordering.
+
+A maximum of 20 results is displayed at a time. When additional matches exist, users are encouraged to refine their search.
+
+The comparison interface prevents:
+
+- Comparing a player against themselves.
+- Comparing goalkeepers with outfield players.
+- Comparing players with incomplete or invalid radar attributes.
+
+Users can replace or clear the comparison player without changing the primary selection. When the primary player changes, an existing compatible comparison is retained. Duplicate or incompatible comparisons are cleared automatically.
+
+Deselecting or filtering out the primary player returns the radar chart to its empty state and clears the comparison.
+
+### Educational Interpretation
+
+The comparison generates an accompanying explanation that identifies:
+
+- The number of attributes in which each player has a higher rating.
+- The number of tied attributes.
+- Each player's largest attribute advantage, when applicable.
+- Differences in listed market valuation, when both valuations are valid.
+
+These explanations connect individual player strengths to the broader squad construction problem. Leading in more attributes does not necessarily make a player the better signing because positional needs, tactical suitability, and financial constraints influence the decision.
+
+Listed market valuations are estimates rather than guaranteed transfer prices.
+
+### Implementation
+
+The radar feature is implemented in `js/scouting/radarChart.js` using JavaScript, D3.js, and SVG. The HTML structure is defined in `index.html`, with styling and responsive layouts in `css/scouting.css`.
+
+The implementation separates attribute validation, comparison eligibility, search indexing, numerical comparisons, coordinate calculations, visual rendering, educational interpretation, and application state integration.
+
+The component subscribes to shared selection and comparison state changes. Rendering guards prevent nested updates when invalid comparisons are cleared. Event listeners, subscriptions, and generated visual elements are removed through the component's cleanup function.
+
+The responsive layout supports desktop, tablet, and mobile screen sizes.
+
+### Validation and Testing
+
+The dedicated radar test suite is located in `tests/test_radar_chart.mjs`.
+
+Run the radar tests using:
+
+`node --test tests/test_radar_chart.mjs`
+
+The suite contains 220 passing unit tests covering 15 independently testable exported functions, including role detection, attribute validation, comparison eligibility, search behavior, numerical differences, radar geometry, polygon coordinates, formatting, and educational interpretations.
+
+Manual browser testing verified 25 interaction scenarios, including player selection, comparison replacement, incompatible comparison prevention, goalkeeper comparisons, filtering, tooltips, keyboard navigation, and search result limits.
+
+Responsive layouts were verified at the following viewport sizes:
+
+- Desktop: 1440 × 900
+- Tablet: 768 × 1024
+- Mobile: 390 × 844
+
+Regression testing also confirmed that all 204 existing JavaScript tests and 281 Python tests continued to pass, resulting in 705 passing automated tests across the project at the time of implementation.
+
+### Limitations
+
+FC26 attributes are game-derived estimates of player abilities rather than direct measurements of real-world performance. The radar chart provides descriptive comparisons and should not be interpreted as a definitive ranking of players.
+
+The visualization does not account directly for every aspect of tactical suitability, chemistry, historical performance, or squad-level optimization. These considerations are addressed separately within the broader squad construction workflow.
+
+The radar unit tests validate computational behavior, while DOM interactions and responsive layouts are evaluated through manual browser testing.

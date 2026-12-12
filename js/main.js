@@ -22,6 +22,10 @@ import {
     createPlayerProfile
 } from "./scouting/playerProfile.js";
 
+import {
+    createPlayerRadar
+} from "./scouting/radarChart.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
@@ -167,6 +171,12 @@ async function initializeApp() {
             document.querySelector("#player-profile"),
             appState,
             DATA_PATHS.transferHistory
+        );
+
+        // Compare role-specific player strengths using shared selection state.
+        createPlayerRadar(
+            document.querySelector("#player-radar"),
+            appState
         );
 
         const initialState = appState.getState();
