@@ -1020,3 +1020,604 @@
         flex-wrap: wrap;
     }
 }
+
+/* Interactive player radar and attribute comparisons. */
+
+#player-radar {
+    --radar-primary-color: var(--color-accent);
+    --radar-comparison-color: var(--color-defender);
+
+    scroll-margin-top: 24px;
+}
+
+#radar-content {
+    margin-top: 24px;
+}
+
+
+/* Comparison search and selection controls. */
+
+.radar-comparison-controls {
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-background);
+}
+
+.radar-controls-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.radar-controls-heading h4 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+#clear-radar-comparison {
+    min-height: 40px;
+}
+
+.radar-comparison-controls .filter-field {
+    margin-bottom: 8px;
+}
+
+.radar-comparison-controls .filter-help {
+    margin: 8px 0 0;
+}
+
+.radar-search-status {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.radar-search-status:empty {
+    display: none;
+}
+
+
+/* Search results remain compact and individually selectable. */
+
+.radar-search-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 320px;
+    margin-top: 12px;
+    padding: 4px;
+    overflow-y: auto;
+}
+
+.radar-search-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.radar-search-result:hover {
+    border-color: var(--radar-comparison-color);
+    background: var(--color-surface-raised);
+}
+
+.radar-search-result:focus-visible {
+    outline-color: var(--radar-comparison-color);
+    outline-offset: 2px;
+}
+
+.radar-search-result.is-selected,
+.radar-search-result[aria-pressed="true"] {
+    border-color: var(--radar-comparison-color);
+    background: var(--color-surface-raised);
+}
+
+.radar-result-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.radar-result-name {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.radar-result-context {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.radar-result-rating {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-background);
+    color: var(--radar-comparison-color);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+
+/* Player summaries use the same colors as their radar polygons. */
+
+.radar-player-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.radar-player-card {
+    --radar-card-color: var(--radar-primary-color);
+
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--radar-card-color);
+    border-radius: var(--radius-medium);
+    background: var(--color-background);
+}
+
+.radar-comparison-card {
+    --radar-card-color: var(--radar-comparison-color);
+}
+
+.radar-player-card:only-child {
+    grid-column: 1 / -1;
+}
+
+.radar-player-label {
+    margin: 0 0 6px;
+    color: var(--radar-card-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.radar-player-name {
+    margin: 0 0 5px;
+    color: var(--color-text);
+    font-size: 23px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.radar-player-context {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.radar-player-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+}
+
+.radar-player-fact {
+    min-width: 0;
+}
+
+.radar-player-fact dt {
+    margin-bottom: 4px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.radar-player-fact dd {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.radar-role-description {
+    margin: 18px 0 14px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.radar-data-status {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+
+/* Radar geometry and exact numerical ratings complement each other. */
+
+.radar-analysis-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 18px;
+}
+
+.radar-chart-panel,
+.radar-table-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-background);
+}
+
+.radar-chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 560px;
+    margin-inline: auto;
+}
+
+.player-radar-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.radar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 8px;
+}
+
+.radar-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.radar-legend-item svg {
+    flex: 0 0 auto;
+}
+
+.radar-axis-label {
+    font-weight: 500;
+}
+
+.radar-level-label {
+    font-variant-numeric: tabular-nums;
+}
+
+.radar-chart-panel .chart-instructions {
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.radar-chart-panel .chart-note {
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Interactive markers expose exact ratings without moving data points. */
+
+.radar-marker {
+    cursor: crosshair;
+}
+
+.radar-marker:focus-visible {
+    outline: none;
+}
+
+.radar-marker.is-highlighted .radar-marker-dot,
+.radar-marker:focus-visible .radar-marker-dot {
+    stroke: var(--color-text);
+    stroke-width: 2.5px;
+}
+
+.radar-marker:focus-visible .radar-marker-hit-area {
+    stroke: var(--color-text);
+    stroke-width: 1.5px;
+}
+
+.radar-tooltip {
+    position: absolute;
+    z-index: 5;
+    width: max-content;
+    max-width: min(260px, calc(100% - 16px));
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+
+/* The numerical table supports precise attribute comparisons. */
+
+.radar-table-panel h4 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.radar-table-panel .profile-description {
+    margin-bottom: 16px;
+}
+
+.radar-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.radar-comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.radar-comparison-table th,
+.radar-comparison-table td {
+    padding: 12px 9px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: right;
+    vertical-align: middle;
+}
+
+.radar-comparison-table thead th {
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.radar-comparison-table th:first-child {
+    text-align: left;
+}
+
+.radar-comparison-table tbody th {
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.radar-comparison-table tbody tr:nth-child(even) {
+    background: var(--color-surface);
+}
+
+.radar-comparison-table tbody tr:last-child th,
+.radar-comparison-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.radar-comparison-table thead .radar-table-primary {
+    color: var(--radar-primary-color);
+}
+
+.radar-comparison-table thead .radar-table-comparison {
+    color: var(--radar-comparison-color);
+}
+
+.radar-comparison-table td.radar-table-difference {
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.radar-comparison-table td.radar-table-primary.is-higher-rating {
+    color: var(--radar-primary-color);
+    font-weight: 700;
+}
+
+.radar-comparison-table td.radar-table-comparison.is-higher-rating {
+    color: var(--radar-comparison-color);
+    font-weight: 700;
+}
+
+/* Interpretation connects player attributes with squad decisions. */
+
+.radar-insight {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-medium);
+    background: var(--color-background);
+}
+
+.radar-insight h4 {
+    margin: 0 0 12px;
+    color: var(--color-text);
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.radar-insight p {
+    margin: 0 0 10px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.radar-insight p:last-child {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+#player-radar .profile-note {
+    margin-top: 20px;
+}
+
+
+/* Tablet layouts stack the chart and table when space is limited. */
+
+@media (max-width: 900px) {
+    .radar-analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .radar-chart-container {
+        max-width: 520px;
+    }
+
+    .radar-comparison-table th,
+    .radar-comparison-table td {
+        padding: 12px;
+    }
+}
+
+
+/* Mobile layouts preserve readability and touch accessibility. */
+
+@media (max-width: 640px) {
+    #radar-content {
+        margin-top: 18px;
+    }
+
+    .radar-comparison-controls,
+    .radar-player-card,
+    .radar-chart-panel,
+    .radar-table-panel,
+    .radar-insight {
+        padding: 14px;
+    }
+
+    .radar-controls-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #clear-radar-comparison {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .radar-search-results,
+    .radar-player-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .radar-player-name {
+        font-size: 20px;
+    }
+
+    .radar-player-metrics {
+        gap: 8px;
+    }
+
+    .radar-player-fact dt {
+        font-size: 11px;
+    }
+
+    .radar-player-fact dd {
+        font-size: 15px;
+    }
+
+    .radar-analysis-grid {
+        gap: 14px;
+    }
+
+    .radar-chart-panel {
+        padding-inline: 8px;
+    }
+
+    .radar-legend {
+        gap: 8px 12px;
+    }
+
+    .radar-legend-item {
+        font-size: 12px;
+    }
+
+    .radar-comparison-table {
+        font-size: 12px;
+    }
+
+    .radar-comparison-table th,
+    .radar-comparison-table td {
+        padding: 10px 6px;
+    }
+
+    .radar-comparison-table thead th {
+        font-size: 11px;
+    }
+
+    .radar-insight p {
+        font-size: 13px;
+    }
+}
+
+
+/* Very narrow screens retain readable player summary metrics. */
+
+@media (max-width: 380px) {
+    .radar-player-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .radar-comparison-table {
+        min-width: 260px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .radar-search-result {
+        transition: none;
+    }
+}

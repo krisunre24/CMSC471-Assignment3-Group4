@@ -560,6 +560,185 @@
                 </div>
 
             </section>
+            <!-- Compare role-specific abilities across selected players. -->
+            <section id="player-radar"
+                    class="visualization-panel radar-panel"
+                    aria-labelledby="radar-heading">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="radar-heading">Compare player strengths</h3>
+
+                        <p class="panel-description">
+                            Players with similar overall ratings can offer
+                            different strengths. Compare their abilities to
+                            identify which player better fits your squad's needs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Explain how to begin when no primary player is selected. -->
+                <div id="radar-empty" class="profile-empty">
+
+                    <h4>No player selected</h4>
+
+                    <p>
+                        Select a player from the scatterplot or scouting
+                        results to explore their abilities and compare them
+                        with another player.
+                    </p>
+
+                </div>
+
+                <div id="radar-content" hidden>
+
+                    <!-- Comparison selection is independent of scouting filters. -->
+                    <section class="radar-comparison-controls"
+                            aria-labelledby="radar-comparison-heading">
+
+                        <div class="radar-controls-heading">
+
+                            <h4 id="radar-comparison-heading">
+                                Compare with another player
+                            </h4>
+
+                            <button id="clear-radar-comparison"
+                                    class="secondary-button"
+                                    type="button"
+                                    disabled>
+                                Clear comparison
+                            </button>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="radar-player-search">
+                                Find a comparison player
+                            </label>
+
+                            <input id="radar-player-search"
+                                type="search"
+                                placeholder="Search by player name..."
+                                autocomplete="off"
+                                aria-describedby="radar-search-help">
+
+                        </div>
+
+                        <p id="radar-search-help" class="filter-help">
+                            Search across the full player dataset.
+                            Comparisons are restricted to players with
+                            compatible attribute types.
+                        </p>
+
+                        <p id="radar-search-status"
+                            class="radar-search-status"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+
+                        <div id="radar-search-results"
+                            class="radar-search-results"
+                            role="group"
+                            aria-label="Comparison player search results"
+                            hidden>
+                        </div>
+
+                    </section>
+
+                    <!-- Identify the players represented by each polygon. -->
+                    <div id="radar-player-summary"
+                        class="radar-player-summary">
+                    </div>
+
+                    <p id="radar-role-description"
+                        class="radar-role-description">
+                    </p>
+
+                    <p id="radar-data-status"
+                        class="radar-data-status"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+
+                    <!-- The radar and numerical table support complementary tasks. -->
+                    <div id="radar-analysis" class="radar-analysis-grid">
+
+                        <div class="radar-chart-panel">
+
+                            <div id="radar-legend"
+                                class="chart-legend radar-legend"
+                                aria-label="Player comparison legend">
+                            </div>
+
+                            <div id="radar-chart"
+                                class="radar-chart-container">
+                            </div>
+
+                            <p class="chart-instructions">
+                                Hover over or focus on an attribute marker
+                                to inspect its exact rating.
+                            </p>
+
+                            <p class="chart-note">
+                                All axes use the same 0–100 scale.
+                                Larger distances from the center indicate
+                                higher attribute ratings.
+                            </p>
+
+                        </div>
+
+                        <section class="radar-table-panel"
+                                aria-labelledby="radar-table-heading">
+
+                            <h4 id="radar-table-heading">
+                                Attribute comparison
+                            </h4>
+
+                            <p class="profile-description">
+                                Use exact ratings to identify individual
+                                strengths and weaknesses.
+                            </p>
+
+                            <div class="radar-table-container">
+
+                                <table class="radar-comparison-table"
+                                    aria-label="Player attribute ratings">
+
+                                    <thead id="radar-table-head">
+                                    </thead>
+
+                                    <tbody id="radar-table-body">
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- Explain the comparison without declaring a universal winner. -->
+                    <aside id="radar-insight"
+                        class="radar-insight"
+                        aria-live="polite"
+                        hidden>
+                    </aside>
+
+                    <p class="profile-note">
+                        FC26 attributes are game-derived assessments rather
+                        than direct measurements of real-world performance.
+                        Goalkeepers and outfield players use different
+                        attribute sets and are not compared on the same chart.
+                        A player's suitability depends on the role they need
+                        to fulfill within the squad.
+                    </p>
+
+                </div>
+
+            </section>
 
             <aside class="learning-note">
                 <h3>What should you notice?</h3>
