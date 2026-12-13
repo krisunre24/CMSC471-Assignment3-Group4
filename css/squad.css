@@ -379,3 +379,122 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Chemistry lines and panel. */
+
+.pitch-link .link-line {
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 2;
+}
+
+.pitch-link.is-unknown .link-line {
+    stroke-dasharray: 14 12;
+}
+
+.pitch-link.is-active .link-line {
+    filter: drop-shadow(0 0 8px #ffffff);
+}
+
+/* A wide invisible line makes links easier to click. */
+.pitch-link .link-hit {
+    stroke: transparent;
+    stroke-width: 30;
+    pointer-events: none;
+}
+
+.pitch-link.is-scored .link-hit {
+    pointer-events: stroke;
+    cursor: pointer;
+}
+
+.chemistry-panel {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.chemistry-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chemistry-heading h3,
+.chemistry-heading p {
+    margin-bottom: 4px;
+}
+
+.chemistry-score {
+    color: #ffc93c;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.chemistry-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.legend-line {
+    display: inline-block;
+    width: 34px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-top: 2px solid #dfe7ec;
+}
+
+.legend-line.is-strong {
+    border-top: 6px solid #ffc93c;
+}
+
+.legend-line.is-unknown {
+    border-top: 3px dashed #dfe7ec;
+}
+
+.chemistry-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    align-items: start;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.chemistry-links button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 12px;
+    color: var(--color-text);
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+}
+
+.chemistry-links button:hover,
+.chemistry-links button[aria-expanded="true"] {
+    border-color: #ffc93c;
+    background: var(--color-surface-raised);
+}
+
+.chemistry-value {
+    min-width: 3ch;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chemistry-breakdown {
+    margin: 6px 0 0;
+    padding-left: 30px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}

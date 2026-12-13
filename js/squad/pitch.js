@@ -118,11 +118,15 @@ function drawMarkings(svg) {
 /**
  * Create a pitch inside a container.
  *
- * Returns render(formation, selectedSlotId, squad) and destroy(), where
- * squad maps slot IDs to players. Choosing a slot calls
- * onSlotSelect(slot); the caller decides what that changes.
+ * Returns render(formation, selectedSlotId, squad, links) and destroy(),
+ * where squad maps slot IDs to players and links are scored chemistry
+ * links. Choosing a slot calls onSlotSelect(slot) and choosing a link calls
+ * onLinkSelect(key); the caller decides what those change.
  */
-export function createPitch(container, { onSlotSelect } = {}) {
+export function createPitch(
+    container,
+    { onSlotSelect, onLinkSelect } = {}
+) {
     const root = d3.select(container);
 
     root.selectAll("*").remove();
@@ -139,6 +143,8 @@ export function createPitch(container, { onSlotSelect } = {}) {
 
     drawMarkings(svg);
 
+    // Lines sit underneath the player markers.
+    const linkLayer = svg.append("g");
     const slotLayer = svg.append("g");
 
     // Each marker keeps a token as formations change, so it can slide to
@@ -152,7 +158,74 @@ export function createPitch(container, { onSlotSelect } = {}) {
         return `translate(${point.x}, ${point.y})`;
     };
 
-    function render(formation, selectedSlotId = null, squad = new Map()) {
+    // Weak links are thin and pale; strong links are thick and gold.
+    const linkColor = score =>
+        d3.interpolateRgb("#dfe7ec", "#ffc93c")(score / 100);
+
+    function renderLinks(formation, links, activeKey, duration) {
+        const scored = new Map(links.map(link => [link.key, link]));
+        const points = new Map(formation.slots.map(
+            slot => [slot.slot_id, toPitchPoint(slot)]
+        ));
+        const setEnds = selection => selection
+            .attr("x1", item => points.get(item.from).x)
+            .attr("y1", item => points.get(item.from).y)
+            .attr("x2", item => points.get(item.to).x)
+            .attr("y2", item => points.get(item.to).y);
+
+        const groups = linkLayer.selectAll(".pitch-link")
+            .data(
+                formation.links.map(([from, to]) => ({
+                    from,
+                    to,
+                    key: `${from}-${to}`,
+                    link: scored.get(`${from}-${to}`)
+                })),
+                item => item.key
+            )
+            .join(enter => {
+                const group = enter.append("g").attr("class", "pitch-link");
+
+                setEnds(group.append("line").attr("class", "link-line"));
+                setEnds(group.append("line").attr("class", "link-hit"));
+                group.select(".link-hit").append("title");
+
+                return group;
+            });
+
+        groups
+            .classed("is-scored", item => Boolean(item.link))
+            .classed("is-unknown", item => item.link?.sharedStarts === null)
+            .classed("is-active", item => item.key === activeKey);
+
+        setEnds(groups.select(".link-line")
+            .style("stroke", item =>
+                item.link ? linkColor(item.link.score) : null)
+            .style("stroke-width", item =>
+                item.link ? 4 + (item.link.score / 100) * 12 : null)
+            .transition()
+            .duration(duration));
+
+        const hits = groups.select(".link-hit");
+
+        setEnds(hits);
+        hits.on("click", (event, item) => {
+            if (item.link) {
+                onLinkSelect?.(item.key);
+            }
+        });
+        hits.select("title").text(item => item.link
+            ? `Chemistry ${Math.round(item.link.score)} of 100`
+            : "");
+    }
+
+    function render(
+        formation,
+        selectedSlotId = null,
+        squad = new Map(),
+        links = [],
+        activeKey = null
+    ) {
         svg.attr(
             "aria-label",
             `${formation.id} formation, attacking toward the top`
@@ -237,9 +310,13 @@ export function createPitch(container, { onSlotSelect } = {}) {
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
+        const duration = reduceMotion ? 0 : MOVE_DURATION;
+
         slots.transition()
-            .duration(reduceMotion ? 0 : MOVE_DURATION)
+            .duration(duration)
             .attr("transform", getTransform);
+
+        renderLinks(formation, links, activeKey, duration);
     }
 
     return {

@@ -1,12 +1,17 @@
 /**
  * Starting XI builder.
  *
- * Holds the squad and connects the pitch, formation menu, budget and
- * player picker. A squad maps slot IDs to players.
+ * Holds the squad and connects the pitch, formation menu, budget, player
+ * picker and chemistry panel. A squad maps slot IDs to players.
  */
 
 import { formatCurrency, normalizeSearchText } from "../state.js";
 import { createBudgetControl, summarizeBudget } from "./budget.js";
+import {
+    createChemistryPanel,
+    createFamiliarityIndex,
+    scoreSquad
+} from "./chemistry.js";
 import {
     DEFAULT_FORMATION_ID,
     FORMATION_NOTES,
@@ -126,9 +131,15 @@ export function findCandidates(players, {
 /**
  * Build the squad section inside the given element.
  *
- * Returns getSquad() and getFormation() for later comparison features.
+ * Returns getSquad(), getFormation() and getChemistry() for later
+ * comparison features.
  */
-export function createTeamBuilder(root, players, formations) {
+export function createTeamBuilder(
+    root,
+    players,
+    formations,
+    chemistryData
+) {
     const find = selector => root.querySelector(selector);
 
     const status = find("#pitch-status");
@@ -150,12 +161,28 @@ export function createTeamBuilder(root, players, formations) {
     );
     let selectedSlotId = null;
     let squad = new Map();
+    let activeLinkKey = null;
+
+    const familiarity = createFamiliarityIndex(chemistryData);
+    const getChemistry = () => scoreSquad(formation, squad, familiarity);
 
     const budget = createBudgetControl(find("#budget-control"), {
         onChange: () => renderPicker()
     });
 
+    function selectLink(key) {
+        // Choosing the open link again closes it.
+        activeLinkKey = key === activeLinkKey ? null : key;
+        render();
+    }
+
+    const chemistry = createChemistryPanel(find("#chemistry-panel"), {
+        index: familiarity,
+        onLinkSelect: selectLink
+    });
+
     const pitch = createPitch(find("#squad-pitch"), {
+        onLinkSelect: selectLink,
         onSlotSelect(slot) {
             // Choosing the selected slot again closes the picker.
             selectedSlotId = slot.slot_id === selectedSlotId
@@ -274,7 +301,16 @@ export function createTeamBuilder(root, players, formations) {
     }
 
     function render() {
-        pitch.render(formation, selectedSlotId, squad);
+        const result = getChemistry();
+
+        pitch.render(
+            formation,
+            selectedSlotId,
+            squad,
+            result.links,
+            activeLinkKey
+        );
+        chemistry.render(result, selectedSlotId, activeLinkKey);
         budget.update([...squad.values()]);
         note.textContent = FORMATION_NOTES[formation.id] ?? "";
         status.textContent =
@@ -320,6 +356,7 @@ export function createTeamBuilder(root, players, formations) {
 
     return {
         getSquad: () => new Map(squad),
-        getFormation: () => formation
+        getFormation: () => formation,
+        getChemistry
     };
 }

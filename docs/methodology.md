@@ -1187,3 +1187,19 @@ Only competitions present in the source are covered, and coverage differs by
 league. Shared starts do not measure how well two players actually combine.
 A player who recently changed club can appear unfamiliar with current
 teammates.
+
+
+## Chemistry Visualization
+
+Lines join tactically neighboring positions. Each link between two picked
+players is scored out of 100: 50 points for shared starts (scaled to the
+familiarity cap), 25 for the same club, 15 for the same league and 10 for the
+same nationality. Team chemistry is the average over filled links.
+
+Score is encoded by line width and color. A dashed line marks a pair whose
+shared-start history is unknown; it earns no familiarity points, so its score
+is a lower bound.
+
+The weights are the team's provisional proposal, not fitted or validated.
+The factors overlap: players who start together usually share a club and a
+league. Team chemistry is not adjusted for how many links are filled.

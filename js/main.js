@@ -38,7 +38,8 @@ const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
     transferHistory: "./data/processed/transfer_history.json",
-    formations: "./data/processed/formations.json"
+    formations: "./data/processed/formations.json",
+    chemistry: "./data/processed/chemistry.json"
 };
 
 /**
@@ -149,9 +150,12 @@ async function initializeSquadBuilder(players) {
     const section = document.querySelector("#squad-builder");
 
     try {
-        const { formations } = await d3.json(DATA_PATHS.formations);
+        const [{ formations }, chemistry] = await Promise.all([
+            d3.json(DATA_PATHS.formations),
+            d3.json(DATA_PATHS.chemistry)
+        ]);
 
-        createTeamBuilder(section, players, formations);
+        createTeamBuilder(section, players, formations, chemistry);
         section.hidden = false;
 
     } catch (error) {
