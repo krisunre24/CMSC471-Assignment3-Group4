@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { fitName } from "../js/squad/pitch.js";
+import { findDropSlot, fitName } from "../js/squad/pitch.js";
 import {
     assignPlayer,
+    canSwap,
+    swapPlayers,
     findCandidates,
     getSlotRating,
     remapSquad,
@@ -99,4 +101,39 @@ test("reads slot ratings and shortens long names", () => {
     assert.equal(getSlotRating(striker, "ST"), 80);
     assert.equal(fitName("L. Messi"), "L. Messi");
     assert.equal(fitName("T. Alexander-Arnold"), "T. Alexander…");
+});
+
+test("swaps two players, or moves one into an empty slot", () => {
+    const squad = new Map([["ST", striker], ["CB", defender]]);
+    const swapped = swapPlayers(squad, slot("ST"), slot("CB"));
+
+    assert.equal(swapped.get("ST"), defender);
+    assert.equal(swapped.get("CB"), striker);
+    assert.equal(squad.get("ST"), striker);
+
+    const moved = swapPlayers(squad, slot("ST"), slot("LW"));
+
+    assert.equal(moved.get("LW"), striker);
+    assert.equal(moved.has("ST"), false);
+});
+
+test("refuses swaps that would break the goalkeeper rule", () => {
+    const squad = new Map([["GK", keeper], ["ST", striker]]);
+
+    assert.equal(canSwap(squad, slot("ST"), slot("GK")), false);
+    assert.equal(canSwap(squad, slot("GK"), slot("LW")), false);
+    assert.equal(canSwap(squad, slot("LW"), slot("ST")), false);
+    assert.equal(canSwap(squad, slot("ST"), slot("ST")), false);
+    assert.throws(() => swapPlayers(squad, slot("ST"), slot("GK")));
+});
+
+test("finds the slot under a dragged marker", () => {
+    const slots = [
+        { slot_id: "A", x: 20, y: 50 },
+        { slot_id: "B", x: 80, y: 50 }
+    ];
+
+    assert.equal(findDropSlot(slots, { x: 540, y: 520 }, "A").slot_id, "B");
+    assert.equal(findDropSlot(slots, { x: 340, y: 525 }, "A"), null);
+    assert.equal(findDropSlot(slots, { x: 136, y: 525 }, "A"), null);
 });

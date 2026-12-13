@@ -84,6 +84,40 @@ export function remapSquad(squad, matches) {
     );
 }
 
+/** Whether the players in two slots may trade places. */
+export function canSwap(squad, from, to) {
+    const moving = squad.get(from.slot_id);
+    const other = squad.get(to.slot_id);
+
+    return Boolean(moving)
+        && from.slot_id !== to.slot_id
+        && canPlay(moving, to.role)
+        && (!other || canPlay(other, from.role));
+}
+
+/**
+ * Return a new squad with two slots traded. An empty destination simply
+ * receives the player.
+ */
+export function swapPlayers(squad, from, to) {
+    if (!canSwap(squad, from, to)) {
+        throw new Error(`Cannot swap ${from.slot_id} and ${to.slot_id}.`);
+    }
+
+    const next = new Map(squad);
+    const other = squad.get(to.slot_id);
+
+    next.set(to.slot_id, squad.get(from.slot_id));
+
+    if (other) {
+        next.set(from.slot_id, other);
+    } else {
+        next.delete(from.slot_id);
+    }
+
+    return next;
+}
+
 /**
  * List players who could fill a slot, leaving out everyone already in the
  * squad.
@@ -155,6 +189,8 @@ export function createTeamBuilder(
     const count = picker.select("#picker-count");
     const list = picker.select("#picker-results");
     const clear = d3.select(find("#clear-squad"));
+    const swapTarget = picker.select("#picker-swap-target");
+    const swapButton = picker.select("#picker-swap-button");
 
     let formation = formations.find(
         item => item.id === DEFAULT_FORMATION_ID
@@ -181,8 +217,36 @@ export function createTeamBuilder(
         onLinkSelect: selectLink
     });
 
+    // Shared by dragging and by the picker's swap control.
+    function swap(from, to) {
+        if (!canSwap(squad, from, to)) {
+            status.textContent = "Goalkeepers can only play in goal, and "
+                + "outfield players cannot.";
+            return;
+        }
+
+        const moving = squad.get(from.slot_id);
+        const other = squad.get(to.slot_id);
+
+        squad = swapPlayers(squad, from, to);
+
+        // The selection stays with the player who was selected.
+        if (selectedSlotId === from.slot_id) {
+            selectedSlotId = to.slot_id;
+        } else if (selectedSlotId === to.slot_id && other) {
+            selectedSlotId = from.slot_id;
+        }
+
+        render();
+        status.textContent = other
+            ? `Swapped ${moving.short_name} and ${other.short_name}.`
+            : `Moved ${moving.short_name} to ${to.slot_id}.`;
+    }
+
     const pitch = createPitch(find("#squad-pitch"), {
         onLinkSelect: selectLink,
+        canDrop: (from, to) => canSwap(squad, from, to),
+        onDrop: swap,
         onSlotSelect(slot) {
             // Choosing the selected slot again closes the picker.
             selectedSlotId = slot.slot_id === selectedSlotId
@@ -230,6 +294,21 @@ export function createTeamBuilder(
                   ? ""
                   : ". Out of position.")
             : "");
+
+        const targets = formation.slots.filter(
+            other => canSwap(squad, slot, other)
+        );
+
+        current.select(".picker-swap").property("hidden", !targets.length);
+        swapTarget.selectAll("option")
+            .data(targets, other => other.slot_id)
+            .join("option")
+            .order()
+            .attr("value", other => other.slot_id)
+            .text(other =>
+                `${other.slot_id}: `
+                + (squad.get(other.slot_id)?.short_name ?? "empty")
+            );
 
         // Replacing a player frees up that player's cost.
         const { remaining } = summarizeBudget(
@@ -296,7 +375,7 @@ export function createTeamBuilder(
             render();
 
             // The chosen row disappears, so keep keyboard focus nearby.
-            current.select("button").node().focus();
+            current.select(".picker-remove").node().focus();
         });
     }
 
@@ -341,7 +420,15 @@ export function createTeamBuilder(
     natural.on("change", renderPicker);
     sort.on("change", renderPicker);
 
-    current.select("button").on("click", () => {
+    swapButton.on("click", () => {
+        const to = formation.slots.find(
+            slot => slot.slot_id === swapTarget.property("value")
+        );
+
+        swap(getSelectedSlot(), to);
+    });
+
+    current.select(".picker-remove").on("click", () => {
         squad = removePlayer(squad, selectedSlotId);
         render();
         search.node().focus();

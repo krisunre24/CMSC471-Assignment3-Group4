@@ -16,6 +16,8 @@ const PITCH_PADDING = 12;
 const SLOT_RADIUS = 40;
 const MOVE_DURATION = 600;
 const NAME_LIMIT = 13;
+// How close, in pitch units, a dragged marker must be to a slot to land.
+const DROP_DISTANCE = SLOT_RADIUS * 1.8;
 
 const ROLE_NAMES = {
     GK: "Goalkeeper",
@@ -56,6 +58,27 @@ export function fitName(name) {
     return name.length > NAME_LIMIT
         ? `${name.slice(0, NAME_LIMIT - 1).trimEnd()}…`
         : name;
+}
+
+/**
+ * Return the slot nearest a dragged marker, or null if none is within
+ * reach. The slot being dragged from is ignored.
+ */
+export function findDropSlot(slots, point, fromSlotId) {
+    let nearest = null;
+    let best = DROP_DISTANCE;
+
+    for (const slot of slots) {
+        const target = toPitchPoint(slot);
+        const distance = Math.hypot(target.x - point.x, target.y - point.y);
+
+        if (slot.slot_id !== fromSlotId && distance <= best) {
+            nearest = slot;
+            best = distance;
+        }
+    }
+
+    return nearest;
 }
 
 /**
@@ -122,10 +145,13 @@ function drawMarkings(svg) {
  * where squad maps slot IDs to players and links are scored chemistry
  * links. Choosing a slot calls onSlotSelect(slot) and choosing a link calls
  * onLinkSelect(key); the caller decides what those change.
+ *
+ * Filled markers can be dragged. canDrop(from, to) says whether a drop is
+ * allowed, and onDrop(from, to) is called when a marker lands on a slot.
  */
 export function createPitch(
     container,
-    { onSlotSelect, onLinkSelect } = {}
+    { onSlotSelect, onLinkSelect, canDrop, onDrop } = {}
 ) {
     const root = d3.select(container);
 
@@ -157,6 +183,75 @@ export function createPitch(
 
         return `translate(${point.x}, ${point.y})`;
     };
+
+    let currentSquad = new Map();
+    let dragged = null;
+
+    function markDropTarget(target, allowed) {
+        slotLayer.selectAll(".pitch-slot")
+            .classed("is-drop-target", slot => slot === target && allowed)
+            .classed("is-drop-blocked", slot => slot === target && !allowed);
+    }
+
+    const drag = d3.drag()
+        .filter((event, slot) =>
+            !event.ctrlKey && !event.button
+            && currentSquad.has(slot.slot_id))
+        // Small pointer movements still count as a click.
+        .clickDistance(6)
+        .subject((event, slot) => toPitchPoint(slot))
+        .on("start", (event, slot) => {
+            dragged = { slot, start: toPitchPoint(slot), moved: false };
+        })
+        .on("drag", function (event) {
+            const { slot, start } = dragged;
+
+            if (!dragged.moved) {
+                if (Math.hypot(event.x - start.x, event.y - start.y) < 12) {
+                    return;
+                }
+
+                dragged.moved = true;
+                d3.select(this).raise().classed("is-dragging", true);
+            }
+
+            d3.select(this)
+                .interrupt()
+                .attr("transform", `translate(${event.x}, ${event.y})`);
+
+            const target = findDropSlot(previousSlots, event, slot.slot_id);
+
+            markDropTarget(target, target && canDrop?.(slot, target));
+        })
+        .on("end", function (event) {
+            const { slot, moved } = dragged;
+            dragged = null;
+
+            if (!moved) {
+                return;
+            }
+
+            const node = d3.select(this).classed("is-dragging", false);
+            const target = findDropSlot(previousSlots, event, slot.slot_id);
+
+            markDropTarget(null);
+
+            if (!target) {
+                node.transition().attr("transform", getTransform(slot));
+                return;
+            }
+
+            if (canDrop?.(slot, target)) {
+                // Trade markers so each one slides with its player.
+                const moving = tokens.get(slot.slot_id);
+                tokens.set(slot.slot_id, tokens.get(target.slot_id));
+                tokens.set(target.slot_id, moving);
+            } else {
+                node.transition().attr("transform", getTransform(slot));
+            }
+
+            onDrop?.(slot, target);
+        });
 
     // Weak links are thin and pale; strong links are thick and gold.
     const linkColor = score =>
@@ -231,7 +326,9 @@ export function createPitch(
             `${formation.id} formation, attacking toward the top`
         );
 
+        // A redraw of the same formation keeps each marker where it is.
         const matches = matchSlots(previousSlots, formation.slots);
+        currentSquad = squad;
 
         tokens = new Map(formation.slots.map((slot, index) => [
             slot.slot_id,
@@ -246,7 +343,8 @@ export function createPitch(
                     .attr("class", "pitch-slot")
                     .attr("role", "button")
                     .attr("tabindex", 0)
-                    .attr("transform", getTransform);
+                    .attr("transform", getTransform)
+                    .call(drag);
 
                 group.append("circle")
                     .attr("r", SLOT_RADIUS);

@@ -991,7 +991,8 @@
                     A starting XI has eleven roles to fill from one
                     transfer budget. Spending heavily on one position
                     leaves less for the other ten. Costs are listed
-                    market valuations.
+                    market valuations. Drag a picked player to another
+                    position to swap them.
                 </p>
             </div>
 
@@ -1027,9 +1028,22 @@
                             <div id="picker-current" class="picker-current"
                                  hidden>
                                 <p></p>
-                                <button type="button" class="squad-button">
+                                <button type="button"
+                                        class="squad-button picker-remove">
                                     Remove player
                                 </button>
+
+                                <div class="picker-swap">
+                                    <label for="picker-swap-target">
+                                        Swap with
+                                    </label>
+                                    <select id="picker-swap-target"></select>
+                                    <button id="picker-swap-button"
+                                            type="button"
+                                            class="squad-button">
+                                        Swap
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="picker-options">

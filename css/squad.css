@@ -498,3 +498,32 @@
     color: var(--color-text-muted);
     font-size: 13px;
 }
+
+/* Dragging players between positions. */
+
+.pitch-slot.is-filled {
+    cursor: grab;
+}
+
+.pitch-slot.is-dragging {
+    cursor: grabbing;
+    opacity: 0.85;
+}
+
+.pitch-slot.is-drop-target circle {
+    stroke: #ffffff;
+    stroke-width: 10;
+}
+
+.pitch-slot.is-drop-blocked circle {
+    stroke: var(--color-error);
+    stroke-width: 10;
+}
+
+.picker-swap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
