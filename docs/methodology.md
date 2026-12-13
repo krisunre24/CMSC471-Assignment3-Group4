@@ -1136,3 +1136,54 @@ Soccer and the Argentine league (leagues as listed at the snapshot). Any
 comparison between Configurations A and B must use the same player population,
 and results should not be generalized to poorly covered leagues. Records cover
 only competitions present in the source.
+
+
+## Historical Teammate Familiarity
+
+### Approach
+
+For the 9,086 website players, starting lineups from the 12 months ending at
+the September 19, 2025 snapshot are grouped by game and club. Every two
+players in a group gain one shared start. Substitute appearances are not
+counted. Club and national team matches both count.
+
+### Output: chemistry.json
+
+| Field | Description |
+|---|---|
+| schema_version | Currently 1 |
+| snapshot_date | End of the window |
+| full_familiarity_starts | Shared starts treated as fully familiar (20) |
+| players_with_starts | IDs of players with at least one recorded start |
+| pairs | `[lower player_id, higher player_id, shared starts]` |
+
+Familiarity between two players is
+`min(shared starts / full_familiarity_starts, 1)`. If both players are in
+`players_with_starts` and have no pair, familiarity is an observed zero. If
+either is absent from that list, it is unknown.
+
+The cap of 20 is a simple, explainable choice, not a fitted or validated
+value.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Website players with recorded starts | 7,669 of 9,086 (84.4%) |
+| Pairs with at least one shared start | 65,966 |
+| Fully familiar pairs | 4,910 |
+| File size | 1.26 MB |
+
+### Reproduction
+
+```bash
+python -m scripts.preprocessing.prepare_chemistry
+python -m pytest tests/test_prepare_chemistry.py -q
+```
+
+### Limitations
+
+Only competitions present in the source are covered, and coverage differs by
+league. Shared starts do not measure how well two players actually combine.
+A player who recently changed club can appear unfamiliar with current
+teammates.
