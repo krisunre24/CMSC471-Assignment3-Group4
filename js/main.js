@@ -31,20 +31,8 @@ import {
 } from "./scouting/valuationChart.js";
 
 import {
-    createPitch,
-    getRoleName
-} from "./squad/pitch.js";
-
-import {
-    DEFAULT_FORMATION_ID,
-    FORMATION_NOTES,
-    createFormationSelector,
-    matchSlots
-} from "./squad/formations.js";
-
-import {
-    createBudgetControl
-} from "./squad/budget.js";
+    createTeamBuilder
+} from "./squad/teamBuilder.js";
 
 const DATA_PATHS = {
     players: "./data/processed/players.json",
@@ -154,77 +142,20 @@ function updateSelectedPlayer(state) {
 }
 
 /**
- * Show the budget, formation menu and pitch. They load separately so that
- * a problem here does not take down the scouting interface.
+ * Show the squad builder. A problem here must not take down the scouting
+ * interface.
  */
-async function initializePitch() {
+async function initializeSquadBuilder(players) {
+    const section = document.querySelector("#squad-builder");
+
     try {
         const { formations } = await d3.json(DATA_PATHS.formations);
-        const status = document.querySelector("#pitch-status");
-        const note = document.querySelector("#formation-note");
 
-        let formation = formations.find(
-            item => item.id === DEFAULT_FORMATION_ID
-        );
-        let selectedSlotId = null;
-
-        const pitch = createPitch(
-            document.querySelector("#squad-pitch"),
-            {
-                onSlotSelect(slot) {
-                    // Choosing the selected slot again clears it.
-                    selectedSlotId = slot.slot_id === selectedSlotId
-                        ? null
-                        : slot.slot_id;
-
-                    render();
-                }
-            }
-        );
-
-        function render() {
-            pitch.render(formation, selectedSlotId);
-            note.textContent = FORMATION_NOTES[formation.id] ?? "";
-
-            const selected = formation.slots.find(
-                slot => slot.slot_id === selectedSlotId
-            );
-
-            status.textContent = selected
-                ? `${getRoleName(selected.role)} selected.`
-                : `${formation.id} formation.`;
-        }
-
-        createFormationSelector(
-            document.querySelector("#formation-selector"),
-            formations,
-            {
-                selectedId: formation.id,
-                onChange(nextFormation) {
-                    // Keep the same marker selected in its new position.
-                    const matches = matchSlots(
-                        formation.slots,
-                        nextFormation.slots
-                    );
-
-                    selectedSlotId = [...matches].find(
-                        ([, oldId]) => oldId === selectedSlotId
-                    )?.[0] ?? null;
-
-                    formation = nextFormation;
-                    render();
-                }
-            }
-        );
-
-        // The squad builder will pass its players to update() later.
-        createBudgetControl(document.querySelector("#budget-control"));
-
-        render();
-        document.querySelector("#squad-builder").hidden = false;
+        createTeamBuilder(section, players, formations);
+        section.hidden = false;
 
     } catch (error) {
-        console.error("Pitch initialization failed:", error);
+        console.error("Squad builder initialization failed:", error);
     }
 }
 
@@ -298,6 +229,8 @@ async function initializeApp() {
 
         status.hidden = true;
 
+        initializeSquadBuilder(players);
+
         console.info(
             `Initialized scouting interface with ${players.length} players.`
         );
@@ -320,4 +253,3 @@ async function initializeApp() {
 }
 
 initializeApp();
-initializePitch();

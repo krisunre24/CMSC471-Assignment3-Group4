@@ -1005,11 +1005,68 @@
                 <p id="formation-note" class="formation-note"
                    aria-live="polite"></p>
 
-                <div class="pitch-layout">
-                    <div id="squad-pitch"></div>
+                <div class="squad-layout">
+                    <div class="pitch-layout">
+                        <div id="squad-pitch"></div>
 
-                    <p id="pitch-status" class="pitch-status"
-                       aria-live="polite"></p>
+                        <p id="pitch-status" class="pitch-status"
+                           aria-live="polite"></p>
+
+                        <div class="squad-actions">
+                            <button id="clear-squad" type="button"
+                                    class="squad-button">
+                                Clear squad
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="player-picker" class="player-picker">
+                        <h3 id="picker-title" aria-live="polite"></h3>
+
+                        <div id="picker-controls" hidden>
+                            <div id="picker-current" class="picker-current"
+                                 hidden>
+                                <p></p>
+                                <button type="button" class="squad-button">
+                                    Remove player
+                                </button>
+                            </div>
+
+                            <div class="picker-options">
+                                <label>
+                                    <input id="picker-affordable"
+                                           type="checkbox" checked>
+                                    Within budget
+                                </label>
+                                <label>
+                                    <input id="picker-natural"
+                                           type="checkbox" checked>
+                                    Listed position only
+                                </label>
+                                <label>
+                                    Sort by
+                                    <select id="picker-sort">
+                                        <option value="rating">
+                                            Highest rating
+                                        </option>
+                                        <option value="price">
+                                            Lowest price
+                                        </option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <input id="picker-search" type="search"
+                                   placeholder="Search by player name..."
+                                   aria-label="Search players by name">
+
+                            <p id="picker-count" class="panel-description"
+                               aria-live="polite"></p>
+
+                            <ul id="picker-results"
+                                class="picker-results"></ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

@@ -15,6 +15,7 @@ export const PITCH_LENGTH = 1050;
 const PITCH_PADDING = 12;
 const SLOT_RADIUS = 40;
 const MOVE_DURATION = 600;
+const NAME_LIMIT = 13;
 
 const ROLE_NAMES = {
     GK: "Goalkeeper",
@@ -48,6 +49,13 @@ export function toPitchPoint({ x, y }) {
 /** Return the readable name of a position code. */
 export function getRoleName(role) {
     return ROLE_NAMES[role] ?? role;
+}
+
+/** Shorten long names so neighbouring labels do not collide. */
+export function fitName(name) {
+    return name.length > NAME_LIMIT
+        ? `${name.slice(0, NAME_LIMIT - 1).trimEnd()}…`
+        : name;
 }
 
 /**
@@ -110,8 +118,9 @@ function drawMarkings(svg) {
 /**
  * Create a pitch inside a container.
  *
- * Returns render(formation, selectedSlotId) and destroy(). Choosing a
- * slot calls onSlotSelect(slot); the caller decides what that changes.
+ * Returns render(formation, selectedSlotId, squad) and destroy(), where
+ * squad maps slot IDs to players. Choosing a slot calls
+ * onSlotSelect(slot); the caller decides what that changes.
  */
 export function createPitch(container, { onSlotSelect } = {}) {
     const root = d3.select(container);
@@ -143,7 +152,7 @@ export function createPitch(container, { onSlotSelect } = {}) {
         return `translate(${point.x}, ${point.y})`;
     };
 
-    function render(formation, selectedSlotId = null) {
+    function render(formation, selectedSlotId = null, squad = new Map()) {
         svg.attr(
             "aria-label",
             `${formation.id} formation, attacking toward the top`
@@ -170,18 +179,37 @@ export function createPitch(container, { onSlotSelect } = {}) {
                     .attr("r", SLOT_RADIUS);
 
                 group.append("text")
+                    .attr("class", "slot-label")
                     .attr("dy", "0.35em");
+
+                group.append("text")
+                    .attr("class", "slot-name")
+                    .attr("y", SLOT_RADIUS + 26);
 
                 return group;
             });
 
+        const isOutOfPosition = slot =>
+            squad.has(slot.slot_id)
+            && !squad.get(slot.slot_id).positions.includes(slot.role);
+
         slots
             .classed("is-selected", slot => slot.slot_id === selectedSlotId)
+            .classed("is-filled", slot => squad.has(slot.slot_id))
+            .classed("is-out-of-position", isOutOfPosition)
             .attr("aria-pressed", slot => slot.slot_id === selectedSlotId)
-            .attr(
-                "aria-label",
-                slot => `${getRoleName(slot.role)} (${slot.slot_id})`
-            )
+            .attr("aria-label", slot => {
+                const player = squad.get(slot.slot_id);
+                const position =
+                    `${getRoleName(slot.role)} (${slot.slot_id})`;
+
+                if (!player) {
+                    return `${position}, empty`;
+                }
+
+                return `${position}, ${player.short_name}`
+                    + (isOutOfPosition(slot) ? ", out of position" : "");
+            })
             .on("click", (event, slot) => onSlotSelect?.(slot))
             .on("keydown", (event, slot) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -191,8 +219,19 @@ export function createPitch(container, { onSlotSelect } = {}) {
                 }
             });
 
-        slots.select("text")
-            .text(slot => slot.role);
+        // A filled slot shows the player's rating in that position.
+        slots.select(".slot-label")
+            .text(slot =>
+                squad.get(slot.slot_id)?.position_ratings[slot.role].base
+                ?? slot.role
+            );
+
+        slots.select(".slot-name")
+            .text(slot => {
+                const player = squad.get(slot.slot_id);
+
+                return player ? fitName(player.short_name) : "";
+            });
 
         const reduceMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"

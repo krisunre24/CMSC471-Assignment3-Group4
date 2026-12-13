@@ -72,6 +72,30 @@
     fill: var(--color-background);
 }
 
+.pitch-slot.is-filled circle {
+    stroke: var(--color-accent);
+    stroke-width: 6;
+}
+
+.pitch-slot.is-out-of-position circle {
+    stroke: var(--color-midfielder);
+    stroke-dasharray: 12 8;
+}
+
+.pitch-slot .slot-name {
+    font-size: 23px;
+    paint-order: stroke;
+    stroke: #10261b;
+    stroke-width: 6;
+}
+
+/* The name sits below the circle, so it cannot use the dark label color. */
+.pitch-slot.is-selected .slot-name {
+    fill: var(--color-accent);
+    stroke: var(--color-accent);
+    stroke-width: 1;
+}
+
 .pitch-status {
     margin: 14px 0 0;
     color: var(--color-text-muted);
@@ -225,5 +249,133 @@
 @media (prefers-reduced-motion: reduce) {
     .budget-meter-fill {
         transition: none;
+    }
+}
+
+/* Pitch and player picker. */
+
+.squad-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.squad-layout .pitch-layout {
+    width: 100%;
+}
+
+.player-picker {
+    margin-top: 20px;
+}
+
+.player-picker h3 {
+    font-size: 20px;
+}
+
+.picker-current {
+    padding: 10px 14px;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-medium);
+}
+
+.picker-current p {
+    margin-bottom: 8px;
+}
+
+.picker-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-block: 12px;
+    font-size: 14px;
+}
+
+.player-picker input[type="search"] {
+    width: 100%;
+}
+
+.player-picker input[type="search"],
+.player-picker select,
+.player-picker .squad-button,
+.squad-actions .squad-button {
+    padding: 8px 12px;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.squad-button {
+    cursor: pointer;
+}
+
+.squad-button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.squad-actions {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.picker-results {
+    max-height: 560px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.picker-results button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    color: var(--color-text);
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+}
+
+.picker-results button:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+}
+
+.picker-rating {
+    min-width: 2ch;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.picker-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.picker-details small {
+    color: var(--color-text-muted);
+}
+
+.picker-cost {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.picker-cost.is-unaffordable {
+    color: var(--color-error);
+}
+
+@media (max-width: 900px) {
+    .squad-layout {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
