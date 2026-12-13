@@ -22,6 +22,7 @@ FC26_PATH = ROOT / "data/raw/fc26/FC26_20250921.csv"
 MATCH_PATH = INTERMEDIATE_DIR / "matched_players.csv"
 VALUATION_PATH = INTERMEDIATE_DIR / "market_valuations.csv"
 TRANSFER_PATH = INTERMEDIATE_DIR / "transfer_summary.csv"
+PERFORMANCE_PATH = INTERMEDIATE_DIR / "performance_features.csv"
 
 SNAPSHOT_DATE = pd.Timestamp("2025-09-19")
 MAX_VALUATION_AGE_DAYS = 180
@@ -466,9 +467,9 @@ def main():
     print(f"Eligible valuations: {len(valuations):,}")
     print(f"Transfer summaries: {len(transfers):,}")
 
-    # Historical performance integration remains explicit until
-    # the shared schema and temporal rules have been finalized.
-    performance = None
+    # Performance features are optional; run prepare_performance to add them.
+    performance = pd.read_csv(PERFORMANCE_PATH) if PERFORMANCE_PATH.exists() else None
+    print(f"Performance features found: {performance is not None}")
 
     print("\nIntegrating base player features...")
 
