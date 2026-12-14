@@ -26,7 +26,7 @@ beyond FC26 player attributes alone.
 | A2 | Random Forest | FC26 attributes | Completed |
 | A3 | XGBoost | FC26 attributes | Completed |
 | B1 | Linear Regression | FC26 + historical performance | Pending |
-| B2 | Random Forest | FC26 + historical performance | Pending |
+| B2 | Random Forest | FC26 + historical performance | Completed |
 | B3 | XGBoost | FC26 + historical performance | Pending |
 
 Configuration B requires historical performance integration
@@ -838,4 +838,53 @@ python -m scripts.ml.random_forest --tune
 python -m scripts.ml.random_forest
 python -m scripts.ml.error_analysis a2
 python -m pytest tests/test_random_forest.py -q
+```
+
+---
+
+## Experiment B2: Random Forest with Historical Performance
+
+B2 tests whether appearance statistics from the 12 months before the snapshot
+improve on FC26 attributes. It adds eight features to the 47 from A2:
+appearances, minutes, goals, assists, yellow cards, red cards, goals per 90
+and assists per 90.
+
+Only players with appearance records are used: 5,475 players (4,402 training,
+1,073 held out), keeping their original split and CV folds. FC26 features
+alone are rerun on this population, so these figures should not be compared
+with A2 results on all 9,086 players.
+
+Both feature sets received the same grid search of 18 combinations
+(n_estimators 300; max_depth 10, 20, None; min_samples_leaf 1, 5;
+max_features 0.33, 0.5, 1.0), scored by training CV MAE.
+
+| Features | Selected settings | CV MAE (EUR) | Test MAE (EUR) | Test RMSE (EUR) | Test R² |
+|---|---|---:|---:|---:|---:|
+| FC26 only | depth None, features 0.5, leaf 1 | 2,141,851 | 2,011,999 | 4,418,930 | 0.9004 |
+| FC26 + performance | depth 20, features 0.5, leaf 1 | 2,146,769 | 2,021,448 | 4,623,104 | 0.8910 |
+
+Both used the log1p target.
+
+**Performance features did not improve the model.** Cross-validation MAE was
+about 0.2% higher with them. With the earlier fixed A2 settings the result was
+also about 0.2% higher.
+
+A possible explanation, not tested here, is that FC26 ratings already reflect
+recent performance.
+
+### Limitations
+
+- Only eight simple features, one model type and a 12-month window were tried.
+- The result applies to players with records, who come mostly from better
+  covered leagues.
+- Held-out results for the fixed settings had been viewed before tuning, so
+  cross-validation is the primary comparison.
+- B1 and B3 were not run.
+
+### Reproduction
+
+```bash
+python -m scripts.preprocessing.prepare_performance
+python -m scripts.ml.random_forest_b
+python -m scripts.ml.random_forest_b --tune
 ```
