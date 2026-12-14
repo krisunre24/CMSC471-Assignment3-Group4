@@ -23,8 +23,8 @@ beyond FC26 player attributes alone.
 | Experiment | Model | Feature Configuration | Status |
 |---|---|---|---|
 | A1 | Linear Regression | FC26 attributes | Completed |
-| A2 | Random Forest | FC26 attributes | Pending verification |
-| A3 | XGBoost | FC26 attributes | Pending |
+| A2 | Random Forest | FC26 attributes | Completed |
+| A3 | XGBoost | FC26 attributes | Completed |
 | B1 | Linear Regression | FC26 + historical performance | Pending |
 | B2 | Random Forest | FC26 + historical performance | Pending |
 | B3 | XGBoost | FC26 + historical performance | Pending |
@@ -325,8 +325,8 @@ are evaluated using the shared Configuration A protocol.
 | Model | Selected Target | Pooled CV MAE (EUR) | Test MAE (EUR) | Test RMSE (EUR) | Test R² |
 |---|---|---:|---:|---:|---:|
 | Linear Regression | Log1p | 1,672,103.60 | 1,488,100.20 | 5,407,798.38 | 0.7645 |
-| Random Forest | Pending | — | — | — | — |
-| XGBoost | Pending | — | — | — | — |
+| Random Forest | Log1p | 1,492,079.42 | 1,355,684.51 | 3,610,000.69 | 0.8951 |
+| XGBoost | Log1p | 1,411,014.30 | 1,293,704.25 | 4,037,700.50 | 0.8687 |
 
 The final model recommendation will be based primarily on
 training cross-validation MAE rather than repeated
@@ -742,4 +742,100 @@ Run the complete repository test suite:
 
 ```bash
 python -m pytest tests/ -q
+```
+
+---
+
+## Experiment A2: Random Forest, Configuration A
+
+A2 uses the same players, 47 features, train/test split, CV folds, target
+options and selection metric as A1 and A3.
+
+### Hyperparameter Search
+
+A grid search of 72 combinations was scored by pooled training CV MAE. The
+held-out players were not used.
+
+| Hyperparameter | Values tried | Selected |
+|---|---|---|
+| n_estimators | 200, 300, 400 | 300 |
+| max_depth | 10, 20, None | 20 |
+| min_samples_leaf | 1, 5 | 1 |
+| max_features | sqrt, 0.33, 0.5, 1.0 | 0.5 |
+
+A1 and A3 used fixed settings without a search, so Random Forest had more
+opportunity to fit this dataset.
+
+### Results
+
+| Target | Pooled CV MAE (EUR) | Pooled CV RMSE (EUR) | Pooled CV R² |
+|---|---:|---:|---:|
+| Raw | 1,544,135.19 | 3,837,256.12 | 0.8759 |
+| Log1p (selected) | 1,492,079.42 | 3,938,383.68 | 0.8693 |
+
+| Held-out metric | Median baseline | Random Forest A2 |
+|---|---:|---:|
+| MAE (EUR) | 3,835,376.79 | 1,355,684.51 |
+| RMSE (EUR) | 11,611,287.78 | 3,610,000.69 |
+| R² | -0.0856 | 0.8951 |
+
+The median absolute error was EUR 323,278. MAE improved 64.65% over the
+baseline.
+
+### Comparison
+
+- XGBoost has the lower CV MAE, the primary selection metric (Random Forest
+  is about 5.7% higher), and the lower held-out MAE (about 4.8% higher for
+  Random Forest). **XGBoost remains the selected model.**
+- Random Forest has the lower held-out RMSE (about 10.6% lower) and higher
+  R², which suggests fewer very large misses.
+- A local rerun of A3 differed from the documented values by up to about
+  1.5%, so small gaps between models should not be over-interpreted. Against
+  that local run, XGBoost was closer for 961 held-out players and Random
+  Forest for 857.
+
+### Errors by Listed Valuation
+
+| Listed valuation | Players | MAE (EUR) | Mean signed error (EUR) |
+|---|---:|---:|---:|
+| Under 500K | 554 | 155,991 | +120,969 |
+| 500K-1M | 326 | 289,012 | +133,549 |
+| 1M-5M | 593 | 875,607 | -202,917 |
+| 5M-10M | 154 | 2,305,967 | -711,211 |
+| 10M-25M | 120 | 4,528,314 | -2,592,261 |
+| 25M-50M | 53 | 8,773,264 | -7,048,299 |
+| 50M+ | 18 | 22,292,380 | -15,990,800 |
+
+Signed error is predicted minus listed. The model overestimates cheap players
+and increasingly underestimates expensive ones. The top band has only 18
+players.
+
+### Errors by Primary Position
+
+| Position | Players | MAE (EUR) | Mean signed error (EUR) |
+|---|---:|---:|---:|
+| GK | 198 | 551,930 | -233,330 |
+| CB | 319 | 1,174,584 | -388,183 |
+| LB | 123 | 1,259,185 | -629,007 |
+| RB | 139 | 1,147,430 | -215,269 |
+| CDM | 159 | 1,422,625 | -512,377 |
+| CM | 200 | 1,662,279 | -566,357 |
+| CAM | 111 | 2,960,681 | -2,132,975 |
+| LM | 117 | 1,336,836 | -735,792 |
+| RM | 119 | 1,230,134 | -382,569 |
+| LW | 53 | 1,943,392 | -1,597,326 |
+| RW | 39 | 1,246,270 | -772,981 |
+| ST | 241 | 1,346,883 | -566,515 |
+
+Errors are smallest for goalkeepers and largest for attacking midfielders.
+These differences partly reflect how valuable players in each group are, so
+they are not evidence of the model being worse at a position by itself.
+
+### Reproduction
+
+```bash
+python -m scripts.ml.random_forest --tune
+python -m scripts.ml.random_forest
+python -m scripts.ml.error_analysis a2
+python -m pytest tests/test_random_forest.py -q
 ```
