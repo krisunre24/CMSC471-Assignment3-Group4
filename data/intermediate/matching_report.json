@@ -1,0 +1,33 @@
+{
+    "fc26_players": 18405,
+    "transfermarkt_players": 50149,
+    "matched_players": 12941,
+    "unmatched_players": 5464,
+    "match_rate_percent": 70.31,
+    "matches_by_method": {
+        "strong_alias": 6601,
+        "exact": 5550,
+        "weak_alias": 777,
+        "fuzzy": 13
+    },
+    "unmatched_by_reason": {
+        "low_name_similarity": 5234,
+        "insufficient_identity_evidence": 193,
+        "no_birth_date_candidate": 33,
+        "duplicate_transfermarkt_match": 4
+    },
+    "identity_review": {
+        "flagged_matches": 997,
+        "nationality_disagreements_or_missing": 159,
+        "height_disagreements": 567,
+        "missing_or_invalid_height": 284,
+        "club_agreements": 6405
+    },
+    "matching_parameters": {
+        "fuzzy_threshold": 90,
+        "minimum_score_margin": 8,
+        "height_tolerance_cm": 3,
+        "minimum_valid_height_cm": 140,
+        "maximum_valid_height_cm": 230
+    }
+}

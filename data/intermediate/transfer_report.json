@@ -1,0 +1,37 @@
+{
+    "snapshot_date": "2025-09-19",
+    "raw_transfer_records": 175165,
+    "invalid_transfer_dates": 0,
+    "future_transfer_records": 9350,
+    "historical_transfer_records": 165815,
+    "unmatched_historical_transfer_records": 84494,
+    "matched_records_before_deduplication": 81321,
+    "duplicate_records_removed": 0,
+    "retained_transfer_records": 81321,
+    "matched_players": 12941,
+    "players_with_transfer_history": 10739,
+    "players_without_transfer_history": 2202,
+    "transfer_history_coverage_percent": 82.98,
+    "players_with_known_transfer_fees": 9778,
+    "players_with_history_but_no_known_fees": 961,
+    "known_transfer_fees": 53160,
+    "missing_transfer_fees": 28161,
+    "missing_transfer_fee_percent": 34.63,
+    "recorded_zero_fees": 42381,
+    "positive_transfer_fees": 10779,
+    "players_with_ambiguous_latest_fees": 1,
+    "identity_review": {
+        "flagged_players_with_history": 791,
+        "unflagged_players_with_history": 9948
+    },
+    "transfer_date_range": {
+        "earliest": "1994-07-01",
+        "latest": "2025-09-19"
+    },
+    "known_transfer_fee_eur": {
+        "minimum": 0.0,
+        "median": 0.0,
+        "mean": 1179802.86,
+        "maximum": 180000000.0
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "snapshot_date": "2025-09-19",
+    "original_fc26_players": 18405,
+    "matched_players": 12941,
+    "eligible_valuation_players": 9712,
+    "merged_players": 9712,
+    "merged_columns": 145,
+    "duplicate_player_ids": 0,
+    "duplicate_fc26_player_ids": 0,
+    "missing_market_valuations": 0,
+    "historical_performance_included": true,
+    "all_eligible_players": {
+        "players": 9712,
+        "players_with_transfer_history": 9712,
+        "players_with_known_transfer_fees": 9000,
+        "players_with_performance_data": 5829,
+        "transfer_coverage_percent": 100.0
+    },
+    "unflagged_eligible_players": {
+        "players": 9086,
+        "players_with_transfer_history": 9086,
+        "players_with_known_transfer_fees": 8491,
+        "players_with_performance_data": 5475,
+        "transfer_coverage_percent": 100.0
+    },
+    "flagged_eligible_players": {
+        "players": 626,
+        "players_with_transfer_history": 626,
+        "players_with_known_transfer_fees": 509,
+        "players_with_performance_data": 354,
+        "transfer_coverage_percent": 100.0
+    }
+}

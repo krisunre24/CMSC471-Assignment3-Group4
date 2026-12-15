@@ -1,0 +1,279 @@
+{
+    "experiment_id": "A2",
+    "model_name": "Random Forest",
+    "configuration": "A",
+    "training_players": 7268,
+    "testing_players": 1818,
+    "numeric_feature_count": 43,
+    "categorical_feature_count": 4,
+    "total_feature_count": 47,
+    "feature_columns": [
+        "age",
+        "overall",
+        "potential",
+        "height_cm",
+        "weight_kg",
+        "weak_foot",
+        "skill_moves",
+        "international_reputation",
+        "league_level",
+        "attacking_crossing",
+        "attacking_finishing",
+        "attacking_heading_accuracy",
+        "attacking_short_passing",
+        "attacking_volleys",
+        "skill_dribbling",
+        "skill_curve",
+        "skill_fk_accuracy",
+        "skill_long_passing",
+        "skill_ball_control",
+        "movement_acceleration",
+        "movement_sprint_speed",
+        "movement_agility",
+        "movement_reactions",
+        "movement_balance",
+        "power_shot_power",
+        "power_jumping",
+        "power_stamina",
+        "power_strength",
+        "power_long_shots",
+        "mentality_aggression",
+        "mentality_interceptions",
+        "mentality_positioning",
+        "mentality_vision",
+        "mentality_penalties",
+        "mentality_composure",
+        "defending_marking_awareness",
+        "defending_standing_tackle",
+        "defending_sliding_tackle",
+        "goalkeeping_diving",
+        "goalkeeping_handling",
+        "goalkeeping_kicking",
+        "goalkeeping_positioning",
+        "goalkeeping_reflexes",
+        "primary_position",
+        "preferred_foot",
+        "league_name",
+        "body_type"
+    ],
+    "numerical_scaling": false,
+    "model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "selection_metric": "pooled_cv_mae",
+    "selected_target_transformation": "log1p",
+    "cross_validation": {
+        "raw": {
+            "fold_results": [
+                {
+                    "fold": 0,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 1576313.3475060938,
+                    "rmse": 4236537.694085039,
+                    "r2": 0.8641907724588107
+                },
+                {
+                    "fold": 1,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 1465703.1566140505,
+                    "rmse": 2993031.15937785,
+                    "r2": 0.9062638382103554
+                },
+                {
+                    "fold": 2,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 1692991.0409582078,
+                    "rmse": 4426812.195647641,
+                    "r2": 0.8556053671185259
+                },
+                {
+                    "fold": 3,
+                    "training_players": 5815,
+                    "validation_players": 1453,
+                    "mae": 1454468.9692863617,
+                    "rmse": 3748116.720649794,
+                    "r2": 0.886582026771722
+                },
+                {
+                    "fold": 4,
+                    "training_players": 5815,
+                    "validation_players": 1453,
+                    "mae": 1531128.8268780827,
+                    "rmse": 3615181.478323386,
+                    "r2": 0.8765045576857238
+                }
+            ],
+            "mean_metrics": {
+                "mae": 1544121.0682485593,
+                "rmse": 3803935.849616742,
+                "r2": 0.8778293124490275
+            },
+            "std_metrics": {
+                "mae": 86665.19216806779,
+                "rmse": 504267.72706065356,
+                "r2": 0.01770198157036147
+            },
+            "pooled_metrics": {
+                "mae": 1544135.1910251598,
+                "rmse": 3837256.1215455323,
+                "r2": 0.8758948076952483
+            }
+        },
+        "log1p": {
+            "fold_results": [
+                {
+                    "fold": 0,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 1512429.2617554513,
+                    "rmse": 4165588.859378919,
+                    "r2": 0.8687014482694038
+                },
+                {
+                    "fold": 1,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 1429270.208386992,
+                    "rmse": 3313292.6588729224,
+                    "r2": 0.8851306174305559
+                },
+                {
+                    "fold": 2,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 1629165.7545012224,
+                    "rmse": 4336496.877088268,
+                    "r2": 0.8614371104658654
+                },
+                {
+                    "fold": 3,
+                    "training_players": 5815,
+                    "validation_players": 1453,
+                    "mae": 1404076.4095501646,
+                    "rmse": 4048401.654462798,
+                    "r2": 0.8676808032423464
+                },
+                {
+                    "fold": 4,
+                    "training_players": 5815,
+                    "validation_players": 1453,
+                    "mae": 1485390.324103064,
+                    "rmse": 3745546.0655327225,
+                    "r2": 0.8674374014344943
+                }
+            ],
+            "mean_metrics": {
+                "mae": 1492066.391659379,
+                "rmse": 3921865.2230671262,
+                "r2": 0.870077476168533
+            },
+            "std_metrics": {
+                "mae": 78665.17556500398,
+                "rmse": 360216.9066235656,
+                "r2": 0.007948087440709977
+            },
+            "pooled_metrics": {
+                "mae": 1492079.4167074892,
+                "rmse": 3938383.67857628,
+                "r2": 0.8692672422229729
+            }
+        }
+    },
+    "baseline": {
+        "strategy": "training_median",
+        "training_median_eur": 1000000.0,
+        "cross_validation": {
+            "fold_results": [
+                {
+                    "fold": 0,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 4242744.154057772,
+                    "rmse": 12075409.835529849,
+                    "r2": -0.10334387467604866
+                },
+                {
+                    "fold": 1,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 3958686.3823933974,
+                    "rmse": 10346251.337895533,
+                    "r2": -0.12008437503319058
+                },
+                {
+                    "fold": 2,
+                    "training_players": 5814,
+                    "validation_players": 1454,
+                    "mae": 4253455.9834938105,
+                    "rmse": 12224274.580238592,
+                    "r2": -0.10107030002660111
+                },
+                {
+                    "fold": 3,
+                    "training_players": 5815,
+                    "validation_players": 1453,
+                    "mae": 4007639.366827254,
+                    "rmse": 11647902.071927784,
+                    "r2": -0.09534540302387429
+                },
+                {
+                    "fold": 4,
+                    "training_players": 5815,
+                    "validation_players": 1453,
+                    "mae": 4131314.521679284,
+                    "rmse": 10903003.612945167,
+                    "r2": -0.12326709110227285
+                }
+            ],
+            "mean_metrics": {
+                "mae": 4118768.081690304,
+                "rmse": 11439368.287707385,
+                "r2": -0.1086222087723975
+            },
+            "std_metrics": {
+                "mae": 119703.00939006504,
+                "rmse": 713681.274529675,
+                "r2": 0.011018344170223512
+            },
+            "pooled_metrics": {
+                "mae": 4118781.64556962,
+                "rmse": 11461658.446627092,
+                "r2": -0.10724391352904372
+            }
+        },
+        "holdout_metrics": {
+            "mae": 3835376.787678768,
+            "rmse": 11611287.782763263,
+            "r2": -0.08558499013703313
+        }
+    },
+    "holdout": {
+        "metrics": {
+            "mae": 1355684.5058244893,
+            "rmse": 3610000.687980443,
+            "r2": 0.8950656634282314
+        },
+        "negative_predictions_clipped": 0
+    },
+    "holdout_mae_improvement_over_baseline_pct": 64.65315975787162
+}

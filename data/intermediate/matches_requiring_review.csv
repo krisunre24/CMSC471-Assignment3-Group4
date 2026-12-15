@@ -1,0 +1,998 @@
+player_id,fc26_player_id,fc26_name,fc26_short_name,transfermarkt_name,date_of_birth,match_method,name_similarity,nationality_match,height_match,height_difference,club_match,review_required
+886749,69986,Roald Mitchell,R. Mitchell,Roald Mitchell,2003-01-13,exact,100.0,False,True,0.0,False,True
+745201,69996,Aurélien Platret,A. Platret,Aurélien Platret,2003-02-20,exact,100.0,True,False,,False,True
+1088110,70005,Anthony Bermont,A. Bermont,Anthony Bermont,2005-02-10,exact,100.0,True,False,11.0,True,True
+1151929,70017,Gessime Yassine,G. Yassine,Gessime Yassine,2005-11-22,exact,100.0,False,True,1.0,False,True
+954090,70022,Rayan Lutin,R. Lutin,Rayan Lutin,2003-01-16,exact,100.0,True,False,5.0,True,True
+1026246,70103,Anes Čardaklija,A. Cardaklija,Anes Cardaklija,2005-07-05,exact,100.0,False,True,0.0,False,True
+754634,70114,Axel Henriksson,A. Henriksson,Axel Henriksson,2002-04-16,exact,100.0,True,False,7.0,False,True
+923528,70123,Imre Bech Hermansen,I. Hermansen,Imre Bech Hermansen,2006-06-09,exact,100.0,True,False,,False,True
+592857,70138,Frederik Thykær Rieper,F. Rieper,Frederik Rieper,1999-06-19,strong_alias,78.95,True,False,11.0,True,True
+724178,70163,Luis Hasa,L. Hasa,Luis Hasa,2004-01-06,exact,100.0,False,True,0.0,False,True
+1176433,70273,Abdoul Kader Ouattara,A. Ouattara,Abdoul Kader Ouattara,2005-05-26,exact,100.0,True,False,9.0,False,True
+718462,70295,Hlynur Freyr Karlsson,H. Karlsson,Hlynur Freyr Karlsson,2004-04-06,exact,100.0,True,False,6.0,False,True
+702785,70327,Ousmane Diawara,O. Diawara,Ousmane Diawara,1999-10-10,exact,100.0,False,True,0.0,False,True
+461607,70415,Estéban Lepaul,E. Lepaul,Estéban Lepaul,2000-04-18,exact,100.0,True,False,4.0,True,True
+810909,70458,Lucas Michal,L. Michal,Lucas Michal,2005-06-22,exact,100.0,True,False,13.0,False,True
+930983,70460,Jesse van de Haar,J. van de Haar,Jesse van de Haar,2005-01-26,exact,100.0,True,False,4.0,True,True
+952436,70475,Adel Mahamoud,A. Mahamoud,Adel Mahamoud,2003-02-04,exact,100.0,True,False,5.0,False,True
+934527,70480,Alieu Eybi Njie,A. Njie,Alieu Njie,2005-05-14,strong_alias,80.0,True,False,8.0,True,True
+1043590,70483,Sam Culbert,S. Culbert,Sam Culbert,2006-05-04,exact,100.0,True,False,8.0,True,True
+1104722,70515,Andriano Lebib,A. Lebib,Andriano Lebib,2006-01-29,exact,100.0,True,False,8.0,True,True
+997646,70539,Lucas Vennegoor of Hesselink,L. Vennegoor of Hess.,Lucas Vennegoor of Hesselink,2006-03-14,exact,100.0,True,False,4.0,False,True
+1225290,70670,Thiago Santamaría,T. Santamaría,Thiago Santamaría,2003-04-04,exact,100.0,True,False,4.0,False,True
+747016,70725,Sami Ouaissa,S. Ouaissa,Sami Ouaissa,2004-10-02,exact,100.0,True,False,16.0,True,True
+934863,70819,Tommaso Pittino,T. Pittino,Tommaso Pittino,2005-01-14,exact,100.0,True,False,4.0,False,True
+1229951,70831,David Paraschiv,D. Paraschiv,David Paraschiv,2006-09-28,exact,100.0,True,False,,False,True
+1154876,70909,Kasey Bos,K. Bos,Kasey Bos,2004-05-08,exact,100.0,True,False,6.0,True,True
+1109953,70934,Ariath Deng Piol,A. Piol,Ariath Piol,2004-10-11,strong_alias,81.48,True,False,5.0,True,True
+908982,70987,Barış Jakob Kalaycı,B. Kalayci,Barış Kalaycı,2005-08-30,strong_alias,81.82,True,False,5.0,True,True
+923532,71070,William Osnes-Ringen,W. Osnes-Ringen,William Osnes-Ringen,2006-11-13,exact,100.0,True,False,4.0,True,True
+967318,71129,Billy Blacker,B. Blacker,Billy Blacker,2006-05-25,exact,100.0,True,False,,False,True
+1235876,71150,Majed Al Qathani,M. Al Qahtani,Majed Al-Qathani,2005-01-05,exact,100.0,True,False,,False,True
+953004,71174,Thomas Jørgensen,T. Jørgensen,Thomas Jørgensen,2005-09-30,exact,100.0,True,False,7.0,True,True
+1108667,71274,Dovydas Sasnauskas,D. Sasnauskas,Dovydas Sasnauskas,2007-02-16,exact,100.0,True,False,,True,True
+989621,71296,İsak Vural,İ. Vural,İsak Vural,2006-05-28,exact,100.0,True,False,6.0,False,True
+1119049,71320,Gonzalo Escudero,G. Escudero,Gonzalo Escudero,2007-04-01,exact,100.0,True,False,7.0,False,True
+1240762,71342,Araphat Mohammed,A. Mohammed,Araphat Mohammed,2005-11-06,exact,100.0,True,False,,True,True
+1105532,71351,Jorthy Mokio,J. Mokio,Jorthy Mokio,2008-02-29,exact,100.0,False,True,2.0,False,True
+907219,71379,Axel Piesold,A. Piesold,Axel Piesold,2005-03-31,exact,100.0,True,False,,False,True
+808559,71401,Justin Kumi,J. Kumi,Justin Kumi,2004-07-16,exact,100.0,True,False,,False,True
+937840,71493,Harrison Jones,H. Jones,Harrison Jones,2004-12-25,exact,100.0,True,False,10.0,True,True
+859035,71532,Kees Smit,K. Smit,Kees Smit,2006-01-20,exact,100.0,True,False,5.0,True,True
+1145212,71563,Nathan Barrie,N. Barrie,Nathan Barrie,2006-05-29,exact,100.0,True,False,10.0,True,True
+948933,71604,Jacob MacIntyre,J. MacIntyre,Jacob MacIntyre,2006-01-29,exact,100.0,True,False,4.0,True,True
+961051,71624,Amine Boukamirأمين بوكمير,A. Boukamir,Amine Boukamir,2006-10-23,strong_alias,100.0,True,False,4.0,True,True
+1069508,71729,Bleon Kurtulus,B. Kurtulus,Bleon Kurtulus,2007-06-24,exact,100.0,True,False,4.0,False,True
+1180070,71828,Awad Dahal Mushen Amanعواد أمان,A. Aman,Awad Aman,2005-01-16,strong_alias,80.0,True,False,12.0,True,True
+1185169,71836,Lion Beqiri,L. Beqiri,Lion Beqiri,2006-05-27,exact,100.0,True,False,,False,True
+1167645,71857,Wilfred George Igor,W. Igor,Wilfred George Igor,2005-02-20,exact,100.0,True,False,5.0,False,True
+1176364,71865,Amidou Traoré,A. Traore,Amidou Traoré,2004-07-13,exact,100.0,True,False,,False,True
+928359,71963,Myron Mau-Asam,M. Mau-Asam,Myron Mau-Asam,2004-04-01,exact,100.0,True,False,,True,True
+1255616,71977,Alberto Risco Alcántara,Alberto Risco,Alberto Risco,2005-08-30,strong_alias,100.0,True,False,,True,True
+936874,71998,Tyrique George,T. George,Tyrique George,2006-02-04,exact,100.0,True,False,4.0,True,True
+845723,72027,Finley Munroe,F. Munroe,Finley Munroe,2005-02-08,exact,100.0,True,False,,False,True
+987074,72046,Dylan Lawlor,D. Lawlor,Dylan Lawlor,2006-01-01,exact,100.0,True,False,6.0,True,True
+1030933,72048,Ludvig Tidstrand,L. Tidstrand,Ludvig Tidstrand,2005-08-02,exact,100.0,True,False,11.0,False,True
+1259181,72085,Kamilcan Sever,K. Sever,Kamilcan Sever,2006-09-02,exact,100.0,False,False,,False,True
+1007295,72095,Wojciech Mońka,W. Mońka,Wojciech Mońka,2007-01-18,exact,100.0,True,False,4.0,True,True
+1177721,72118,Elias Johnsson Solberg,E. Solberg,Elias Johnsson Solberg,2008-02-06,exact,100.0,True,False,5.0,False,True
+1248424,72121,Henri Sørlie,H. Sørlie,Henri Sørlie,2007-04-04,exact,100.0,True,False,,True,True
+1047101,72170,Ilhan Fakılı,I. Fakili,Ilhan Fakili,2006-01-20,exact,100.0,True,False,,True,True
+1232069,72190,Linus Järeteg,L. Järeteg,Linus Järeteg,2007-01-20,exact,100.0,True,False,,False,True
+724057,72271,Armin Haider,A. Haider,Armin Haider,2005-09-05,exact,100.0,True,False,7.0,False,True
+1219513,72276,Adam Kaszuba,A. Kaszuba,Adam Kaszuba,2007-03-28,exact,100.0,True,False,,False,True
+965971,72284,Tyrese Hall,T. Hall,Tyrese Hall,2005-09-04,exact,100.0,True,False,,False,True
+1244188,72302,Clever Domingo Ferreira Ñamandu,C. Ferreira,Clever Ferreira,2003-02-20,strong_alias,80.0,True,False,5.0,True,True
+730486,72371,Mahmut Kücüksahin,M. Kücüksahin,Mahmut Kücüksahin,2004-04-07,exact,100.0,True,False,5.0,True,True
+996140,72379,Georgi Minoungou,G. Minoungou,Georgi Minoungou,2002-07-25,exact,100.0,False,True,0.0,False,True
+709986,72397,Giacomo Toniolo,G. Toniolo,Giacomo Toniolo,2004-04-01,exact,100.0,True,False,4.0,True,True
+205217,72538,Lukas Graf,L. Graf,Lukas Graf,1994-08-12,exact,100.0,True,False,4.0,True,True
+1028683,72550,Patrick Vuc,P. Vuc,Patrick Vuc,2004-03-11,exact,100.0,False,True,0.0,True,True
+1133836,72597,Jesper Johnsson Solberg,J. Solberg,Jesper Johnsson Solberg,2008-02-06,exact,100.0,True,False,,False,True
+936581,72711,Cherrion Valerius,C. Valerius,Cherrion Valerius,2005-09-22,exact,100.0,False,True,0.0,True,True
+200082,72823,Taşkın İlter,T. İlter,Taşkın İlter,1994-07-05,exact,100.0,False,True,0.0,True,True
+673626,72827,Tucker Lepley,T. Lepley,Tucker Lepley,2002-01-17,exact,100.0,True,False,7.0,False,True
+562255,72858,David Wieser,D. Wieser,David Wieser,2002-02-13,exact,100.0,True,False,,False,True
+704335,72862,Davide Bragantini,D. Bragantini,Davide Bragantini,2003-08-17,exact,100.0,True,False,,False,True
+824040,72935,Mihăiță Lemnaru,M. Lemnaru,Mihăiță Lemnaru,2000-07-14,exact,100.0,True,False,,False,True
+1251861,73033,Mathias Svenningsen-Grønn,M. Svenningsen-Grønn,Mathias Svenningsen-Grønn,2008-09-02,exact,100.0,True,False,,False,True
+1193867,73049,Pedro Henrique Cardoso de Lima,Pedro Lima,Pedro Lima,2006-07-01,strong_alias,100.0,True,False,4.0,True,True
+608212,73151,Daniel Dos Santos Correia,D. dos Santos,Daniel Dos Santos,2002-12-29,strong_alias,82.76,True,False,4.0,True,True
+1015812,73154,Ilija Maslarov,I. Maslarov,Ilija Maslarov,2007-01-02,exact,100.0,False,False,4.0,True,True
+692755,73187,Jonas Karner,J. Karner,Jonas Karner,2004-09-28,exact,100.0,True,False,,True,True
+597424,73205,Marco Philip Hoffmann,M. Hoffmann,Marco Hoffmann,2003-11-08,strong_alias,83.33,True,False,8.0,True,True
+892164,73255,Antonio Kujundžić,A. Kujundžić,Antonio Kujundzic,2006-01-20,exact,100.0,True,False,,True,True
+748445,73348,Yassine Mohammed Titraouiياسين تيطراوي,Y. Titraoui,Yassine Titraoui,2003-07-26,strong_alias,78.05,True,False,10.0,True,True
+1164331,73375,Ismael Bekhoucha Lemlal,I. Bekhoucha,Ismael Bekhoucha,2004-11-20,strong_alias,82.05,True,False,4.0,True,True
+959905,73395,Ianis Alessio Gândilă,I. Gândilă,Ianis Gândilă,2006-01-16,strong_alias,81.82,True,False,,True,True
+840521,73400,Franck Tchassem,F. Tchassem,Franck Tchassem,1999-05-07,exact,100.0,True,False,,False,True
+537548,73417,Fabrizio Bagheria,F. Bagheria,Fabrizio Bagheria,2001-04-05,exact,100.0,True,False,4.0,False,True
+604239,73423,Gabriele Artistico,G. Artistico,Gabriele Artistico,2002-07-14,exact,100.0,True,False,11.0,False,True
+1042884,73448,Oliver Højer,O. Højer,Oliver Højer,2007-01-24,exact,100.0,True,False,6.0,False,True
+1067281,73459,Alin Ciobanu,A. Ciobanu,Alin Ciobanu,2008-02-16,exact,100.0,True,False,,True,True
+925688,73462,David Ilie,D. Ilie,David Ilie,2004-08-17,exact,100.0,True,False,,False,True
+793133,73464,Alin Boțogan,A. Botogan,Alin Boțogan,2004-02-21,exact,100.0,True,False,,False,True
+1046884,73483,Cyprian Popielec,C. Popielec,Cyprian Popielec,2007-03-07,exact,100.0,True,False,6.0,True,True
+951318,73545,Daan Bisschops,D. Bisschops,Daan Bisschops,2005-03-30,exact,100.0,True,False,,False,True
+642869,73565,Tuğbey Akgün,T. Akgün,Tuğbey Akgün,2003-04-09,exact,100.0,True,False,7.0,True,True
+1076671,73576,Ege Yıldırım,E. Yıldırım,Ege Yıldırım,2007-04-18,exact,100.0,True,False,,False,True
+741587,73599,Juho Jaakko Talvitie,J. Talvitie,Juho Talvitie,2005-03-25,strong_alias,86.96,True,False,9.0,True,True
+950727,73613,Victor Mayela,V. Mayela,Victor Mayela,2004-04-22,exact,100.0,False,True,0.0,False,True
+1119880,73624,Daren Nbenbege Mosengo,D. Mosengo,Daren Mosengo,2006-08-11,strong_alias,81.82,True,False,8.0,True,True
+1003295,73641,Julius Lorents Nielsen,J. Nielsen,Julius Lorents,2006-04-26,strong_alias,77.78,True,False,4.0,True,True
+1042873,73643,Noah Markmann,N. Markmann,Noah Markmann,2007-02-24,exact,100.0,True,False,6.0,True,True
+1109957,73658,Frans Deli,F. Deli,Frans Deli,2005-07-08,exact,100.0,True,False,10.0,True,True
+1006609,73858,Aidan Stokes,A. Stokes,Aidan Stokes,2008-01-14,exact,100.0,False,False,10.0,False,True
+1287152,73863,Arthur David Alexis,A. Alexis,Arthur Alexis,2006-01-10,strong_alias,81.25,True,False,,True,True
+1094202,73881,Tyson Pearce,T. Pearce,Tyson Pearce,2007-08-12,exact,100.0,True,False,,False,True
+1072238,73882,Pedro Maria Salgueiro Costa Pessoa Carvalho,Pedro Carvalho,Pedro Carvalho,2003-02-14,strong_alias,100.0,True,False,7.0,True,True
+1047261,73896,Caleb Billy Mawuko Kporha,C. Kporha,Caleb Kporha,2006-07-15,strong_alias,80.0,True,False,,True,True
+604324,73908,Behar Neziri,B. Neziri,Behar Neziri,2003-01-06,exact,100.0,False,True,0.0,True,True
+954792,73922,Jesper Gregersen,J. Gregersen,Jesper Gregersen,2004-08-21,exact,100.0,True,False,7.0,False,True
+1287151,73924,Hugo Michel Lambotte,H. Lambotte,Hugo Lambotte,2006-06-20,strong_alias,86.96,True,False,8.0,True,True
+922711,73952,Erik Kojzek,E. Kojzek,Erik Kojzek,2006-01-02,exact,100.0,False,True,1.0,True,True
+1118865,73959,Alexandru Cristian Bota,A. Bota,Alexandru Bota,2008-03-31,strong_alias,75.68,True,False,,True,True
+1009485,74018,Branko Pavić,B. Pavić,Branko Pavic,2006-11-07,exact,100.0,True,False,,False,True
+1056486,74070,Noa Skoko,N. Skoko,Noa Skoko,2006-01-12,exact,100.0,True,False,,False,True
+554433,74072,Christian Pierobon,C. Pierobon,Christian Pierobon,2002-03-26,exact,100.0,True,False,,False,True
+1245677,74074,Majed Abdullah,M. Abdullah,Majed Abdullah,2006-02-13,exact,100.0,True,False,,True,True
+1051609,74135,Raymond Anokye Asante,R. Asante,Raymond Asante,2004-05-27,strong_alias,80.0,True,False,8.0,True,True
+1176418,74161,Owen Lucas Stirton,O. Stirton,Owen Stirton,2007-01-30,strong_alias,85.71,True,False,,True,True
+921542,74206,Fraser Cameron Taylor,F. Taylor,Fraser Taylor,2003-02-20,strong_alias,76.47,True,False,8.0,True,True
+967336,74243,Levis Pitan,L. Pitan,Levis Pitan,2005-05-24,exact,100.0,True,False,7.0,True,True
+729872,74326,Igor MiladinovićИгор Миладиновић,I. Miladinović,Igor Miladinovic,2003-06-08,strong_alias,100.0,True,False,4.0,True,True
+724843,74352,Bujar Pllana,B. Pllana,Bujar Pllana,2001-10-29,exact,100.0,False,True,0.0,True,True
+531604,74361,Thomas Schiestl,T. Schiestl,Thomas Schiestl,2002-08-31,exact,100.0,True,False,,True,True
+804028,74367,Kevin Lebersorger,K. Lebersorger,Kevin Lebersorger,2005-06-09,exact,100.0,True,False,,False,True
+1210422,74370,Aboubacar Bassinga,A. Bassinga,Aboubacar Bassinga,2005-07-13,exact,100.0,True,False,,False,True
+1271065,74371,Valentín Alejandro Pezzolesi,V. Pezzolesi,Valentín Pezzolesi,2007-04-16,strong_alias,78.26,True,False,,True,True
+937117,74372,Gerard Vandeplas,G. Vandeplas,Gerard Vandeplas,2006-02-25,exact,100.0,True,False,,True,True
+1185888,74449,Ibrahim Mbaye,I. Mbaye,Ibrahim Mbaye,2008-01-24,exact,100.0,False,True,1.0,True,True
+1078350,74460,Ayoub Oufkir,A. Oufkir,Ayoub Oufkir,2006-01-04,exact,100.0,True,False,6.0,True,True
+1180809,74481,Iliesse Salhi,I. Salhi,Iliesse Salhi,2007-07-27,exact,100.0,True,False,,True,True
+1048618,74505,Philipp Maybach,P. Maybach,Philipp Maybach,2007-12-14,exact,100.0,True,False,8.0,False,True
+1303481,74518,Frode Aronsson,F. Aronsson,Frode Aronsson,2005-10-25,exact,100.0,True,False,4.0,False,True
+948254,74551,Marco de las Sías López,De las Sías,Marco de las Sías,2005-12-29,strong_alias,85.0,True,False,,True,True
+746642,74567,Isaac James,I. James,Isaac James,2004-08-28,exact,100.0,True,False,8.0,True,True
+1013804,74627,Jiří Panoš,J. Panoš,Jiri Panos,2007-11-15,exact,100.0,True,False,,True,True
+1240553,74630,James Bello,J. Bello,James Bello,2005-05-01,exact,100.0,True,False,,True,True
+1133059,74655,Mislav Ćutuk,M. Ćutuk,Mislav Cutuk,2007-01-25,exact,100.0,True,False,,False,True
+975716,74685,Soulaimane Berradi,S. Berradi,Soulaimane Berradi,2004-11-20,exact,100.0,True,False,5.0,True,True
+1180686,74704,Montadhar Khaled Al Shqaqمنتظر خالد الشقاق,M. Al Shaqaq,Montadhar Al-Shqaq,2005-04-17,strong_alias,83.72,True,False,,True,True
+903557,74730,Theodor Martin Agelin,T. Agelin,Theodor Martin Agelin,2003-08-29,exact,100.0,True,False,,True,True
+707230,74774,Ugo Raghouber,U. Raghouber,Ugo Raghouber,2003-07-13,exact,100.0,True,False,8.0,False,True
+1144775,74787,Dean Bosnjak,D. Bosnjak,Dean Bosnjak,2006-10-11,exact,100.0,True,False,6.0,True,True
+1170351,74800,Lucas Bernabéu,L. Bernabéu,Lucas Bernabéu,2004-01-07,exact,100.0,True,False,5.0,False,True
+1074965,74856,Maximiliano Porcel,M. Porcel,Maximiliano Porcel,2006-01-02,exact,100.0,True,False,7.0,False,True
+879868,74931,Marco Dalla Vecchia,M. Dalla Vecchia,Marco Dalla Vecchia,2005-02-13,exact,100.0,True,False,5.0,False,True
+1318427,74949,Majed Khalifa,M. Khalifa,Majed Khalifa,2004-06-02,exact,100.0,True,False,,True,True
+1180692,74969,Rakan Al Ghamdi,R. Al Ghamdi,Rakan Al-Ghamdi,2005-09-06,exact,100.0,True,False,4.0,True,True
+1180680,74977,Mohammed Al Hakim,M. Al Hakim,Mohammed Al-Hakim,2005-04-23,exact,100.0,True,False,,False,True
+967517,74989,Kian Leslie,K. Leslie,Kian Leslie,2005-03-15,exact,100.0,True,False,,True,True
+888602,75112,Corban Piper,C. Piper,Corban Piper,2002-09-10,exact,100.0,True,False,7.0,True,True
+970671,75144,Faisal Al Abdulwahed,F. Al Abdulwahed,Faisal Al-Abdulwahed,2004-12-29,exact,100.0,True,False,,True,True
+1321938,75198,Rufai Mohammed,R. Mohammed,Rufai Mohammed,2006-03-15,exact,100.0,True,False,13.0,False,True
+1137865,75236,Luca Bombino,L. Bombino,Luca Bombino,2006-07-10,exact,100.0,True,False,6.0,True,True
+1010640,75237,Adrian Wibowo,A. Wibowo,Adrian Wibowo,2006-01-17,exact,100.0,False,True,1.0,True,True
+825438,75316,Sékou Doucouré,S. Doucouré,Sékou Doucouré,2005-04-26,exact,100.0,False,True,0.0,True,True
+1040080,75443,Tommaso Gabellini,T. Gabellini,Tommaso Gabellini,2006-10-21,exact,100.0,True,False,9.0,True,True
+1234222,75454,Kavian Rahmani,K. Rahmani,Kavian Rahmani,2006-12-29,exact,100.0,True,False,4.0,True,True
+738770,75457,Quentin Benaets,Q. Benaets,Quentin Benaets,2003-08-26,exact,100.0,True,False,,True,True
+937066,75478,Luca Băsceanu,L. Băsceanu,Luca Băsceanu,2006-05-17,exact,100.0,True,False,5.0,True,True
+1145527,75489,Amjad Haraj,A. Haraj,Amjad Haraj,2007-01-16,exact,100.0,True,False,,True,True
+1336327,75490,Emad Qaysi,E. Qaysi,Emad Qaysi,2006-12-30,exact,100.0,True,False,,True,True
+805123,75498,Konstantin Schopp,K. Schopp,Konstantin Schopp,2005-12-30,exact,100.0,True,False,9.0,False,True
+949480,75528,Jan Jakub Faberski,J. Faberski,Jan Faberski,2006-04-22,strong_alias,90.91,True,False,6.0,True,True
+775257,75535,Aymen Sliti,A. Sliti,Aymen Sliti,2006-03-24,exact,100.0,True,False,4.0,False,True
+937950,75572,Jesús Fortea Tejedo,Fortea,Jesús Fortea,2007-03-26,strong_alias,77.42,True,False,5.0,True,True
+1194252,75670,Theo Krantz,T. Krantz,Theo Krantz,2006-06-14,exact,100.0,True,False,,True,True
+1342148,75671,Romeo Arrhenius Leandersson,R. Leandersson,Romeo Arrhenius Leandersson,2008-07-23,exact,100.0,True,False,,False,True
+1060912,75713,Turki Hafiz Al Baaljawshتركي بالجوش,T. Baljawsh,Turki Ba Al-Jawsh,2003-11-24,strong_alias,78.05,True,False,,True,True
+975347,75734,Aladji Bamba,A. Bamba,Aladji Bamba,2006-07-14,exact,100.0,True,False,13.0,True,True
+992569,75741,Massimo Pessina,M. Pessina,Massimo Pessina,2007-12-25,exact,100.0,True,False,14.0,False,True
+1208520,75747,Diego Aguado Facio,Diego Aguado,Diego Aguado,2007-02-07,strong_alias,100.0,True,False,4.0,True,True
+1338526,75751,Gonzalo Pastor Sánchez,Gonzalo Pastor,Gonzalo Pastor,2006-03-20,strong_alias,100.0,True,False,11.0,True,True
+1346066,75761,Yahya Abu Dahi,Y. Abu Dahi,Yahya Abu Dahi,2006-03-18,exact,100.0,True,False,,True,True
+805763,75777,Maxime Dubosson,M. Dubosson,Maxime Dubosson,2004-11-24,exact,100.0,True,False,4.0,True,True
+1105875,75790,Rasmus Niklasson Petrovic,R. Niklasson Petrovic,Rasmus Niklasson Petrovic,2003-05-17,exact,100.0,True,False,,False,True
+1098098,75802,Diego Junior Arroyo Maldonado,D. Arroyo,Diego Arroyo,2005-04-29,strong_alias,80.0,True,False,9.0,True,True
+915421,75825,Christian Zawieschitzky,C. Zawieschitzky,Christian Zawieschitzky,2007-05-02,exact,100.0,True,False,8.0,False,True
+1309326,75843,Jay-David Mbalanda Nziang,J. Mbalanda,Jay-David Mbalanda,2007-05-03,strong_alias,83.72,True,False,,True,True
+1250770,75855,Szymon Roguski,S. Roguski,Szymon Roguski,2007-12-15,exact,100.0,True,False,,False,True
+1182056,75920,Daniel Gryzio,D. Gryzio,Daniel Gryzio,2007-09-06,exact,100.0,True,False,,True,True
+1016904,75943,David Vujevic,D. Vujević,David Vujevic,2006-10-20,exact,100.0,False,True,2.0,True,True
+871493,75984,Ștefan Ciupercă,Ș. Ciupercă,Ștefan Ciupercă,2005-05-12,exact,100.0,True,False,,False,True
+1058369,76025,Thomas Campaniello,T. Campaniello,Thomas Campaniello,2008-02-29,exact,100.0,True,False,5.0,True,True
+980632,76027,Sergiu Perciun,S. Perciun,Sergiu Perciun,2006-04-23,exact,100.0,True,False,5.0,True,True
+1328380,76070,Luca Regiardo,L. Regiardo,Luca Regiardo,2006-10-23,exact,100.0,True,False,5.0,False,True
+1131117,76087,Mirza Ćatović,M. Ćatović,Mirza Catovic,2007-05-01,exact,100.0,False,True,3.0,True,True
+987366,76116,Aaron Bouwman,A. Bouwman,Aaron Bouwman,2007-08-28,exact,100.0,True,False,10.0,False,True
+1225803,76117,Luke Brooke-Smith,L. Brooke-Smith,Luke Brooke-Smith,2008-06-06,exact,100.0,True,False,4.0,True,True
+1085031,76121,Elia Plicco,E. Plicco,Elia Plicco,2007-02-01,exact,100.0,True,False,13.0,False,True
+1208182,76125,Colby Donovan,C. Donovan,Colby Donovan,2006-09-07,exact,100.0,True,False,6.0,True,True
+1180821,76132,Mohamed Yassine Azzouzمحمد ياسين عزوز,M. Azzouz,Mohamed Yassine Azzouz,2007-05-17,strong_alias,100.0,True,False,,True,True
+692368,76282,Younes Ebnoutalib,Y. Ebnoutalib,Younes Ebnoutalib,2003-09-13,exact,100.0,True,False,4.0,False,True
+816843,76469,Martín Río,M. Río,Martín Río,2001-03-14,exact,100.0,True,False,5.0,False,True
+1167442,76470,Emmanuel Ojukwu,E. Ojukwu,Emmanuel Ojukwu,2004-06-13,exact,100.0,True,False,,True,True
+1270654,76473,Nick Dobben,N. Dobben,Nick Dobben,2008-05-17,exact,100.0,True,False,,True,True
+969447,76509,Dermane Karim,D. Karim,Dermane Karim,2003-12-26,exact,100.0,True,False,12.0,True,True
+1368527,76521,Oskar Cotton,O. Cotton,Oskar Cotton,2006-02-18,exact,100.0,True,False,10.0,False,True
+1338984,76546,Sergio Viera Garcia,Sergio Viera,Sergio Viera,2005-05-08,strong_alias,100.0,True,False,,True,True
+1366852,76563,Hussain Al Sultan,H. Al Sultan,Hussain Al-Sultan,2004-03-09,exact,100.0,True,False,,False,True
+935082,76575,Ethan Williams,E. Williams,Ethan Williams,2005-11-14,exact,100.0,True,False,,True,True
+881221,76613,Tze-xuan Loke,X. Loke,Tze-Xuan Loke,2005-03-26,exact,100.0,True,False,9.0,True,True
+501699,76645,Sanel Bojadžić,S. Bojadžić,Sanel Bojadzic,1998-10-29,exact,100.0,False,True,0.0,True,True
+372450,76658,Bernardo Gil Coutinho Morgado,Bernardo Morgado,Bernardo Morgado,1998-03-24,strong_alias,100.0,True,False,4.0,True,True
+1126634,76664,Carl Lundahl Persson,C. Lundahl Persson,Carl Lundahl Persson,2000-09-13,exact,100.0,True,False,11.0,True,True
+796654,76666,Mattis Adolfsson,M. Adolfsson,Mattis Adolfsson,2001-12-11,exact,100.0,True,False,10.0,True,True
+348824,76668,Tatu Varmanen,T. Varmanen,Tatu Varmanen,1998-07-09,exact,100.0,False,True,0.0,True,True
+688010,76670,Raymond Adjei,R. Adjei,Raymond Adjei,2004-02-10,exact,100.0,True,False,4.0,True,True
+1065042,76673,Hannes Bladh Pijaca,H. Bladh Pijaca,Hannes Bladh Pijaca,2005-07-06,exact,100.0,True,False,5.0,True,True
+1368324,76733,Abbati Abdullahi,A. Abdullahi,Abbati Abdullahi,2006-01-03,exact,100.0,True,False,8.0,True,True
+1160753,76759,Isaac Cossier,I. Cossier,Isaac Cossier,2006-11-30,exact,100.0,True,False,7.0,False,True
+1112047,76771,Muhannad Al Yahya,M. Al Yahya,Muhannad Al-Yahya,2004-09-19,exact,100.0,True,False,,False,True
+1368338,76782,Adel Al Mutairi,A. Al Mutairi,Adel Al-Mutairi,2005-04-18,exact,100.0,True,False,,True,True
+1000671,76821,Camilo Rey Domenech,C. Rey Domenech,Camilo Rey Domenech,2006-03-10,exact,100.0,True,False,4.0,False,True
+912688,76845,Jakub Vinarčík,J. Vinarčík,Jakub Vinarčík,2005-07-11,exact,100.0,True,False,15.0,True,True
+1362141,76872,Daniel Bengtsson,D. Bengtsson,Daniel Bengtsson,2008-03-01,exact,100.0,True,False,,False,True
+1183410,76875,Charlie Pavey,C. Pavey,Charlie Pavey,2008-06-07,exact,100.0,True,False,,False,True
+1126133,76876,Måns Andersson,M. Andersson,Måns Andersson,2005-08-11,exact,100.0,True,False,,True,True
+1137026,76918,Sammy Dudek,S. Dudek,Sammy Dudek,2008-04-18,exact,100.0,False,True,0.0,True,True
+685484,76924,Luka Đurić,L. Đurić,Luka Duric,2003-06-18,exact,100.0,False,True,1.0,True,True
+1370682,76943,Abdulrahman Al Senaidi,A. Al Senaidi,Abdulrahman Al-Senaidi,2006-07-08,exact,100.0,True,False,,True,True
+598491,76944,Rayane Bounida,R. Bounida,Rayane Bounida,2006-03-03,exact,100.0,False,True,0.0,False,True
+692474,76964,Jánó Zétény,Z. Jánó,Zeteny Jano,2005-03-13,strong_alias,100.0,True,False,,True,True
+847484,76992,Pedro Bondo Francisco,Pedro Bondo,Pedro Bondo,2004-11-16,strong_alias,100.0,True,False,4.0,True,True
+773062,77081,Robin Dzabic,R. Dzabic,Robin Dzabic,2001-04-03,exact,100.0,True,False,4.0,False,True
+877320,77089,Aksel Baran Potur,A. Potur,Aksel Baran Potur,2002-12-05,exact,100.0,False,True,0.0,True,True
+512160,77090,Mike Løhde Vestergård,M. Vestergård,Mike Vestergård,1997-11-19,strong_alias,88.89,True,False,,True,True
+1341188,77091,Owen Graham-Roache,O. Graham-Roache,Owen Graham-Roache,2008-02-11,exact,100.0,True,False,5.0,False,True
+1071651,77092,Ousmane Sow,O. Sow,Ousmane Sow,2000-07-05,exact,100.0,False,True,0.0,True,True
+1189626,77131,Daniel Baran,D. Baran,Daniel Baran,2006-09-16,exact,100.0,True,False,6.0,True,True
+1085489,77136,Juan Esteban Muñoz Gallego,J. Gallego,Juan Gallego,2004-10-26,strong_alias,85.71,True,False,8.0,True,True
+1133950,77161,Emmanuel Michael,E. Michael,Emmanuel Michael,2006-06-16,exact,100.0,True,False,,False,True
+1373259,77173,Abdulrahman Nasser Sahhari,A. Sahhari,Abdulrahman Sahhari,2005-04-28,strong_alias,84.44,True,False,,True,True
+1130619,77216,Jónatan Guðni Arnarsson,J. Arnarsson,Jónatan Gudni Arnarsson,2007-02-09,exact,100.0,True,False,,True,True
+1118873,77376,Bartosz Mazurek,B. Mazurek,Bartosz Mazurek,2007-01-03,exact,100.0,True,False,4.0,True,True
+1191069,77379,Louis Buffon,L. Buffon,Louis Buffon,2007-12-28,exact,100.0,True,False,,False,True
+1375679,77389,Meshari Hamoud Al Oufiمشاري العوفي,M. Al Oufi,Meshari Al-Oufi,2005-08-13,strong_alias,81.08,True,False,,True,True
+1030382,77394,Jacob Brøchner Ambæk,J. Ambæk,Jacob Ambæk,2008-03-28,strong_alias,80.0,True,False,5.0,True,True
+1018658,77395,Sander Skoubo Sehested Ravn,S. Ravn,Sander Ravn,2007-04-08,strong_alias,70.59,True,False,,True,True
+1189172,77415,Ruud Nijstad,R. Nijstad,Ruud Nijstad,2008-01-17,exact,100.0,True,False,7.0,False,True
+1223311,77491,Jayden Hibbert,J. Hibbert,Jayden Hibbert,2004-08-05,exact,100.0,False,True,0.0,True,True
+1039275,77499,Mykhi Joyner,M. Joyner,MyKhi Joyner,2006-08-30,exact,100.0,True,False,,False,True
+1246471,77517,Ștefan Chirilă,Ș. Chirilă,Ștefan Chirilă,2007-01-15,exact,100.0,True,False,,True,True
+1282860,77524,Modou Kéba Cissé,M. Cissé,Modou Kéba Cissé,2005-08-04,exact,100.0,True,False,6.0,False,True
+576096,77561,Yousri Sbai,Y. Sbai,Yousri Sbai,2004-08-08,exact,100.0,True,False,,True,True
+1336088,77606,Alfons Borén,A. Borén,Alfons Borén,2006-09-13,exact,100.0,True,False,,False,True
+1378362,77625,Orseer Achihi,O. Achihi,Orseer Achihi,2006-09-19,exact,100.0,True,False,6.0,True,True
+1380876,77626,Gabriel Jesus David,G. David,Gabriel Jesus David,2007-01-02,exact,100.0,True,False,,True,True
+916438,77629,Mohafidh Ahamada,M. Ahamada,Mohafidh Ahamada,2004-03-16,exact,100.0,True,False,,False,True
+1160814,77633,Rayan Fofana,R. Fofana,Rayan Fofana,2006-02-12,exact,100.0,True,False,5.0,True,True
+1371326,77640,Diego Armando Díaz,D. Díaz,Diego Díaz,2002-01-10,strong_alias,75.0,True,False,4.0,True,True
+987370,77664,Thijs Kraaijeveld,T. Kraaijeveld,Thijs Kraaijeveld,2007-05-03,exact,100.0,True,False,5.0,False,True
+1022130,77699,David Korherr,D. Korherr,David Korherr,2002-06-24,exact,100.0,True,False,,True,True
+1134878,77713,Diego Martín Pérez,Diego Martín,Diego Martín,2003-08-13,strong_alias,100.0,True,False,,True,True
+1381052,77763,Marvin Illary,M. Illary,Marvin Illary,2006-10-17,exact,100.0,True,False,,True,True
+1172424,77798,Elvis van der Laan,E. van der Laan,Elvis van der Laan,2008-02-29,exact,100.0,True,False,,True,True
+987355,77814,Lucas Jetten,L. Jetten,Lucas Jetten,2007-06-07,exact,100.0,True,False,4.0,False,True
+656831,77906,Jintao Liao,Liao Jintao,Jintao Liao,2000-02-24,exact,100.0,False,True,0.0,False,True
+1394023,77953,Hjalmar Smedberg,H. Smedberg,Hjalmar Smedberg,2006-06-23,exact,100.0,True,False,,True,True
+1390489,78029,David Isso,D. Isso,David Isso,2007-08-17,exact,100.0,True,False,,False,True
+1061394,78048,Manaf Rawufu,M. Rawufu,Manaf Rawufu,2005-08-05,exact,100.0,True,False,5.0,True,True
+1251319,78058,Henrik Barstad Skretteberg,H. Skretteberg,Henrik Barstad Skretteberg,2007-10-03,exact,100.0,True,False,,True,True
+1394884,78066,Olle Nilsson Löv,O. Nilsson Löv,Olle Nilsson Löv,2008-08-23,exact,100.0,True,False,,False,True
+1008755,78127,Adriano Bregou,A. Bregou,Adriano Bregou,2006-04-09,exact,100.0,True,False,,False,True
+1211641,78152,Jalal Al Salem,J. Al Salem,Jalal Al-Salem,2005-06-12,exact,100.0,True,False,,True,True
+1014172,78164,Yannick Gerritsen,Y. Gerritsen,Yannick Gerritsen,2006-02-14,exact,100.0,True,False,,False,True
+1045124,78184,Jay Robinson,J. Robinson,Jay Robinson,2007-03-15,exact,100.0,True,False,4.0,True,True
+1054471,78202,Christopher Cupps,C. Cupps,Christopher Cupps,2008-05-26,exact,100.0,True,False,5.0,False,True
+1091353,78215,Telli Siwe,T. Siwe,Telli Siwe,2004-12-14,exact,100.0,True,False,5.0,True,True
+596400,78259,Djenairo Daniels,D. Daniels,Djenairo Daniels,2002-01-07,exact,100.0,False,True,0.0,True,True
+1188619,78263,Alessio Cacciamani,A. Cacciamani,Alessio Cacciamani,2007-06-29,exact,100.0,True,False,,False,True
+1103958,78295,Prosper Peter,P. Peter,Prosper Peter,2007-08-09,exact,100.0,True,False,7.0,True,True
+671806,78314,Valmir Matoshi,V. Matoshi,Valmir Matoshi,2003-07-04,exact,100.0,False,True,0.0,True,True
+627329,78342,Jordi Liongola,J. Liongola,Jordi Liongola,2000-05-17,exact,100.0,False,True,0.0,True,True
+1268412,78374,Dawid Polak,D. Polak,Dawid Polak,2008-06-28,exact,100.0,True,False,,True,True
+1145002,78457,Ibrahim Diabate,I. Diabate,Ibrahim Diabaté,2004-06-16,exact,100.0,True,False,,False,True
+1146597,78571,Oliver Kapsimalis,O. Kapsimalis,Oliver Kapsimalis,2007-06-20,exact,100.0,True,False,7.0,True,True
+1274488,78589,Juan José Rosa,J. Rosa,Juan Rosa,2007-07-04,strong_alias,80.0,True,False,,True,True
+934050,78618,Martin Staghøj Huldahl,M. Huldahl,Martin Huldahl,2004-09-20,strong_alias,78.26,True,False,12.0,True,True
+1026588,78629,Julius Berthel Askou Harvey,J. Askou,Julius Berthel Askou,2006-05-27,strong_alias,85.11,True,False,5.0,True,True
+790965,78634,Elias Hansborg-Sørensen,E. Hansborg-Sørensen,Elias Hansborg,2005-07-02,strong_alias,75.68,True,False,,True,True
+1407924,78665,Malte Persson,M. Persson,Malte Persson,2006-07-02,exact,100.0,True,False,,True,True
+1112690,78676,David Matei,D. Matei,David Matei,2006-07-19,exact,100.0,True,False,,True,True
+1008049,78700,Máté Simon,M. Simon,Mate Simon,2006-07-19,exact,100.0,True,False,7.0,False,True
+724573,78703,Attila Csürös,A. Csürös,Attila Csürös,1995-02-15,exact,100.0,True,False,,False,True
+187782,78707,János Nagy,J. Nagy,János Nagy,1992-08-07,exact,100.0,False,True,1.0,False,True
+1067293,78711,Ramon Erdei,R. Erdei,Ramon Erdei,2008-07-03,exact,100.0,True,False,,False,True
+1402967,78726,Jaran Eike Østrem,J. Østrem,Jaran Eike Østrem,2007-09-28,exact,100.0,True,False,,True,True
+1408988,78742,Radu Postelnicu,R. Postelnicu,Radu Postelnicu,2007-12-19,exact,100.0,True,False,,True,True
+895591,78858,Lander Pinillos Wilson,Lander Pinillos,Lander Pinillos,2003-10-06,strong_alias,100.0,True,False,,True,True
+1365799,78859,Arturo Rodríguez Cosano,Arturo,Arturo Rodríguez,2006-08-05,strong_alias,82.05,True,False,,True,True
+1261143,78867,Ali Osman Kalın,A. Kalın,Ali Osman Kalın,2008-03-23,exact,100.0,True,False,,True,True
+1411936,78889,Mohammed Al Ghanem,M. Al Ghanem,Mohammed Al-Ghanem,2007-08-13,exact,100.0,True,False,,False,True
+1198211,78909,Albert Rrahmani,A. Rrahmani,Albert Rrahmani,2007-03-11,exact,100.0,False,True,2.0,True,True
+1391842,78938,Mads Mikkelsen,M. Mikkelsen,Mads Mikkelsen,2008-08-28,exact,100.0,True,False,,False,True
+1413119,78940,William Bergman,W. Bergman,William Bergman,2008-03-30,exact,100.0,True,False,,True,True
+1020861,78944,Abdullah Al Zaid,A. Al Zaid,Abdullah Al-Zaid,2004-01-08,exact,100.0,True,False,,False,True
+1181093,78995,Abdulaziz Al Dwehe,A. Al Dwehe,Abdulaziz Al-Dwehe,2000-05-03,exact,100.0,True,False,,False,True
+1065825,78996,Ahmed Al Shamrani,A. Al Shamrani,Ahmed Al-Shamrani,2002-03-13,exact,100.0,True,False,,False,True
+1237614,79006,Sebastian Banu,S. Banu,Sebastian Banu,2008-01-10,exact,100.0,True,False,,False,True
+1012052,79007,Samuel Akere,S. Akere,Samuel Akere,2004-02-16,exact,100.0,True,False,9.0,True,True
+748604,79030,Devon Koswal,D. Koswal,Devon Koswal,2003-08-21,exact,100.0,False,True,0.0,True,True
+1196804,79038,Anass Bouziane,A. Bouziane,Anass Bouziane,2006-12-22,exact,100.0,True,False,,True,True
+779752,79042,Soufiane Hetli,S. Hetli,Soufiane Hetli,2001-05-30,exact,100.0,True,False,9.0,True,True
+804906,79044,Sebastiaan Hagedoorn,S. Hagedoorn,Sebastiaan Hagedoorn,2004-11-30,exact,100.0,True,False,,True,True
+1006923,79045,Adil Lechkar,A. Lechkar,Adil Lechkar,2001-09-02,exact,100.0,True,False,8.0,True,True
+530675,79059,George Caramalău,G. Caramalău,George Caramalău,1995-06-23,exact,100.0,True,False,4.0,False,True
+849404,79135,Furkan Gedik,F. Gedik,Furkan Gedik,2002-07-12,exact,100.0,True,False,,True,True
+1219990,79137,Elton Hedström,E. Hedström,Elton Hedström,2003-07-11,exact,100.0,True,False,,False,True
+1229554,79181,Luca Gabriel Stancu,L. Stancu,Luca Stancu,2005-05-09,strong_alias,84.21,True,False,,True,True
+1420029,79206,Finlay Neat,F. Neat,Finlay Neat,2006-02-08,exact,100.0,True,False,,True,True
+811432,79207,Alexandre Parsemain,A. Parsemain,Alexandre Parsemain,2003-05-27,exact,100.0,False,True,0.0,True,True
+1182320,79215,Tristan Brown,T. Brown,Tristan Brown,2007-10-17,exact,100.0,True,False,,True,True
+1088311,79243,Yassir Salah Rahmouni,Y. Rahmouni,Yassir Salah Rahmouni,2006-06-13,exact,100.0,True,False,,True,True
+1145325,79245,Abdulrahman Al Ghamdi,A. Al Ghamdi,Abdulrahman Al-Ghamdi,2006-02-13,exact,100.0,True,False,4.0,True,True
+1421514,79251,Yannick Geiger,Y. Geiger,Yannick Geiger,2007-06-23,exact,100.0,True,False,5.0,False,True
+923708,79260,Liam McFarlane,L. McFarlane,Liam McFarlane,2004-09-26,exact,100.0,True,False,5.0,False,True
+944095,79303,Olle Samuelsson,O. Samuelsson,Olle Samuelsson,2004-05-16,exact,100.0,True,False,5.0,True,True
+1287033,79343,Mark Țuțu,M. Țuțu,Mark Țuțu,2004-01-02,exact,100.0,True,False,6.0,True,True
+925418,79373,Ramiz Harakaté,R. Harakaté,Ramiz Harakaté,2002-07-13,exact,100.0,True,False,6.0,True,True
+932259,79381,Konstantinos Chrysopoulos,K. Chrysopoulos,Konstantinos Chrysopoulos,2003-05-21,exact,100.0,True,False,4.0,False,True
+972730,79478,Mawuli Mensah,M. Mensah,Mawuli Mensah,2003-11-15,exact,100.0,True,False,4.0,True,True
+867426,79487,Unai Ayala Cornejo,Unai Ayala,Unai Ayala,2004-02-22,strong_alias,100.0,True,False,,True,True
+1245971,79504,Christian Tchouante,C. Tchouante,Christian Tchouante,2006-01-17,exact,100.0,True,False,,False,True
+1176215,79513,Bahmed Deuff,B. Deuff,Bahmed Deuff,2006-03-10,exact,100.0,False,True,2.0,True,True
+894585,79531,Soumaïla Sylla,S. Sylla,Soumaïla Sylla,2004-03-15,exact,100.0,True,False,,False,True
+964562,79549,Magnus Hvitfeldt Andersen,M. Andersen,Magnus Andersen,2006-04-03,strong_alias,80.0,True,False,,True,True
+1200342,79553,Marcus Eskildsen,M. Eskildsen,Marcus Eskildsen,2007-12-03,exact,100.0,True,False,,True,True
+1274269,79554,Bismark Junior Edjeodji,B. Edjeodji,Bismark Edjeodji,2007-04-24,strong_alias,82.05,True,False,,True,True
+1042882,79555,Malte Såby Heyde,M. Heyde,Malte Heyde,2007-02-18,strong_alias,81.48,True,False,,True,True
+1084815,79559,Josué Souza dos Santos,Josué Souza,Josué Souza,2005-04-25,strong_alias,100.0,True,False,12.0,True,True
+1420734,79572,Peter Edache Sunday,P. Sunday,Peter Sunday,2007-01-27,strong_alias,80.0,True,False,,True,True
+1041555,79609,Yannis Lawson,Y. Lawson,Yannis Lawson,2004-11-22,exact,100.0,False,True,0.0,True,True
+1106881,79615,Kevin Tamayo,K. Tamayo,Kevin Tamayo,1999-10-27,exact,100.0,True,False,,True,True
+922685,79624,Giovani Versini,G. Versini,Giovani Versini,2004-03-18,exact,100.0,True,False,,False,True
+1045068,79644,Alexandru Gheorghe,A. Gheorghe,Alexandru Gheorghe,2002-10-12,exact,100.0,True,False,,False,True
+1160214,79645,Adriano Manole,A. Manole,Adriano Manole,2007-07-28,exact,100.0,True,False,9.0,False,True
+1255019,79654,Pantaleo Creti,P. Creti,Pantaleo Creti,2008-07-22,exact,100.0,True,False,5.0,True,True
+1102807,79681,Eseosa Sule,E. Sule,Eseosa Sule,2006-04-01,exact,100.0,False,False,,True,True
+1188089,79692,Alpár Gergely,A. Gergely,Alpár Gergely,2007-10-18,exact,100.0,True,False,,False,True
+1002548,79698,Alexandru Tabuncic,A. Tabuncic,Alexandru Tabuncic,2006-05-27,exact,100.0,True,False,,False,True
+842271,79773,Raphael Gschösser,R. Gschösser,Raphael Gschösser,2006-04-20,exact,100.0,True,False,5.0,True,True
+1005208,79774,Lukas Schweighofer,L. Schweighofer,Lukas Schweighofer,2006-10-27,exact,100.0,True,False,,True,True
+1024661,79778,David Falkner,D. Falkner,David Falkner,2007-06-10,exact,100.0,True,False,,True,True
+1015874,79780,Kjartan Már Kjartansson,K. Kjartansson,Kjartan Már Kjartansson,2006-07-14,exact,100.0,True,False,19.0,True,True
+805126,79784,Paul Bratschko,P. Bratschko,Paul Bratschko,2005-10-14,exact,100.0,True,False,,True,True
+1415044,79812,Nicolás Hernández Pinilla,N. Hernández Pinilla,Nicolas Hernández,2004-10-02,strong_alias,80.95,True,False,,True,True
+1077461,79813,Giannis Bokos,G. Bokos,Giannis Bokos,2007-02-03,exact,100.0,True,False,,False,True
+1055235,79822,Key-Shawn Wong-A-Soij,K. Wong-A-Soij,Key-Shawn Wong-A-Soij,2006-10-01,exact,100.0,True,False,,True,True
+1064184,79823,Ayoni Santos,A. Santos,Ayoni Santos,2005-07-18,exact,100.0,False,False,17.0,True,True
+937037,79826,Rafael Munteanu,R. Munteanu,Rafael Munteanu,2006-03-01,exact,100.0,True,False,5.0,True,True
+1428464,79859,Abdoulaye Camara,A. Camara,Abdoulaye Camara,2006-12-21,exact,100.0,True,False,,True,True
+1150822,79881,Eric Klein,E. Klein,Eric Klein,2006-11-20,exact,100.0,True,False,,True,True
+1299718,79886,Seymour Reid,S. Reid,Seymour Reid,2008-03-04,exact,100.0,True,False,15.0,True,True
+1381448,79900,Malik Henry,M. Henry,Malik Henry,2002-07-23,exact,100.0,True,False,,True,True
+923299,79911,Felipe de Almeida Lima,Felipe Lima,Felipe Lima,2006-04-17,strong_alias,100.0,True,False,5.0,True,True
+823525,79919,Lorenzo Villa,L. Villa,Lorenzo Villa,2003-07-26,exact,100.0,True,False,,False,True
+741580,79927,Dario Naamo,D. Naamo,Dario Naamo,2005-05-14,exact,100.0,False,True,0.0,True,True
+1428905,79932,Darius Achitei,D. Achitei,Darius Achitei,2008-08-01,exact,100.0,True,False,11.0,True,True
+1007138,79935,Sami Jalal Karchoud,S. Karchoud,Sami Jalal,2004-08-08,strong_alias,68.97,True,False,,True,True
+1046130,79945,Nermin Mešić,N. Mešić,Nermin Mesic,2006-01-23,exact,100.0,True,False,,True,True
+1360186,79947,Barney Stewart,B. Stewart,Barney Stewart,2004-04-07,exact,100.0,False,True,3.0,True,True
+423750,79951,Nicky Hogarth,N. Hogarth,Nicky Hogarth,2001-07-04,exact,100.0,True,False,13.0,True,True
+1042875,79956,Simon Stüker,S. Stüker,Simon Stüker,2007-04-23,exact,100.0,True,False,,True,True
+1086462,79957,Mikkel Øxenberg,M. Øxenberg,Mikkel Øxenberg,2007-01-25,exact,100.0,True,False,,True,True
+1112488,80018,Juan David Obando,J. Obando,Juan David Obando,2006-12-09,exact,100.0,True,False,5.0,True,True
+988711,80034,Halil Özdemir,H. Özdemir,Halil Özdemir,2005-08-18,exact,100.0,False,True,0.0,True,True
+1433518,80079,Erik Freij,E. Freij,Erik Freij,2006-03-25,exact,100.0,True,False,,True,True
+1211645,80091,Awad Dahal,A. Dahal,Awad Dahal,2005-02-23,exact,100.0,True,False,,True,True
+698946,80092,Piotr Pietryga,P. Pietryga,Piotr Pietryga,2002-10-25,exact,100.0,True,False,4.0,True,True
+1382699,80110,Alejo Navarro,A. Navarro,Alejo Navarro,2006-08-16,exact,100.0,True,False,,False,True
+1379347,80123,Matías Arias,M. Arias,Matías Arias,2007-05-08,exact,100.0,True,False,13.0,False,True
+1111077,80147,Jaygo van Ommeren,J. van Ommeren,Jaygo van Ommeren,2008-05-08,exact,100.0,True,False,,True,True
+1088035,80149,Tijmen Holla,T. Holla,Tijmen Holla,2006-07-25,exact,100.0,True,False,,False,True
+1112292,80153,Yefrei Rodríguez,Y. Rodríguez,Yefrei Rodríguez,2005-05-11,exact,100.0,True,False,6.0,True,True
+806170,80166,Aboubacar Camara,A. Camara,Aboubacar Camara,2001-01-05,exact,100.0,False,True,0.0,False,True
+669793,80172,Andrea Bozzolan,A. Bozzolan,Andrea Bozzolan,2004-02-23,exact,100.0,False,True,0.0,False,True
+1177475,80265,Jamie Atangana,J. Atangana,Jamie Atangana,2007-11-12,exact,100.0,True,False,4.0,True,True
+1141941,80288,Magnus Fagervik Antonsen,M. Antonsen,Magnus Fagervik Antonsen,2006-06-12,exact,100.0,True,False,5.0,False,True
+1155463,80293,Rhys Walker,R. Walker,Rhys Walker,2006-04-29,exact,100.0,True,False,,True,True
+922846,80324,Clemens Astrup,C. Astrup,Clemens Astrup,2006-01-12,exact,100.0,True,False,7.0,True,True
+949173,80325,Fanuel Ghebreyohannes,F. Ghebreyohannes,Fanuel Ghebreyohannes,2006-12-03,exact,100.0,True,False,8.0,False,True
+1116031,80328,Joris Boguo,J. Boguo,Joris Boguo,2007-10-17,exact,100.0,True,False,,True,True
+1131101,80335,Abdulwahid Al Nakhli,A. Al Nakhli,Abdulwahid Al-Nakhli,1997-07-01,exact,100.0,True,False,,False,True
+599628,80377,Tómas Bent Magnússon,T. Magnússon,Tómas Bent Magnússon,2002-08-14,exact,100.0,True,False,5.0,False,True
+1161423,80378,Moussa Gbemou,M. Gbemou,Moussa Gbemou,2007-09-09,exact,100.0,True,False,,False,True
+526869,80485,Mihailo Bogićević,M. Bogićević,Mihailo Bogicevic,1998-05-30,exact,100.0,False,True,0.0,False,True
+1055233,80488,Jesper Tielemans,J. Tielemans,Jesper Tielemans,2006-05-17,exact,100.0,True,False,,True,True
+891852,80490,Jermaine Rijssel,J. Rijssel,Jermaine Rijssel,2005-03-25,exact,100.0,True,False,,True,True
+906152,80500,Stijn Petiet,S. Petiet,Stijn Petiet,2003-08-26,exact,100.0,True,False,,True,True
+1024694,80523,Jismerai Dillema,J. Dillema,Jismerai Dillema,2007-02-14,exact,100.0,True,False,,True,True
+1030009,80526,Yénio Holder,Y. Holder,Yénio Holder,2007-07-02,exact,100.0,True,False,,True,True
+949874,80527,Mark Hoekstra,M. Hoekstra,Mark Hoekstra,2006-02-10,exact,100.0,True,False,,True,True
+1052803,80556,Sam de Laat,S. de Laat,Sam de Laat,2006-06-12,exact,100.0,True,False,,True,True
+953858,80557,Freek Entius,F. Entius,Freek Entius,2006-05-26,exact,100.0,True,False,12.0,True,True
+1106358,80561,Andrei Dumitru,A. Dumitru,Andrei Dumitru,2006-10-28,exact,100.0,False,True,0.0,True,True
+1409754,80579,Pepijn Reulen,P. Reulen,Pepijn Reulen,2008-06-01,exact,100.0,True,False,,True,True
+1088672,80580,Jemuel Erat,J. Erat,Jemuel Erat,2007-09-02,exact,100.0,True,False,,True,True
+1149728,80581,Christian Chiza,C. Chiza,Christian Chiza,2007-12-18,exact,100.0,True,False,,True,True
+1102425,80584,Giannino Vianello,G. Vianello,Giannino Vianello,2007-06-10,exact,100.0,True,False,,True,True
+1086915,80585,Abdelraffie Benzzine,A. Benzzine,Abdelraffie Benzzine,2006-04-04,exact,100.0,True,False,,True,True
+1086920,80586,Yamano Olfers,Y. Olfers,Yamano Olfers,2006-08-02,exact,100.0,True,False,,True,True
+992161,80587,Jaylan van Schooneveld,J. van Schooneveld,Jaylan van Schooneveld,2005-02-02,exact,100.0,True,False,7.0,True,True
+1104231,80588,Rojendro Oudsten,R. Oudsten,Rojendro Oudsten,2007-11-12,exact,100.0,True,False,,True,True
+855309,80624,Noah Zilliox,N. Zilliox,Noah Zilliox,2003-03-17,exact,100.0,True,False,,False,True
+1270792,80635,Christ Wawa,C. Wawa,Christ Wawa,2007-06-09,exact,100.0,True,False,4.0,True,True
+1010856,80650,Ryan Rodin,R. Rodin,Ryan Rodin,2006-03-02,exact,100.0,True,False,12.0,True,True
+1174032,80651,Tidiane Devernois,T. Devernois,Tidiane Devernois,2007-10-18,exact,100.0,True,False,13.0,True,True
+1412729,80670,Rayyan Koubini,R. Koubini,Rayyan Koubini,2005-06-06,exact,100.0,True,False,,True,True
+1306455,80688,Maxima Goffi,M. Goffi,Maxima Goffi,2008-01-23,exact,100.0,True,False,,False,True
+1004486,80690,Mathys De Carvalho,M. De Carvalho,Mathys de Carvalho,2005-05-01,exact,100.0,False,True,0.0,False,True
+1075572,80691,Enzo Faty,E. Faty,Enzo Faty,2007-03-09,exact,100.0,True,False,6.0,True,True
+1075583,80695,Seny Koumbassa,S. Koumbassa,Seny Koumbassa,2007-06-20,exact,100.0,True,False,7.0,True,True
+1309324,80729,Uchenna Ogundu,U. Ogundu,Uchenna Ogundu,2006-05-12,exact,100.0,True,False,8.0,True,True
+1346738,80742,Thomas Goos,T. Goos,Thomas Goos,2008-05-21,exact,100.0,True,False,,True,True
+1186240,80749,Antonio Martínez Bastida,Antonio Martínez,Antonio Martínez,2006-04-09,strong_alias,100.0,True,False,,True,True
+954027,80763,Shalom Ekong,S. Ekong,Shalom Ekong,2003-11-20,exact,100.0,False,True,0.0,False,True
+571150,80766,Jayden Candelaria,J. Candelaria,Jayden Candelaria,2004-03-02,exact,100.0,False,True,0.0,True,True
+1085624,80775,Frédéric Efuele Ngoyala,F. Efuele Ngoyala,Frédéric Efuele Ngoyala,2005-02-20,exact,100.0,True,False,4.0,True,True
+629077,80777,Matheus M. W. de Oliveira,Matheus Mendes,Matheus Mendes,1999-03-10,strong_alias,100.0,True,False,4.0,True,True
+1235502,80813,Yassin Moslih,Y. Moslih,Yassin Moslih,2007-07-24,exact,100.0,True,False,,True,True
+1202361,80816,Bradley Burrowes,B. Burrowes,Bradley Burrowes,2008-03-04,exact,100.0,True,False,10.0,True,True
+937115,80817,Bradley Nam James,B. Nam James,Bradley Nam James,2006-09-02,exact,100.0,True,False,,False,True
+919438,80874,True Grant,T. Grant,True Grant,2005-11-02,exact,100.0,True,False,,False,True
+1372495,81248,Muhammed Kadıoğlu,M. Kadıoğlu,Muhammed Kadıoğlu,2007-01-01,exact,100.0,False,True,3.0,True,True
+1032683,81252,Cheveyo Balentien,C. Balentien,Cheveyo Balentien,2006-12-18,exact,100.0,False,True,0.0,True,True
+1244514,81260,Vincent Johansson,V. Johansson,Vincent Johansson,2006-02-11,exact,100.0,True,False,16.0,True,True
+1322831,81265,Fernando Closter,F. Closter,Fernando Closter,2008-07-18,exact,100.0,True,False,5.0,False,True
+900480,81288,Giorgi Tabatadze,G. Tabatadze,Giorgi Tabatadze,2005-10-29,exact,100.0,True,False,,True,True
+953861,81299,Martijn Overmars,M. Overmars,Martijn Overmars,2006-06-07,exact,100.0,True,False,,True,True
+670841,81316,Junior Robinson,J. Robinson,Junior Robinson,2004-04-06,exact,100.0,True,False,,True,True
+1095107,81320,Noah Fernandez,N. Fernandez,Noah Fernandez,2008-01-09,exact,100.0,True,False,8.0,False,True
+708989,81346,Deveron Fonville,D. Fonville,Deveron Fonville,2003-05-16,exact,100.0,False,False,10.0,True,True
+1322790,81393,Adrián Molina Colorado,Adrián Molina,Adrián Molina,2005-07-22,strong_alias,100.0,True,False,,True,True
+698536,81425,Viktor Radojević,V. Radojević,Viktor Radojević,2004-07-14,exact,100.0,True,False,4.0,False,True
+874967,81467,Ernestas Lysionok,E. Lysionok,Ernestas Lysionok,2007-03-09,exact,100.0,True,False,5.0,False,True
+1226710,81484,Tyler Williams,T. Williams,Tyler Williams,2007-12-22,exact,100.0,True,False,6.0,True,True
+1278592,81486,Ricky Fransen,R. Fransen,Ricky Fransen,2007-03-23,exact,100.0,False,True,0.0,True,True
+1460229,81509,Oskar Jarde,O. Jarde,Oskar Jarde,2007-10-09,exact,100.0,True,False,,False,True
+1083389,81515,André Alexandre Mendes Miranda,André Miranda,André Miranda,2007-09-25,strong_alias,100.0,True,False,6.0,True,True
+671669,81518,Noah Saviolo,N. Saviolo,Noah Saviolo,2004-03-07,exact,100.0,False,True,0.0,False,True
+915410,81534,Kristjan Bendra,K. Bendra,Kristjan Bendra,2006-01-30,exact,100.0,True,False,,False,True
+891853,81547,David Voute,D. Voute,David Voûte,2005-11-04,exact,100.0,False,True,0.0,True,True
+54775,153048,Magnus Wolff Eikrem,M. Eikrem,Magnus Wolff Eikrem,1990-08-08,exact,100.0,True,False,11.0,False,True
+92571,189615,Aaron Cresswell,A. Cresswell,Aaron Cresswell,1989-12-15,exact,100.0,True,False,5.0,False,True
+99617,190569,Stefan Frei,S. Frei,Stefan Frei,1986-04-20,exact,100.0,True,False,4.0,True,True
+60603,190868,Kévin Théophile-Catherine,K. Théophile-Catherine,Kévin Théophile-Catherine,1989-10-28,exact,100.0,False,True,0.0,False,True
+61841,190885,Adam James Smith,A. Smith,Adam Smith,1991-04-29,strong_alias,82.35,True,False,6.0,True,True
+89231,191076,Jóhann Berg Guðmundsson,J. Guðmundsson,Jóhann Berg Gudmundsson,1990-10-27,exact,100.0,True,False,7.0,False,True
+111783,191173,Alejandro Bedoya,A. Bedoya,Alejandro Bedoya,1987-04-29,exact,100.0,True,False,4.0,True,True
+91340,193013,James William Shea,J. Shea,James Shea,1991-06-16,strong_alias,75.0,True,False,4.0,True,True
+128804,194769,Adrian Błąd,A. Błąd,Adrian Błąd,1991-04-16,exact,100.0,True,False,4.0,False,True
+136401,198350,Daniel Ian Bentley,D. Bentley,Daniel Bentley,1993-07-13,strong_alias,87.5,True,False,5.0,True,True
+136111,201299,Nicola Leali,N. Leali,Nicola Leali,1993-02-17,exact,100.0,True,False,5.0,False,True
+190831,201877,Mats Møller Dæhli,M. Dæhli,Mats Møller Dæhli,1995-03-02,exact,100.0,True,False,5.0,False,True
+151334,202199,George Long,G. Long,George Long,1993-11-05,exact,100.0,True,False,,False,True
+184129,202464,Jordan Charles Clark,J. Clark,Jordan Clark,1993-09-22,strong_alias,75.0,True,False,7.0,True,True
+146752,202848,Gianluca Caprari,G. Caprari,Gianluca Caprari,1993-07-30,exact,100.0,True,False,5.0,False,True
+170472,203177,Dimitri Foulquier,D. Foulquier,Dimitri Foulquier,1993-03-23,exact,100.0,False,True,0.0,True,True
+196722,203824,Remi Luke Matthews,R. Matthews,Remi Matthews,1994-02-10,strong_alias,86.96,True,False,9.0,True,True
+141573,204412,George Alan Saville,G. Saville,George Saville,1993-06-01,strong_alias,84.85,True,False,6.0,True,True
+115763,204451,Koray Günter,K. Günter,Koray Günter,1994-08-16,exact,100.0,False,True,1.0,False,True
+181579,205569,James Michael Edward Ward-Prowse,J. Ward-Prowse,James Ward-Prowse,1994-11-01,strong_alias,86.67,True,False,4.0,True,True
+226973,205990,Harrison James Reed,H. Reed,Harrison Reed,1995-01-27,strong_alias,81.25,True,False,5.0,True,True
+212191,207740,Issa Kallon,I. Kallon,Issa Kallon,1996-01-03,exact,100.0,True,False,5.0,False,True
+199221,207926,Andreas Christopher Linde,A. Linde,Andreas Linde,1993-07-24,strong_alias,70.0,True,False,4.0,True,True
+201737,208615,Christopher Jullien,C. Jullien,Christopher Jullien,1993-03-22,exact,100.0,False,True,0.0,True,True
+170962,209320,Nicolas Saint-Ruf,N. Saint-Ruf,Nicolas Saint-Ruf,1992-10-24,exact,100.0,False,True,1.0,False,True
+62735,209613,Pietro Iemmello,P. Iemmello,Pietro Iemmello,1992-03-06,exact,100.0,True,False,7.0,False,True
+232068,210263,Michael Duffy,M. Duffy,Michael Duffy,1994-07-28,exact,100.0,False,False,,False,True
+205325,210392,Ryan McLaughlin,R. McLaughlin,Ryan McLaughlin,1994-09-30,exact,100.0,True,False,5.0,False,True
+43228,210423,Albert Rusnák,A. Rusnák,Albert Rusnák,1994-07-07,exact,100.0,True,False,5.0,True,True
+245585,211514,Reece James,R. James,Reece James,1993-11-07,exact,100.0,True,False,13.0,False,True
+120070,211707,Paul McGinn,P. McGinn,Paul McGinn,1990-10-22,exact,100.0,True,False,4.0,True,True
+124422,211987,Robin Yalçın,R. Yalçın,Robin Yalçın,1994-01-25,exact,100.0,False,True,2.0,True,True
+124410,211999,Rani Khedira,R. Khedira,Rani Khedira,1994-01-27,exact,100.0,False,True,1.0,True,True
+240306,212198,Bruno Miguel Borges Fernandes,Bruno Fernandes,Bruno Fernandes,1994-09-08,strong_alias,100.0,True,False,4.0,True,True
+188470,213064,Francisco Javier Calvo Quesada,F. Calvo,Francisco Calvo,1992-07-08,strong_alias,66.67,True,False,4.0,True,True
+186337,213570,Stephen Gerard O'Donnell,S. O'Donnell,Stephen O'Donnell,1992-05-11,strong_alias,82.93,True,False,4.0,True,True
+269878,215247,Marcus Højriis Ingvartsen,M. Ingvartsen,Marcus Ingvartsen,1996-01-04,strong_alias,82.76,True,False,5.0,True,True
+282939,215700,Luke Terry O'Nien,L. O'Nien,Luke O'Nien,1994-11-21,strong_alias,84.21,True,False,5.0,True,True
+270988,215855,Ben Purrington,B. Purrington,Ben Purrington,1996-05-20,exact,100.0,True,False,6.0,False,True
+253765,216774,Wesley Theodorus Hoedt,W. Hoedt,Wesley Hoedt,1994-03-06,strong_alias,73.68,True,False,5.0,True,True
+256019,219392,Alex Arthur Rufer,A. Rufer,Alex Rufer,1996-06-12,strong_alias,82.35,True,False,4.0,True,True
+284000,219686,Carlos Alberto Carvalho da Silva Júnior,Carlos Júnior,Carlos Júnior,1995-08-15,strong_alias,100.0,True,False,4.0,True,True
+225043,219694,Carl Anders Lorentz Johansson,C. Johansson,Carl Johansson,1994-05-23,strong_alias,88.0,True,False,6.0,True,True
+209936,220065,Ettore Gliozzi,E. Gliozzi,Ettore Gliozzi,1995-09-23,exact,100.0,True,False,6.0,False,True
+277033,220196,David Robert Brooks,D. Brooks,David Brooks,1997-07-08,strong_alias,80.0,True,False,5.0,True,True
+254037,220348,Isaac Carcelén Valencia,Iza Carcelén,Iza Carcelén,1993-04-23,strong_alias,100.0,True,False,4.0,True,True
+241889,220493,Antonio Barreca,A. Barreca,Antonio Barreca,1995-03-18,exact,100.0,True,False,4.0,False,True
+240357,220529,Luca Palmiero,L. Palmiero,Luca Palmiero,1996-05-01,exact,100.0,True,False,4.0,False,True
+332560,220837,Deiver Andrés Machado Mena,D. Machado,Deiver Machado,1993-09-02,strong_alias,78.26,True,False,7.0,True,True
+236471,223154,Ozan Tufan,O. Tufan,Ozan Tufan,1995-03-23,exact,100.0,True,False,5.0,True,True
+308444,223253,Eirik Haugan,E. Haugan,Eirik Haugan,1997-08-27,exact,100.0,True,False,5.0,False,True
+279457,224520,Ryan Kent,R. Kent,Ryan Kent,1996-11-11,exact,100.0,True,False,4.0,True,True
+335209,224841,Kevin Diks Bakarbessy,K. Diks,Kevin Diks,1996-10-06,strong_alias,75.0,True,False,4.0,True,True
+358832,224959,Abdulrahman Al Khaibary,A. Al Khaibary,Abdulrahman Al-Khaibary,1988-02-03,exact,100.0,True,False,10.0,False,True
+153664,225206,Khaled Narey,K. Narey,Khaled Narey,1994-07-23,exact,100.0,False,True,0.0,False,True
+264302,225280,Dimitar MitovДимитър Веселинов Митов,D. Mitov,Dimitar Mitov,1997-01-22,strong_alias,100.0,True,False,5.0,True,True
+216603,225403,İrfan Can Kahveci,İ. Kahveci,İrfan Can Kahveci,1995-07-15,exact,100.0,True,False,4.0,False,True
+341942,225685,Erwin Koffi,E. Koffi,Erwin Koffi,1995-01-10,exact,100.0,False,True,1.0,False,True
+234880,226259,Lorenzo Andrenacci,L. Andrenacci,Lorenzo Andrenacci,1995-01-02,exact,100.0,True,False,5.0,False,True
+250013,226789,Angelo Fulgini,A. Fulgini,Angelo Fulgini,1996-08-20,exact,100.0,False,True,1.0,True,True
+360203,227148,Federico Bonansea,F. Bonansea,Federico Bonansea,1998-03-13,exact,100.0,True,False,4.0,False,True
+271718,227909,John McCarthy,J. McCarthy,John McCarthy,1992-07-04,exact,100.0,True,False,5.0,False,True
+261405,228461,Jae-moon Ryu류재문 刘在暮,Ryu Jae Moon,Jae-moon Ryu,1993-11-08,strong_alias,100.0,True,False,7.0,True,True
+269171,229173,Gökhan Gül,G. Gül,Gökhan Gül,1998-07-17,exact,100.0,False,True,3.0,False,True
+358985,229217,Yaw Yeboah,Y. Yeboah,Yaw Yeboah,1997-03-28,exact,100.0,True,False,5.0,False,True
+288429,229640,Mads Giersing Valentin Pedersen,M. Pedersen,Mads Pedersen,1996-09-01,strong_alias,86.96,True,False,4.0,True,True
+291171,229930,Kyle Knoyle,K. Knoyle,Kyle Knoyle,1996-09-24,exact,100.0,True,False,4.0,False,True
+313477,230912,Paolo Ghiglione,P. Ghiglione,Paolo Ghiglione,1997-02-02,exact,100.0,True,False,4.0,False,True
+272999,230977,Miguel Ángel Almirón Rejala,M. Almirón,Miguel Almirón,1994-02-10,strong_alias,78.26,True,False,4.0,True,True
+363227,232212,James Penrice,J. Penrice,James Penrice,1998-12-22,exact,100.0,True,False,4.0,False,True
+257988,232311,Leeroy Owusu,L. Owusu,Leeroy Owusu,1996-08-13,exact,100.0,False,True,0.0,True,True
+238029,232668,Liam Craig Gordon,L. Gordon,Liam Gordon,1996-01-26,strong_alias,84.21,True,False,8.0,True,True
+356141,232730,Daichi Kamada鎌田 大地,D. Kamada,Daichi Kamada,1996-08-05,strong_alias,100.0,True,False,4.0,True,True
+241486,233109,Finn Stokkers,F. Stokkers,Finn Stokkers,1996-04-18,exact,100.0,True,False,6.0,True,True
+431737,233372,Bautista Merlini,B. Merlini,Bautista Merlini,1995-07-04,exact,100.0,True,False,12.0,False,True
+283001,233472,Noah Joel Sarenren Bazee,N. Sarenren Bazee,Noah Joel Sarenren Bazee,1996-08-21,exact,100.0,False,True,0.0,False,True
+347038,233711,Thomas Oude Kotte,T. Oude Kotte,Thomas Oude Kotte,1996-03-20,exact,100.0,True,False,4.0,False,True
+438927,233777,Pedro Silva Torrejón,P. Silva Torrejón,Pedro Silva Torrejón,1997-01-25,exact,100.0,True,False,6.0,False,True
+388171,234072,Anthony Ralston,A. Ralston,Anthony Ralston,1998-11-16,exact,100.0,True,False,5.0,True,True
+441385,234108,Gonzalo Maroni,G. Maroni,Gonzalo Maroni,1999-03-18,exact,100.0,True,False,5.0,False,True
+295764,234200,Aschraf El Mahdioui,A. El Mahdioui,Aschraf El Mahdioui,1996-05-24,exact,100.0,False,True,3.0,True,True
+372240,234472,Mads Bech Sørensen,M. Sørensen,Mads Bech Sørensen,1999-01-07,exact,100.0,True,False,4.0,True,True
+192492,234515,Jordan Lefort,J. Lefort,Jordan Lefort,1993-08-09,exact,100.0,False,True,0.0,True,True
+1131859,234605,Nawaf Al Shuwaierنواف حمود الشويعر,N. Al Shwaier,Nawaf Al-Shuwaier,1991-07-25,strong_alias,100.0,True,False,9.0,True,True
+207580,234860,Amara Condé,A. Condé,Amara Condé,1997-01-06,exact,100.0,False,True,0.0,False,True
+446491,235242,Daan Heymans,D. Heymans,Daan Heymans,1999-06-15,exact,100.0,True,False,5.0,True,True
+351843,235553,Yoann Salmier,Y. Salmier,Yoann Salmier,1992-11-21,exact,100.0,False,True,0.0,False,True
+450958,235572,Ross James Sykes,R. Sykes,Ross Sykes,1999-03-26,strong_alias,82.35,True,False,4.0,True,True
+418661,235799,Abdoulaye Sissako,A. Sissako,Abdoulaye Sissako,1998-05-26,exact,100.0,True,False,5.0,True,True
+342226,235888,Irvin Cardona,I. Cardona,Irvin Cardona,1997-08-08,exact,100.0,False,True,0.0,True,True
+429014,236015,Morgan Anthony Gibbs-White,M. Gibbs-White,Morgan Gibbs-White,2000-01-27,strong_alias,83.87,True,False,8.0,True,True
+357991,236378,Alessandro Plizzari,A. Plizzari,Alessandro Plizzari,2000-03-12,exact,100.0,True,False,4.0,False,True
+330635,236467,Felix Götze,F. Götze,Felix Götze,1998-02-11,exact,100.0,False,True,0.0,False,True
+328573,236510,Barnabás Varga,B. Varga,Barnabás Varga,1994-10-25,exact,100.0,True,False,4.0,False,True
+371245,236555,Guilherme Schettine Guimarães,Guilherme Schettine,Guilherme Schettine,1995-10-10,strong_alias,100.0,True,False,4.0,True,True
+469958,236650,Jacob Samuel Brown,J. Brown,Jacob Brown,1998-04-10,strong_alias,77.78,True,False,6.0,True,True
+401935,236836,Orji Okwonkwo,O. Okwonkwo,Orji Okwonkwo,1998-01-19,exact,100.0,True,False,7.0,False,True
+64054,236985,Dragoș Huiban,D. Huiban,Dragoș Huiban,1990-01-29,exact,100.0,True,False,8.0,False,True
+207061,237268,Francis de Vries,F. de Vries,Francis de Vries,1994-11-28,exact,100.0,True,False,7.0,True,True
+338635,237440,Hannes Delcroix,H. Delcroix,Hannes Delcroix,1999-02-28,exact,100.0,False,True,0.0,False,True
+459991,237613,Marco Pompetti,M. Pompetti,Marco Pompetti,2000-05-22,exact,100.0,True,False,6.0,False,True
+354338,237666,Hakim Djamel Abdallah,H. Abdallah,Hakim Abdallah,1998-01-09,strong_alias,83.33,True,False,12.0,True,True
+460655,237708,Moussa Sylla,M. Sylla,Moussa Sylla,1999-11-25,exact,100.0,False,True,0.0,False,True
+292817,237772,Matthias Verreth,M. Verreth,Matthias Verreth,1998-02-20,exact,100.0,True,False,4.0,False,True
+369319,237807,Dylan Vente,D. Vente,Dylan Vente,1999-05-09,exact,100.0,True,False,4.0,True,True
+249030,238277,Dániel Gazdag,D. Gazdag,Dániel Gazdag,1996-03-02,exact,100.0,True,False,5.0,True,True
+381706,238703,Arvid Brorsson,A. Brorsson,Arvid Brorsson,1999-05-08,exact,100.0,True,False,5.0,False,True
+494586,238749,Mickaël Nadé,M. Nadé,Mickaël Nadé,1999-03-04,exact,100.0,True,False,5.0,True,True
+647776,238889,Alejandro Artunduaga Meneses,A. Artunduaga,Alejandro Artunduaga,1997-09-09,strong_alias,83.33,True,False,5.0,True,True
+525155,239203,Grégoire Coudert,G. Coudert,Grégoire Coudert,1999-04-03,exact,100.0,True,False,4.0,True,True
+400548,239379,Victor Christoffer Jensen,V. Jensen,Victor Jensen,2000-02-08,strong_alias,76.19,True,False,5.0,True,True
+342223,239451,Kévin Appin,K. Appin,Kévin Appin,1998-01-20,exact,100.0,False,True,1.0,False,True
+426280,239512,Melle Meulensteen,M. Meulensteen,Melle Meulensteen,1999-07-04,exact,100.0,True,False,5.0,True,True
+313241,239962,Ivan Jukić,I. Jukić,Ivan Jukic,1996-06-21,exact,100.0,False,True,0.0,True,True
+421807,240117,Maren Haile-Selassie,M. Haile-Selassie,Maren Haile-Selassie,1999-03-13,exact,100.0,True,False,4.0,False,True
+337290,240346,Shamal George,S. George,Shamal George,1998-01-06,exact,100.0,True,False,7.0,True,True
+583641,240632,Antonee Alan Burke-Gilroy,A. Burke-Gilroy,Antonee Burke-Gilroy,1997-10-03,strong_alias,88.89,True,False,8.0,True,True
+460939,240638,Tijjani Martinus Jan Reijnders Lekatompessy,T. Reijnders,Tijjani Reijnders,1998-07-29,strong_alias,78.57,True,False,7.0,True,True
+522223,240648,Connor Isaac Metcalfe,C. Metcalfe,Connor Metcalfe,1999-11-05,strong_alias,83.33,True,False,5.0,True,True
+435807,240653,Alasana Manneh,A. Manneh,Alasana Manneh,1998-04-08,exact,100.0,True,False,6.0,True,True
+392768,240740,Callum James Hudson-Odoi,C. Hudson-Odoi,Callum Hudson-Odoi,2000-11-07,strong_alias,85.71,True,False,4.0,True,True
+531031,240929,Brad Spencer,B. Spencer,Brad Spencer,1996-05-16,exact,100.0,False,True,0.0,True,True
+730893,240947,Tyrick Kwon Mitchell,T. Mitchell,Tyrick Mitchell,1999-09-01,strong_alias,85.71,True,False,6.0,True,True
+267772,241010,Marcelo Damián Ortiz,M. Ortíz,Marcelo Ortiz,1994-01-13,strong_alias,78.79,True,False,7.0,True,True
+321096,241038,Keanan Bennetts,K. Bennetts,Keanan Bennetts,1999-03-09,exact,100.0,False,True,0.0,False,True
+391742,241590,Patric Pfeiffer,P. Pfeiffer,Patric Pfeiffer,1999-08-20,exact,100.0,False,True,0.0,False,True
+263804,241985,Pep Biel Mas Jaume,Pep Biel,Pep Biel,1996-09-05,strong_alias,100.0,True,False,5.0,True,True
+360140,242045,Majeed Ashimeru,M. Ashimeru,Majeed Ashimeru,1997-10-10,exact,100.0,True,False,8.0,False,True
+593334,242114,Ibrahim Mahnashi,I. Mahnashi,Ibrahim Mahnashi,1999-11-18,exact,100.0,True,False,4.0,False,True
+340172,242222,Lindon Selahi,L. Selahi,Lindon Selahi,1999-02-26,exact,100.0,True,False,6.0,True,True
+278459,242383,Simon Lorenz,S. Lorenz,Simon Lorenz,1997-03-30,exact,100.0,True,False,4.0,False,True
+434675,242516,Cody Mathès Gakpo,C. Gakpo,Cody Gakpo,1999-05-07,strong_alias,82.35,True,False,4.0,True,True
+327536,242527,Stephan Kofi Ambrosius,S. Ambrosius,Stephan Ambrosius,1998-12-18,strong_alias,87.18,True,False,4.0,True,True
+490309,242612,Edward Chilufya,E. Chilufya,Edward Chilufya,1999-09-17,exact,100.0,True,False,7.0,True,True
+141805,242863,Ali Sadiq Nasser Al Hassanعلي الحسن,A. Al Hassan,Ali Al-Hassan,1997-03-04,strong_alias,91.67,True,False,6.0,True,True
+335103,242997,Linton Maina,L. Maina,Linton Maina,1999-06-23,exact,100.0,True,False,7.0,True,True
+433186,243353,Bali Mumba,B. Mumba,Bali Mumba,2001-10-08,exact,100.0,True,False,5.0,False,True
+585419,243465,Carlos Alberto Romaña Mena,C. Romaña,Carlos Romaña,1999-11-10,strong_alias,76.19,True,False,5.0,True,True
+367795,243473,Fran Karačić,F. Karačić,Fran Karacic,1996-05-12,exact,100.0,True,False,4.0,False,True
+353922,243526,Mert Müldür,M. Müldür,Mert Müldür,1999-04-03,exact,100.0,True,False,4.0,False,True
+469064,243767,Gavin Kilkenny,G. Kilkenny,Gavin Kilkenny,2000-02-01,exact,100.0,True,False,5.0,False,True
+462698,243848,Brooklyn Lyons-Foster,B. Lyons-Foster,Brooklyn Lyons-Foster,2000-12-01,exact,100.0,True,False,,False,True
+399551,243924,Mouhamadou Drammeh,M. Drammeh,Mouhamadou Drammeh,1999-05-15,exact,100.0,False,True,0.0,True,True
+595594,244056,Casper Øyvann,C. Øyvann,Casper Øyvann,1999-12-07,exact,100.0,True,False,9.0,False,True
+167722,244373,Vitaliy BuyalskyiБуяльський Віталій Казимирович,V. Buyalskyi,Vitaliy Buyalskyi,1993-01-06,strong_alias,100.0,True,False,5.0,True,True
+474662,244480,Hugo Magnetti,H. Magnetti,Hugo Magnetti,1998-05-30,exact,100.0,True,False,8.0,True,True
+309196,244656,Yohei Takaoka高丘 陽平,Y. Takaoka,Yohei Takaoka,1996-03-16,strong_alias,100.0,True,False,4.0,True,True
+563033,244788,Pavel Bucha,P. Bucha,Pavel Bucha,1998-03-11,exact,100.0,True,False,4.0,True,True
+286596,244940,Emir Karić,E. Karić,Emir Karic,1997-06-09,exact,100.0,False,True,0.0,False,True
+382096,245174,Bruce Anderson,B. Anderson,Bruce Anderson,1998-09-23,exact,100.0,True,False,4.0,True,True
+344607,245364,Nabil Alioui,N. Alioui,Nabil Alioui,1999-02-18,exact,100.0,False,True,0.0,True,True
+901072,245377,Nawaf Khalid Radwad Al Humaili Al Harthiنواف الحارثي,N. Al Harthi,Nawaf Al-Harthi,1998-10-12,strong_alias,84.62,True,False,4.0,True,True
+672388,245414,Radhi Meshal Al Otaibiراضي العتيبي,R. Al Otaibi,Radhi Al-Otaibi,2000-06-12,strong_alias,84.62,True,False,11.0,True,True
+922103,245518,Mohamed Al Thani,M. Al Thani,Mohamed Al-Thani,1997-01-22,exact,100.0,True,False,4.0,False,True
+508371,245537,Emil Konradsen Ceïde,E. Ceïde,Emil Konradsen Ceide,2001-09-03,exact,100.0,True,False,10.0,False,True
+569598,245630,Youssouf Fofana,Y. Fofana,Youssouf Fofana,1999-01-10,exact,100.0,True,False,4.0,True,True
+620164,245870,Haissem Hassan,H. Hassan,Haissem Hassan,2002-02-08,exact,100.0,False,True,3.0,True,True
+582995,246048,Andrés Felipe Reyes Ambuila,A. Reyes,Andrés Reyes,1999-09-08,strong_alias,73.68,True,False,5.0,True,True
+501418,246113,Adrià Giner Pedrosa,Adrià Pedrosa,Adrià Pedrosa,1998-05-13,strong_alias,100.0,True,False,4.0,True,True
+374984,246680,Sean Mackie,S. Mackie,Sean Mackie,1998-11-04,exact,100.0,True,False,10.0,True,True
+627939,246713,Ken Nkuba Tshiend,K. Nkuba,Ken Nkuba,2002-01-21,strong_alias,87.5,True,False,6.0,True,True
+442679,246770,Francisco González Metilli,F. González Metilli,Francisco González Metilli,1997-03-29,exact,100.0,True,False,4.0,False,True
+637146,246803,DeJuan Lytelle Jones,D. Jones,DeJuan Jones,1997-06-24,strong_alias,75.0,True,False,5.0,True,True
+424993,246804,Amar Sejdić,A. Sejdič,Amar Sejdić,1996-11-29,exact,100.0,False,True,1.0,True,True
+531404,246809,Marc Aguado Pallarés,Marc Aguado,Marc Aguado,2000-02-22,strong_alias,100.0,True,False,4.0,True,True
+579565,246814,Ísak Bergmann Jóhannesson,Í. Jóhannesson,Ísak Jóhannesson,2003-03-23,strong_alias,89.66,True,False,4.0,True,True
+406640,246863,Felix Kalu Nmecha,F. Nmecha,Felix Nmecha,2000-10-10,strong_alias,82.76,True,False,4.0,True,True
+534698,246874,Robbie Gotts,R. Gotts,Robbie Gotts,1999-11-09,exact,100.0,True,False,4.0,False,True
+494237,247335,Wilson Isidor,W. Isidor,Wilson Isidor,2000-08-27,exact,100.0,False,True,2.0,True,True
+429271,247356,Kyle Smith,K. Smith,Kyle Smith,1992-01-09,exact,100.0,True,False,4.0,False,True
+380744,247611,Egil Selvik,E. Selvik,Egil Selvik,1997-07-30,exact,100.0,True,False,6.0,True,True
+503795,247623,Jeremy Ngakia,J. Ngakia,Jeremy Ngakia,2000-09-07,exact,100.0,True,False,6.0,True,True
+357998,247887,Davide Merola,D. Merola,Davide Merola,2000-03-27,exact,100.0,True,False,5.0,False,True
+421927,248040,Adrian Rus,A. Rus,Adrian Rus,1996-03-18,exact,100.0,True,False,5.0,True,True
+623962,248227,Carlo Armiento,C. Armiento,Carlo Armiento,1999-06-04,exact,100.0,True,False,4.0,True,True
+345454,248508,Mateusz Skrzypczak,M. Skrzypczak,Mateusz Skrzypczak,2000-08-22,exact,100.0,True,False,5.0,True,True
+517378,248539,Brahima Doukansy,B. Doukansy,Brahima Doukansy,1999-08-21,exact,100.0,True,False,4.0,False,True
+536477,248604,Arthur Zagré,A. Zagré,Arthur Zagré,2001-10-04,exact,100.0,False,True,0.0,False,True
+672933,248812,Yaw Ackah,Y. Ackah,Yaw Ackah,1999-06-01,exact,100.0,True,False,6.0,True,True
+654374,248814,Nurettin Korkmaz,N. Korkmaz,Nurettin Korkmaz,2002-06-27,exact,100.0,True,False,6.0,True,True
+525438,251136,Horațiu Alexandru Moldovan,H. Moldovan,Horațiu Moldovan,1998-01-20,strong_alias,76.92,True,False,4.0,True,True
+592975,251335,Woyo Coulibaly,W. Coulibaly,Woyo Coulibaly,1999-05-26,exact,100.0,False,True,3.0,False,True
+623740,251454,Ross Tierney,R. Tierney,Ross Tierney,2001-03-06,exact,100.0,True,False,4.0,False,True
+560483,251756,Randy Nteka,R. Nteka,Randy Nteka,1997-12-06,exact,100.0,False,True,0.0,True,True
+358021,251895,Shawn Adewoye,S. Adewoye,Shawn Adewoye,2000-06-29,exact,100.0,True,False,4.0,False,True
+186477,252014,Herbert Bockhorn,H. Bockhorn,Herbert Bockhorn,1995-01-31,exact,100.0,False,True,1.0,False,True
+321870,252254,Leonardo Lukačević,L. Lukačević,Leonardo Lukacevic,1999-01-21,exact,100.0,True,False,7.0,False,True
+624946,252330,Rumarn Kameron-Scott Burrell,R. Burrell,Rumarn Burrell,2000-12-16,strong_alias,78.26,True,False,4.0,True,True
+685887,252470,Matchoi Bobó Djaló,Matchoi Djaló,Matchoi Djaló,2003-04-10,strong_alias,100.0,True,False,5.0,True,True
+211474,252711,Ali Abdiعلي العابدي,A. Abdi,Ali Abdi,1993-12-20,strong_alias,100.0,True,False,6.0,True,True
+391929,252859,Leon Maximilian Flach,L. Flach,Leon Flach,2001-02-28,strong_alias,82.35,True,False,5.0,True,True
+394352,252927,Massimo Bertagnoli,M. Bertagnoli,Massimo Bertagnoli,1999-02-26,exact,100.0,True,False,6.0,False,True
+392569,252964,Gabriele Zappa,G. Zappa,Gabriele Zappa,1999-12-22,exact,100.0,True,False,4.0,False,True
+554726,253013,Jacob Bergström,J. Bergström,Jacob Bergström,1995-04-26,exact,100.0,True,False,4.0,False,True
+569385,253102,Adil Aouchiche,A. Aouchiche,Adil Aouchiche,2002-07-15,exact,100.0,False,True,0.0,True,True
+480267,253163,Ronald Federico Araújo da Silva,R. Araujo,Ronald Araujo,1999-03-07,strong_alias,76.19,True,False,4.0,True,True
+520857,253693,Conor Noß,C. Noß,Conor Noß,2001-01-01,exact,100.0,False,True,1.0,False,True
+455425,254143,Nando Zen Pijnaker,N. Pijnaker,Nando Pijnaker,1999-02-25,strong_alias,87.5,True,False,6.0,True,True
+505194,254470,Luke Jonathan Thomas,L. Thomas,Luke Thomas,2001-06-10,strong_alias,84.21,True,False,4.0,True,True
+557946,254518,Adam Petersson,A. Petersson,Adam Petersson,2000-08-25,exact,100.0,True,False,,False,True
+728262,254585,Julián Eduardo Palacios,J. Palacios,Julián Palacios,1999-02-04,strong_alias,80.0,True,False,4.0,True,True
+255768,254637,Nahom Girmai Netabay,N. Netabay,Nahom Girmai Netabay,1994-08-28,exact,100.0,False,True,0.0,True,True
+699442,254819,Kacper Urbański,K. Urbański,Kacper Urbański,2004-09-07,exact,100.0,True,False,5.0,True,True
+655835,254858,Christian Saydee,C. Saydee,Christian Saydee,2002-05-10,exact,100.0,False,True,0.0,False,True
+593411,255002,Patriot Sejdiu,P. Sejdiu,Patriot Sejdiu,2000-05-05,exact,100.0,False,True,1.0,False,True
+537854,255074,Artem BondarenkoБондаренко Артем Юрійович,A. Bondarenko,Artem Bondarenko,2000-08-21,strong_alias,100.0,True,False,5.0,True,True
+696346,255206,Jay Stansfield,J. Stansfield,Jay Stansfield,2002-11-24,exact,100.0,True,False,8.0,False,True
+532776,255223,Amine Adliأمين عدلي,A. Adli,Amine Adli,2000-05-10,strong_alias,100.0,True,False,6.0,True,True
+507454,255378,Ashvin Balaruban,A. Balaruban,Ashvin Balaruban,2001-08-08,exact,100.0,True,False,4.0,True,True
+248250,255487,Sofiane Bendebkaسفيان بن دبكة,S. Bendebka,Sofiane Bendebka,1992-08-09,strong_alias,100.0,True,False,5.0,True,True
+580747,255523,Yvann Maçon,Y. Maçon,Yvann Maçon,1998-10-01,exact,100.0,False,True,0.0,False,True
+538974,255839,Janis Antiste,J. Antiste,Janis Antiste,2002-08-18,exact,100.0,False,True,0.0,False,True
+742803,255971,Santiago Hezze,S. Hezze,Santiago Hezze,2001-10-22,exact,100.0,True,False,4.0,False,True
+572810,255980,Jaze Kabia,J. Kabia,Jaze Kabia,2000-08-07,exact,100.0,True,False,,False,True
+659802,256194,Patrickson Luiggy Delgado Villa,P. Delgado,Patrickson Delgado,2003-10-17,strong_alias,73.47,True,False,7.0,True,True
+728221,256287,Facundo Hernán Farías,F. Farías,Facundo Farías,2002-08-28,strong_alias,80.0,True,False,4.0,True,True
+539677,256383,Sebastian Tounektiسيباستيان توناكتي,S. Tounekti,Sebastian Tounekti,2002-07-13,strong_alias,100.0,True,False,12.0,True,True
+795274,256427,Mayckel Lahdo,M. Lahdo,Mayckel Lahdo,2002-12-30,exact,100.0,True,False,9.0,True,True
+658730,256578,Kajetan Szmyt,K. Szmyt,Kajetan Szmyt,2002-05-29,exact,100.0,True,False,4.0,True,True
+724785,256620,Liam Geoffrey Gibbs,L. Gibbs,Liam Gibbs,2002-12-16,strong_alias,82.35,True,False,,True,True
+775535,256819,Ishaq Abdulrazak,I. Abdulrazak,Ishaq Abdulrazak,2002-05-05,exact,100.0,True,False,10.0,True,True
+568006,256831,Dennis Cirkin,D. Cirkin,Dennis Cirkin,2002-04-06,exact,100.0,False,True,0.0,True,True
+572051,256847,Tobias Sommer Sørensen,T. Sommer,Tobias Sommer,2001-11-27,strong_alias,76.19,True,False,5.0,True,True
+670828,256898,Alexandru Grigoraş Pantea,A. Pantea,Alexandru Pantea,2003-09-11,strong_alias,78.05,True,False,6.0,True,True
+466809,257025,Konrad de la Fuente,K. de la Fuente,Konrad de la Fuente,2001-07-16,exact,100.0,True,False,6.0,False,True
+782180,257029,Dominik Kirnbauer,D. Kirnbauer,Dominik Kirnbauer,2002-08-28,exact,100.0,True,False,16.0,True,True
+647435,257063,Tyrhys Dolan,T. Dolan,Tyrhys Dolan,2001-12-28,exact,100.0,True,False,6.0,False,True
+708455,257174,Mathis Servais,M. Servais,Mathis Servais,2004-11-23,exact,100.0,True,False,7.0,True,True
+502239,257208,Michel-Ange Balikwisha,M. Balikwisha,Michel-Ange Balikwisha,2001-05-10,exact,100.0,False,True,0.0,False,True
+706859,257209,Louis Fortin,L. Fortin,Louis Fortin,2002-01-12,exact,100.0,True,False,5.0,True,True
+599675,257220,Arman Taranis,A. Taranis,Arman Taranis,2001-07-30,exact,100.0,True,False,,True,True
+569367,257306,Cheick Oumar Souaré,C. Souaré,Cheick Souaré,2002-09-03,strong_alias,81.25,True,False,6.0,True,True
+452584,257314,Bruny Nsimba,B. Nsimba,Bruny Nsimba,2000-04-05,exact,100.0,True,False,6.0,True,True
+457666,257338,Renzo Iván Tesuri,R. Tesuri,Renzo Tesuri,1996-06-07,strong_alias,82.76,True,False,4.0,True,True
+626474,257437,Rubin James Colwill,R. Colwill,Rubin Colwill,2002-04-27,strong_alias,81.82,True,False,4.0,True,True
+743556,257851,Connor Allan,C. Allan,Connor Allan,2004-01-10,exact,100.0,True,False,,True,True
+739315,257866,Nicolás Ezequiel Fernández Mercau,N. Fernández,Nicolás Fernández Mercau,2000-01-11,strong_alias,84.21,True,False,4.0,True,True
+564449,258093,Million Manhoef,M. Manhoef,Million Manhoef,2002-01-03,exact,100.0,True,False,9.0,False,True
+321874,258273,Johannes Naschberger,J. Naschberger,Johannes Naschberger,2000-01-25,exact,100.0,True,False,4.0,True,True
+441160,258325,Nicolás Eduardo Castro,N. Castro,Nicolás Castro,1990-05-11,strong_alias,77.78,True,False,4.0,True,True
+744076,258373,Marian Danciu,M. Danciu,Marian Danciu,2002-04-24,exact,100.0,True,False,,True,True
+804711,258439,Ousmane Camara,O. Camara,Ousmane Camara,2003-03-06,exact,100.0,False,True,0.0,True,True
+709727,258457,Kévin Boma,K. Boma,Kévin Boma,2002-11-20,exact,100.0,True,False,6.0,True,True
+593410,258477,Yahya Kalley,Y. Kalley,Yahya Kalley,2001-03-20,exact,100.0,False,True,0.0,False,True
+689637,258490,Chadi Riad Dnanouشادي رياض دنانو,C. Riad,Chadi Riad,2003-06-17,strong_alias,75.0,True,False,4.0,True,True
+221545,258553,Plamen Galabov,P. Galabov,Plamen Galabov,1995-11-02,exact,100.0,True,False,4.0,True,True
+794116,258620,Ayoub Jabbariأيوب جباري,A. Jabbari,Ayoub Jabbari,2000-01-30,strong_alias,100.0,True,False,4.0,True,True
+724039,258834,Georgios KoutsiasΓεώργιος Κούτσιας,G. Koutsias,Georgios Koutsias,2004-02-08,strong_alias,100.0,True,False,4.0,True,True
+484838,258928,Viljami Kari Veikko Sinisalo,V. Sinisalo,Viljami Sinisalo,2001-10-11,strong_alias,76.92,True,False,6.0,True,True
+629773,258936,Lukáš Horníček,L. Hornicek,Lukas Hornicek,2002-07-13,exact,100.0,True,False,4.0,False,True
+603937,258969,Callum Graham Jones,C. Jones,Callum Jones,2001-04-05,strong_alias,77.42,True,False,4.0,True,True
+563734,258973,Mamadou Fofana,M. Fofana,Mamadou Fofana,2000-09-17,exact,100.0,False,True,0.0,True,True
+579459,259074,Albian Hajdari,A. Hajdari,Albian Hajdari,2003-05-18,exact,100.0,False,True,0.0,True,True
+649459,259083,Salifou Diarrassouba,S. Diarrassouba,Salifou Diarrassouba,2001-12-20,exact,100.0,False,True,0.0,True,True
+626899,259261,Baba Alhassan,B. Alhassan,Baba Alhassan,2000-01-03,exact,100.0,False,False,7.0,True,True
+672382,259349,Mansor Faiez Al Besheمنصور البيشي,M. Al Bishi,Mansor Al-Beshe,2000-04-24,strong_alias,83.33,True,False,7.0,True,True
+671043,259426,Ahmed Mazen Al Ghamdiاحمد مازن الغامدي,A. Al Ghamdi,Ahmed Al-Ghamdi,2001-09-20,strong_alias,84.62,True,False,4.0,True,True
+569457,259559,Tim Breithaupt,T. Breithaupt,Tim Breithaupt,2002-02-07,exact,100.0,True,False,6.0,False,True
+642495,259560,Naorem Mahesh Singh,N. Singh,Naorem Mahesh Singh,1999-03-03,exact,100.0,True,False,8.0,False,True
+827734,259565,Ange-Yoan Bonny,Y. Bonny,Ange-Yoan Bonny,2003-10-25,exact,100.0,False,True,0.0,False,True
+716810,259655,Phillip Čančar,P. Čančar,Phillip Cancar,2001-05-11,exact,100.0,False,True,0.0,True,True
+714460,259669,Ryan Andrew Duncan,R. Duncan,Ryan Duncan,2004-01-18,strong_alias,84.21,True,False,,True,True
+579287,259716,Daniel Svensson,D. Svensson,Daniel Svensson,2002-02-12,exact,100.0,True,False,5.0,True,True
+642350,259727,Vikram Partap Singh,V. Singh,Vikram Partap Singh,2002-01-16,exact,100.0,True,False,4.0,False,True
+588747,260014,Tim Civeja,T. Civeja,Tim Civeja,2002-01-04,exact,100.0,False,True,0.0,False,True
+623024,260082,Jesús Vázquez Alcalde,Jesús Vázquez,Jesús Vázquez,2003-01-02,strong_alias,100.0,True,False,10.0,True,True
+559482,260147,Naorem Roshan Singh,R. Singh,Naorem Roshan Singh,1999-02-02,exact,100.0,True,False,,False,True
+588866,260162,Mario Stroeykens,M. Stroeykens,Mario Stroeykens,2004-09-29,exact,100.0,False,True,0.0,True,True
+888634,260343,Saad Fahad Al Nasserسعد الناصر,S. Al Nasser,Saad Al-Nasser,2001-01-08,strong_alias,88.0,True,False,4.0,True,True
+405686,260558,Reda Jousef Khadra,R. Khadra,Reda Khadra,2001-07-04,strong_alias,84.21,True,False,5.0,True,True
+813296,260617,Mark Natta,M. Natta,Mark Natta,2002-11-28,exact,100.0,True,False,14.0,False,True
+487114,260621,Solomon Owusu,S. Owusu,Solomon Owusu,1995-10-28,exact,100.0,False,True,0.0,False,True
+640026,260910,Shola Maxwell Shoretire,S. Shoretire,Shola Shoretire,2004-02-02,strong_alias,84.62,True,False,8.0,True,True
+763182,260943,Josué Casimir,J. Casimir,Josué Casimir,2001-09-24,exact,100.0,False,True,2.0,True,True
+724443,260984,Brian Gutiérrez,B. Gutiérrez,Brian Gutiérrez,2003-06-17,exact,100.0,False,True,0.0,False,True
+833817,261031,Ahmed Qasem,A. Qasem,Ahmed Qasem,2003-07-12,exact,100.0,False,False,5.0,True,True
+624999,261099,Kevin Holmén,K. Holmén,Kevin Holmén,2001-12-13,exact,100.0,True,False,,False,True
+625001,261100,Noah Söderberg,N. Söderberg,Noah Söderberg,2001-08-21,exact,100.0,True,False,5.0,False,True
+437573,261277,James Brown,J. Brown,James Brown,1998-06-04,exact,100.0,True,False,,True,True
+801426,261283,Tommy Daniel John Conway,T. Conway,Tommy Conway,2002-08-06,strong_alias,80.0,True,False,7.0,True,True
+440006,261351,Yair Ezequiel Arismendi,Y. Arismendi,Yair Arismendi,1998-04-05,strong_alias,88.0,True,False,12.0,True,True
+743395,261360,Noah Mbamba-Muanda,N. Mbamba,Noah Mbamba,2005-01-05,strong_alias,84.21,True,False,9.0,True,True
+430031,261391,Ulrik Mathisen,U. Mathisen,Ulrik Mathisen,1999-01-18,exact,100.0,True,False,8.0,False,True
+826451,261639,Curtis Ofori,C. Ofori,Curtis Ofori,2005-11-20,exact,100.0,False,False,10.0,False,True
+610706,261640,Jamal Baptiste,J. Baptiste,Jamal Baptiste,2003-11-11,exact,100.0,True,False,,False,True
+502527,261880,Paulo Afonso da Rocha Júnior,Juninho Rocha,Juninho Rocha,1997-11-05,strong_alias,100.0,True,False,4.0,True,True
+832977,261885,Juan Cruz Guasone,J. Guasone,Juan Cruz Guasone,2001-03-27,exact,100.0,True,False,5.0,True,True
+875235,261988,Seán Grehan,S. Grehan,Seán Grehan,2004-01-08,exact,100.0,True,False,,False,True
+565436,262025,Alonzo Tim Engwanda-Ongena,A. Engwanda,Alonzo Engwanda,2003-01-27,strong_alias,80.0,True,False,4.0,True,True
+679423,262027,Tarik Muharemović,T. Muharemović,Tarik Muharemović,2003-02-28,exact,100.0,True,False,5.0,False,True
+812902,262072,Jonathan Varane,J. Varane,Jonathan Varane,2001-09-09,exact,100.0,True,False,4.0,False,True
+654412,262149,Abdoullah Ba,A. Ba,Abdoullah Ba,2003-07-31,exact,100.0,True,False,6.0,True,True
+463133,262160,Wagane Faye,W. Faye,Wagane Faye,1993-11-20,exact,100.0,True,False,5.0,True,True
+562049,262171,Edoardo Bove,E. Bove,Edoardo Bove,2002-05-16,exact,100.0,True,False,6.0,False,True
+814992,262173,Runar Robinsønn Norheim,R. Norheim,Runar Norheim,2005-02-14,strong_alias,81.82,True,False,8.0,True,True
+593412,262300,Ilyas Chaira Oihiإلياس شيرا أويهي,I. Chaira,Ilyas Chaira,2001-02-02,strong_alias,82.76,True,False,7.0,True,True
+462086,262335,Elayis Tavşan,E. Tavşan,Elayis Tavsan,2001-04-30,exact,100.0,False,True,0.0,False,True
+396561,262363,Max Anderson,M. Anderson,Max Anderson,2001-05-17,exact,100.0,True,False,11.0,False,True
+531927,262541,Mads Søndergaard Clausen,M. Søndergaard,Mads Søndergaard,2002-12-26,strong_alias,89.66,True,False,8.0,True,True
+899868,262557,Max Caputo,M. Caputo,Max Caputo,2005-08-17,exact,100.0,True,False,4.0,True,True
+847772,262597,Adilson Malanda,A. Malanda,Adilson Malanda,2001-10-29,exact,100.0,True,False,7.0,False,True
+865590,262648,Archie Stuart Wayne Goodwin,A. Goodwin,Archie Goodwin,2004-11-07,strong_alias,78.26,True,False,4.0,True,True
+857148,262738,Mamadou Camara,M. Camara,Mamadou Camara,2001-02-07,exact,100.0,False,True,0.0,False,True
+867760,262748,Adrian Segecic,A. Segečić,Adrian Segečić,2004-06-01,exact,100.0,False,True,0.0,False,True
+586984,262930,Daniel Oladele Akinbiyi Oyegoke,D. Oyegoke,Daniel Oyegoke,2003-01-03,strong_alias,78.26,True,False,10.0,True,True
+553282,262931,Tjark Ernst,T. Ernst,Tjark Ernst,2003-03-15,exact,100.0,False,True,0.0,True,True
+265542,263020,Semih Güler,S. Güler,Semih Güler,1994-11-30,exact,100.0,True,False,4.0,True,True
+668941,263031,Sékou Fofana,S. Fofana,Sékou Fofana,2003-03-25,exact,100.0,False,True,0.0,True,True
+403177,263056,Emir Sahiti,E. Sahiti,Emir Sahiti,1998-11-29,exact,100.0,True,False,10.0,True,True
+566799,263063,James Harrington Trafford,J. Trafford,James Trafford,2002-10-10,strong_alias,83.33,True,False,5.0,True,True
+830890,263112,Marvin Senaya,M. Senaya,Marvin Senaya,2001-01-28,exact,100.0,False,True,0.0,True,True
+451642,263132,Can Keleş,C. Keleş,Can Keleş,2001-09-02,exact,100.0,False,True,0.0,True,True
+810096,263194,Ismaël Gharbi Álvarez,I. Gharbi,Ismaël Gharbi,2004-04-10,strong_alias,76.47,True,False,7.0,True,True
+598541,263313,Paul Mensah,P. Mensah,Paul Mensah,1999-10-13,exact,100.0,True,False,11.0,True,True
+519514,263377,Liel Abada,L. Abada,Liel Abada,2001-10-03,exact,100.0,True,False,4.0,True,True
+504090,263439,Paulo Guilherme Gonçalves Bernardo,Paulo Bernardo,Paulo Bernardo,2002-01-24,strong_alias,100.0,True,False,4.0,True,True
+911328,263469,Mohamed Kaba,M. Kaba,Mohamed Kaba,2001-10-27,exact,100.0,False,True,0.0,False,True
+855160,263572,Guédé Noah Nadje,N. Nadje,Guédé Nadje,2003-11-12,strong_alias,81.48,True,False,,True,True
+811841,263621,İzzet Çelik,İ. Çelik,İzzet Çelik,2004-06-20,exact,100.0,True,False,7.0,True,True
+546944,263678,Taylor Gardner-Hickman,T. Gardner-Hickman,Taylor Gardner-Hickman,2001-12-30,exact,100.0,True,False,10.0,False,True
+901153,263766,Othman Al Othmanعثمان العثمان,O. Al Othman,Othman Al-Othman,2003-04-15,strong_alias,100.0,True,False,6.0,True,True
+726721,264022,Gonçalo do Lago Pontes Esteves,Gonçalo Esteves,Gonçalo Esteves,2004-02-27,strong_alias,100.0,True,False,5.0,True,True
+586834,264035,Jesurun Rak-Sakyi,J. Rak-Sakyi,Jesurun Rak-Sakyi,2002-10-05,exact,100.0,False,True,0.0,True,True
+1064381,264057,James Sigurd Nieuwenhuizen,J. Nieuwenhuizen,James Nieuwenhuizen,2004-01-17,strong_alias,88.24,True,False,6.0,True,True
+947362,264137,Owen Gene,O. Gene,Owen Gene,2003-03-19,exact,100.0,False,True,0.0,True,True
+559327,264220,Youri Baas,Y. Baas,Youri Baas,2003-03-17,exact,100.0,True,False,6.0,False,True
+596148,264248,Djevencio Djovairo van der Kust,D. van der Kust,Djevencio van der Kust,2001-04-30,strong_alias,83.02,True,False,10.0,True,True
+591880,264416,Mimeirhel Obispo Benita,M. Benita,Mimeirhel Benita,2003-11-17,strong_alias,82.05,True,False,7.0,True,True
+746554,264421,Thierry Small,T. Small,Thierry Small,2004-08-01,exact,100.0,True,False,6.0,False,True
+577455,264452,Ringo Meerveld,R. Meerveld,Ringo Meerveld,2002-12-21,exact,100.0,True,False,5.0,True,True
+648032,264509,James Bright Adusei Abankwah,J. Abankwah,James Abankwah,2004-01-16,strong_alias,83.33,True,False,6.0,True,True
+924800,264512,Axel Camblan,A. Camblan,Axel Camblan,2003-08-30,exact,100.0,True,False,6.0,False,True
+859951,264731,Ashley Phillips,A. Phillips,Ashley Phillips,2005-06-26,exact,100.0,True,False,4.0,False,True
+917104,264786,Derek Mazou-Sacko,D. Mazou-Sacko,Derek Mazou-Sacko,2004-10-06,exact,100.0,True,False,,False,True
+272542,264817,Elias Hadaya,E. Hadaya,Elias Hadaya,1998-08-31,exact,100.0,False,True,0.0,True,True
+959614,265581,Harrison James Steele,H. Steele,Harrison Steele,2002-10-12,strong_alias,83.33,True,False,5.0,True,True
+278145,265610,Ricardo Adé,R. Adé,Ricardo Adé,1990-05-21,exact,100.0,True,False,5.0,False,True
+857653,265651,Lucas Calodat,L. Calodat,Lucas Calodat,2002-02-06,exact,100.0,True,False,,False,True
+644951,265659,Manvir Singh,M. Singh,Manvir Singh,2001-06-15,exact,100.0,True,False,,False,True
+806496,265689,Yadaly Diaby,Y. Diaby,Yadaly Diaby,2000-08-09,exact,100.0,True,False,,False,True
+746891,265761,Cristian Volpato,C. Volpato,Cristian Volpato,2003-11-15,exact,100.0,False,True,0.0,False,True
+931841,266049,Amar Abdirahman Ahmed Fatah,A. Fatah,Amar Fatah,2004-02-19,strong_alias,82.35,True,False,5.0,True,True
+728478,266210,Gavin Molloy,G. Molloy,Gavin Molloy,2001-10-19,exact,100.0,True,False,,True,True
+900909,266237,Paul Wanner,P. Wanner,Paul Wanner,2005-12-23,exact,100.0,False,True,0.0,False,True
+600170,266390,Sean Zawadzki,S. Zawadzki,Sean Zawadzki,2000-04-21,exact,100.0,True,False,8.0,True,True
+512690,266486,Maïdine Douane,M. Douane,Maïdine Douane,2002-08-23,exact,100.0,True,False,,False,True
+763798,266507,Alejandro Alvarado Jr.,A. Alvarado,Alejandro Alvarado,2003-07-29,strong_alias,92.31,True,False,7.0,True,True
+461790,266586,Louis Mafouta,L. Mafouta,Louis Mafouta,1994-07-02,exact,100.0,True,False,5.0,False,True
+673382,266616,Yira Collins Sor,Y. Sor,Yira Sor,2000-07-24,strong_alias,76.92,True,False,4.0,True,True
+620317,266653,Brayann Leanceley Christva Pereira,B. Pereira,Brayann Pereira,2003-05-21,strong_alias,75.0,True,False,4.0,True,True
+980575,266848,Oumar Ngom,O. Ngom,Oumar Ngom,2004-03-09,exact,100.0,True,False,6.0,False,True
+983578,267599,Patrick Thomas Beach,P. Beach,Patrick Beach,2003-08-06,strong_alias,78.79,True,False,6.0,True,True
+291976,267632,Lóránd Pászka,L. Pászka,Lóránd Pászka,1996-03-22,exact,100.0,False,True,0.0,False,True
+609518,267633,Luís André Leite Esteves,Luís Esteves,Luís Esteves,1998-04-09,strong_alias,100.0,True,False,4.0,True,True
+639327,267690,Vetle Skjærvik,V. Skjærvik,Vetle Skjærvik,2000-09-15,exact,100.0,True,False,6.0,False,True
+893787,267694,Halvor Rødølen Opsahl,H. Opsahl,Halvor Rødølen Opsahl,2002-10-08,exact,100.0,True,False,6.0,True,True
+604504,267761,Marco Alessandro Sulzner,M. Sulzner,Marco Sulzner,2003-07-02,strong_alias,81.82,True,False,4.0,True,True
+437874,268009,Kevin O'Toole,K. O'Toole,Kevin O'Toole,1998-12-14,exact,100.0,False,True,0.0,True,True
+747635,268108,Dirk Jan Baron,D. Baron,Dirk Baron,2002-08-16,strong_alias,83.33,True,False,6.0,True,True
+912959,268375,Fredrik Sjøvold,F. Sjøvold,Fredrik Sjøvold,2003-08-17,exact,100.0,True,False,6.0,False,True
+718086,268433,Kobe Lloyd Franklin,K. Franklin,Kobe Franklin,2003-05-10,strong_alias,86.96,True,False,5.0,True,True
+976856,268452,Gabriel Eugen David,G. David,Gabriel David,2003-02-11,strong_alias,81.25,True,False,,True,True
+441515,268462,Daniel Boloca,D. Boloca,Daniel Boloca,1998-12-22,exact,100.0,False,True,3.0,False,True
+819798,268506,Jacob Andersen,J. Andersen,Jacob Andersen,2004-01-26,exact,100.0,True,False,4.0,False,True
+919515,268622,Jeanuël Belocian,J. Belocian,Jeanuël Belocian,2005-02-17,exact,100.0,True,False,4.0,True,True
+485584,268728,Anass Salah-Eddine,A. Salah-Eddine,Anass Salah-Eddine,2002-01-18,exact,100.0,False,True,0.0,False,True
+793702,268803,Tristan van Gilst,T. van Gilst,Tristan van Gilst,2003-02-18,exact,100.0,True,False,4.0,True,True
+696181,268903,Romaine Lee Mundle,R. Mundle,Romaine Mundle,2003-04-24,strong_alias,87.5,True,False,5.0,True,True
+696183,268904,Kallum Cesay,K. Cesay,Kallum Cesay,2002-09-04,exact,100.0,True,False,,False,True
+570864,268909,Tony Gary Springett,T. Springett,Tony Springett,2002-09-22,strong_alias,88.0,True,False,,True,True
+575693,268927,Ibrahim Cissoko,I. Cissoko,Ibrahim Cissoko,2003-03-26,exact,100.0,True,False,10.0,False,True
+894050,269120,Nikolai Søyset Hopland,N. Hopland,Nikolai Hopland,2004-07-24,strong_alias,81.08,True,False,4.0,True,True
+975729,269187,Efe Sarıkaya,E. Sarıkaya,Efe Sarikaya,2005-11-30,exact,100.0,True,False,,False,True
+466807,269228,Adrià Altimira Reynaldos,Altimira,Adrià Altimira,2001-03-28,strong_alias,73.68,True,False,6.0,True,True
+727089,269230,Noah Junior Sadiki,N. Sadiki,Noah Sadiki,2004-12-17,strong_alias,84.21,True,False,8.0,True,True
+700031,269237,Arda Okan Kurtulan,A. Kurtulan,Arda Okan Kurtulan,2002-11-19,exact,100.0,False,True,0.0,False,True
+587297,269243,Dion Vlak,D. Vlak,Dion Vlak,2001-06-28,exact,100.0,True,False,,True,True
+691892,269701,Nathaniel Brown,N. Brown,Nathaniel Brown,2003-06-16,exact,100.0,True,False,4.0,True,True
+903223,269795,Martin Delavallée,M. Delavallée,Martin Delavallée,2004-03-18,exact,100.0,True,False,5.0,True,True
+693092,269855,Belmin Beganović,B. Beganović,Belmin Beganovic,2004-09-09,exact,100.0,False,True,0.0,False,True
+586659,269952,Yvandro Borges Sanches,Y. Borges Sanches,Yvandro Borges Sanches,2004-05-24,exact,100.0,True,False,5.0,True,True
+986794,269960,David Poręba,D. Poreba,David Poreba,2002-12-01,exact,100.0,False,True,0.0,False,True
+1009490,270034,Fabian Wilfinger,F. Wilfinger,Fabian Wilfinger,2003-08-27,exact,100.0,True,False,,True,True
+602804,270279,David Jaunegg,D. Jaunegg,David Jaunegg,2003-02-28,exact,100.0,True,False,4.0,True,True
+830265,270355,Lohann Doucet,L. Doucet,Lohann Doucet,2002-09-14,exact,100.0,False,True,0.0,True,True
+803401,270371,Ryan Andrews,R. Andrews,Ryan Andrews,2004-08-26,exact,100.0,True,False,6.0,True,True
+673069,270560,Isak Bjerkebo,I. Bjerkebo,Isak Bjerkebo,2003-01-19,exact,100.0,True,False,6.0,True,True
+715653,270919,Besfort Zeneli,B. Zeneli,Besfort Zeneli,2002-11-21,exact,100.0,True,False,9.0,False,True
+445623,271002,Cem Üstündag,C. Üstündag,Cem Üstündag,2001-01-20,exact,100.0,True,False,8.0,False,True
+524487,271004,Thomas Geris,T. Geris,Thomas Geris,2002-10-16,exact,100.0,True,False,10.0,True,True
+973852,271010,Jocelyn Janneh,J. Janneh,Jocelyn Janneh,2002-12-06,exact,100.0,True,False,,False,True
+727265,271011,Ayush Dev Chhetri,A. Chhetri,Ayush Dev Chhetri,2003-04-16,exact,100.0,True,False,,False,True
+633668,271019,Giovanni Fabbian,G. Fabbian,Giovanni Fabbian,2003-01-14,exact,100.0,True,False,4.0,False,True
+741931,271079,Max Isaac Ejdum,M. Ejdum,Max Ejdum,2004-10-15,strong_alias,87.5,True,False,8.0,True,True
+657817,271116,Benicio Baker-Boaitey,B. Baker,Benicio Baker-Boaitey,2004-01-09,exact,100.0,True,False,,False,True
+545538,271197,Lameck Banda,L. Banda,Lameck Banda,2001-01-29,exact,100.0,True,False,7.0,False,True
+770436,271252,Simon Ebonog,S. Ebonog,Simon Ebonog,2004-08-16,exact,100.0,True,False,6.0,True,True
+997903,271266,Givairo Read,G. Read,Givairo Read,2006-06-02,exact,100.0,True,False,8.0,False,True
+624698,271269,Pim Saathof,P. Saathof,Pim Saathof,2003-12-28,exact,100.0,True,False,8.0,True,True
+984079,271344,Kevin Ortíz,K. Ortiz,Kevin Ortiz,2000-09-18,exact,100.0,True,False,6.0,True,True
+670987,271693,Tawanda Jethro Maswanhise,T. Maswanhise,Tawanda Maswanhise,2002-11-20,strong_alias,83.72,True,False,5.0,True,True
+795657,271716,Djeidi Gassama,D. Gassama,Djeidi Gassama,2003-09-10,exact,100.0,False,True,0.0,True,True
+875581,271746,Adrian Blake,A. Blake,Adrian Blake,2005-07-15,exact,100.0,True,False,9.0,True,True
+890385,271882,Sebastian Otoa,S. Otoa,Sebastian Otoa,2004-05-13,exact,100.0,True,False,10.0,False,True
+745427,271921,Gabriele Guarino,G. Guarino,Gabriele Guarino,2004-04-14,exact,100.0,True,False,7.0,True,True
+814438,271924,Gabriele Indragoli,G. Indragoli,Gabriele Indragoli,2004-02-20,exact,100.0,True,False,,True,True
+1057857,272303,Marwan Saeed Masoud Al Sahafiمروان الصحفي,M. Al Sahafi,Marwan Al-Sahafi,2004-02-17,strong_alias,81.48,True,False,9.0,True,True
+973085,272500,Carlos Noom Quomah Baleba,C. Baleba,Carlos Baleba,2004-01-03,strong_alias,76.19,True,False,4.0,True,True
+790411,272530,Deron Payne,D. Payne,Déron Payne,2002-09-25,exact,100.0,False,True,0.0,True,True
+982198,272573,Emiliano Rodríguez,E. Rodríguez,Emiliano Rodríguez,2003-07-16,exact,100.0,True,False,10.0,False,True
+906428,272617,Kyrell Wilson,K. Wilson,Kyrell Wilson,2004-12-01,exact,100.0,True,False,,True,True
+710076,272675,Kevin Ciubotaru,K. Ciubotaru,Kevin Ciubotaru,2004-02-02,exact,100.0,True,False,4.0,True,True
+900199,272709,Gustav Lindgren,G. Lindgren,Gustav Lindgren,2001-08-16,exact,100.0,True,False,,False,True
+687622,272712,Elliot Stroud,E. Stroud,Elliot Stroud,2002-06-22,exact,100.0,True,False,5.0,False,True
+931942,272753,Kevin Miguel Ángel López,K. Lopez,Kevin López,2001-12-28,strong_alias,77.78,True,False,6.0,True,True
+1089531,272817,Brandon Cambridge,B. Cambridge,Brandon Cambridge,2002-02-09,exact,100.0,False,True,0.0,False,True
+525919,272853,Mileta Rajović,M. Rajović,Mileta Rajović,1999-07-17,exact,100.0,True,False,4.0,True,True
+490844,272881,Saeed Khalid Baattiaسعيد خالد باعطيه,S. Baetaih,Saeed Baattia,2000-09-23,strong_alias,78.79,True,False,5.0,True,True
+866082,272967,Danilo Andrés Al Saed Alvaradoدانيلو أندريس السعيد ألفارادو,D. Al Saed,Danilo Al-Saed,1999-02-24,strong_alias,78.26,True,False,4.0,True,True
+974327,273600,Jack Grieves,J. Grieves,Jack Grieves,2004-12-05,exact,100.0,True,False,,False,True
+657435,273663,Pedro Carvalho Santos,Pedro Santos,Pedro Santos,2000-10-12,strong_alias,100.0,True,False,9.0,True,True
+1109644,273897,Mohammed Essa Harbush,M. Harboush,Mohammed Harbush,2003-04-24,strong_alias,86.49,True,False,,True,True
+947360,273933,Kassoum Ouattara,K. Ouattara,Kassoum Ouattara,2004-10-14,exact,100.0,True,False,8.0,True,True
+1004344,273936,Ali Bina Dembélé,A. Dembélé,Ali Dembélé,2004-01-05,strong_alias,90.0,True,False,4.0,True,True
+670710,273998,André Nogueira Gomes,André Gomes,André Gomes,2004-10-20,strong_alias,100.0,True,False,4.0,True,True
+575716,274078,Vasco José Cardoso Sousa,Vasco Sousa,Vasco Sousa,2003-04-03,strong_alias,100.0,True,False,5.0,True,True
+639580,274101,Justin Janitzek,J. Janitzek,Justin Janitzek,2004-02-10,exact,100.0,True,False,,False,True
+1015619,274219,Ahmed Abdullahi,A. Abdullahi,Ahmed Abdullahi,2004-06-19,exact,100.0,True,False,,True,True
+728914,274350,Eren Çakır,E. Çakır,Eren Çakır,2004-02-18,exact,100.0,True,False,,True,True
+876646,274352,Mehmet Kuzucu,M. Kuzucu,Mehmet Kuzucu,2003-09-20,exact,100.0,True,False,,True,True
+1066862,274526,Emin Durakovic,E. Durakovic,Emin Durakovic,2005-07-28,exact,100.0,True,False,5.0,True,True
+1008431,274542,Stiven Jimenez,S. Jimenez,Stiven Jimenez,2007-06-24,exact,100.0,False,True,0.0,True,True
+988710,274548,Baran Ali Gezek,B. Gezek,Baran Gezek,2005-08-26,strong_alias,84.62,True,False,15.0,True,True
+777502,274549,Talha Sarıarslan,T. Sarıarslan,Talha Sarıarslan,2004-01-18,exact,100.0,True,False,11.0,True,True
+347473,274630,Jack Thomson,J. Thomson,Jack Thomson,2000-01-20,exact,100.0,True,False,,True,True
+650999,274721,Federico Accornero,F. Accornero,Federico Accornero,2004-02-05,exact,100.0,True,False,,False,True
+983677,274834,Mats Rots,M. Rots,Mats Rots,2006-03-11,exact,100.0,True,False,5.0,False,True
+1118086,274928,Sebastian Esposito,S. Esposito,Sebastian Esposito,2005-04-21,exact,100.0,True,False,7.0,True,True
+931102,274934,David Shankland Watson,D. Watson,David Watson,2005-02-12,strong_alias,80.0,True,False,,True,True
+1021867,275000,Alf Lukas Noel Grønneberg,A. Grønneberg,Alf Lukas Grønneberg,2004-07-15,strong_alias,88.89,True,False,5.0,True,True
+745178,275019,Edan Diop,E. Diop,Edan Diop,2004-08-28,exact,100.0,True,False,12.0,False,True
+1060901,275128,Ahmed Yousef Ahmed Al Julaydanأحمد يوسف الجليدان,A. Al Julaydan,Ahmed Al-Julaydan,2004-03-08,strong_alias,86.67,True,False,4.0,True,True
+1072724,275183,John Mellberg,J. Mellberg,John Mellberg,2006-07-30,exact,100.0,True,False,4.0,False,True
+741229,275196,Rocco Vata,R. Vata,Rocco Vata,2005-04-18,exact,100.0,True,False,6.0,True,True
+660746,275207,Fedde Leysen,F. Leysen,Fedde Leysen,2003-07-09,exact,100.0,True,False,4.0,True,True
+938591,275227,Antonio Mihai Dumitru,A. Dumitru,Antonio Dumitru,2004-11-02,strong_alias,83.33,True,False,,True,True
+1070642,275271,Oskar Adam Rudkjøbing Boesen,O. Boesen,Oskar Boesen,2005-05-05,strong_alias,80.0,True,False,6.0,True,True
+688042,275290,Markus Karlsson,M. Karlsson,Markus Karlsson,2004-01-20,exact,100.0,True,False,7.0,False,True
+728516,275327,Lovro Štubljar,L. Štubljar,Lovro Stubljar,2004-08-09,exact,100.0,True,False,5.0,True,True
+992843,275374,Narcis Ilaș,N. Ilaș,Narcis Ilaș,2007-03-27,exact,100.0,True,False,,True,True
+816974,275411,Tygo Land,T. Land,Tygo Land,2006-01-11,exact,100.0,True,False,10.0,True,True
+915537,275490,David Tufekčić,D. Tufekčić,David Tufekcic,2004-01-22,exact,100.0,True,False,10.0,False,True
+910905,275507,Mamadou Sarr,M. Sarr,Mamadou Sarr,2005-08-29,exact,100.0,False,True,0.0,False,True
+746156,275631,Kevin Radulovic,K. Radulović,Kevin Radulovic,2002-06-27,exact,100.0,True,False,,True,True
+620496,275639,Simon Seidl,S. Seidl,Simon Seidl,2002-09-04,exact,100.0,True,False,10.0,True,True
+741124,275642,Anteo Fetahu,A. Fetahu,Anteo Fetahu,2002-07-10,exact,100.0,True,False,7.0,False,True
+805055,275703,Tobias Lauritsen,T. Lauritsen,Tobias Lauritsen,2004-06-18,exact,100.0,True,False,4.0,True,True
+863557,275739,Omar Sayed Mohamed Mahmoud El Sawy,O. El Sawy,Omar El Sawy,2004-03-16,strong_alias,85.71,True,False,,True,True
+378316,275858,Lance Duijvestijn,L. Duijvestijn,Lance Duijvestijn,1999-01-15,exact,100.0,True,False,7.0,True,True
+793099,275867,Stije Resink,S. Resink,Stije Resink,2003-05-28,exact,100.0,True,False,8.0,True,True
+816308,276007,Panos KatserisΠάνος Κατσέρης,P. Katseris,Panos Katseris,2001-07-05,strong_alias,100.0,True,False,12.0,True,True
+1027253,276023,Geoffrey Kondo,G. Kondo,Geoffrey Kondo,2002-05-02,exact,100.0,True,False,7.0,False,True
+724129,276048,Matias Fernandez-Pardo,M. Fernandez-Pardo,Matias Fernandez-Pardo,2005-02-03,exact,100.0,False,True,0.0,False,True
+1111965,276057,Zane William Schreiber,Z. Schreiber,Zane Schreiber,2005-05-31,strong_alias,88.0,True,False,11.0,True,True
+1027042,276132,Răzvan Bogdan Creţ,R. Creț,Răzvan Creț,2006-05-29,strong_alias,75.86,True,False,,True,True
+274439,276171,Shkëlqim Vladi,S. Vladi,Shkelqim Vladi,2000-09-21,exact,100.0,False,True,0.0,True,True
+1054839,276256,Mamadou Diakhon,M. Diakhon,Mamadou Diakhon,2005-09-22,exact,100.0,False,True,0.0,True,True
+594731,276283,Fabio Gruber,F. Gruber,Fabio Gruber,2002-09-03,exact,100.0,False,True,0.0,False,True
+775981,276315,Arthur Piedfort,A. Piedfort,Arthur Piedfort,2005-02-01,exact,100.0,True,False,6.0,True,True
+1142392,276450,Harald Postl,H. Postl,Harald Postl,2005-09-29,exact,100.0,True,False,,True,True
+1104726,276562,Jaylan Pearman,J. Pearman,Jaylan Pearman,2006-04-18,exact,100.0,True,False,5.0,False,True
+691958,276594,Noah Cadiou,N. Cadiou,Noah Cadiou,1998-10-26,exact,100.0,False,True,0.0,True,True
+543513,276645,Elmin Rastoder,E. Rastoder,Elmin Rastoder,2001-10-07,exact,100.0,False,True,0.0,True,True
+1101703,276673,Abdulaziz Abdul Rahma Al Awairdhi,A. Al Ouwiradi,Abdulaziz Al-Awairdhi,2002-04-05,strong_alias,77.78,True,False,,True,True
+1040558,276710,Alin Marian Chinteș,A. Chinteș,Alin Chinteș,2006-02-07,strong_alias,85.71,True,False,,True,True
+705355,276725,Lorenzo Palmisani,L. Palmisani,Lorenzo Palmisani,2004-06-12,exact,100.0,True,False,,False,True
+923530,277026,Julian Bakkeli Gonstad,J. Gonstad,Julian Gonstad,2006-06-29,strong_alias,78.26,True,False,7.0,True,True
+641576,277070,Tidjany Chabrol Touré,T. Touré,Tidjany Touré,2002-07-15,strong_alias,76.47,True,False,9.0,True,True
+1169184,277233,Mohammed Matar Mohsen Mahzariمحمد محزري,M. Mahzari,Mohammed Mahzari,2002-05-19,strong_alias,72.0,True,False,4.0,True,True
+1126741,277248,Tomás Olmos,T. Olmos,Tomás Olmos,2005-01-22,exact,100.0,True,False,6.0,False,True
+924849,277266,Bailey Rice,B. Rice,Bailey Rice,2006-10-04,exact,100.0,True,False,,True,True
+1059473,277360,Irfan Yadwad,I. Yadwad,Irfan Yadwad,2001-06-19,exact,100.0,True,False,,False,True
+913323,277431,Raphaël Lipinski,R. Lipinski,Raphaël Lipinski,2002-07-30,exact,100.0,True,False,,False,True
+842218,277446,Paul Piffer,P. Piffer,Paul Piffer,2006-04-08,exact,100.0,True,False,6.0,False,True
+761326,277447,Stav Lemkin,S. Lemkin,Stav Lemkin,2003-04-02,exact,100.0,True,False,4.0,False,True
+1186816,277471,Abdulraouf Abdulaziz Essa Al Duqaylعبدالرؤوف عبدالعزيز الدقيل,A. Al Duqail,Abdulraouf Al-Duqayl,1995-08-04,strong_alias,72.73,True,False,5.0,True,True
+739137,277478,Tekcham Abhishek Singh,A. Singh,Tekcham Abhishek Singh,2005-01-02,exact,100.0,True,False,,False,True
+986288,277485,Sidiki Chérif,S. Chérif,Sidiki Chérif,2006-12-15,exact,100.0,False,True,3.0,True,True
+931426,277553,Jan Paluska,J. Paluska,Jan Paluska,2005-06-23,exact,100.0,True,False,,True,True
+581429,277568,Khusniddin AlikulovХусниддин Рузи оглы Алиқулов,K. Alikulov,Khusniddin Alikulov,1999-04-04,strong_alias,100.0,True,False,4.0,True,True
+1154774,277590,Iustin Constantin Chirilă,I. Chirila,Iustin Chirilă,2006-05-21,strong_alias,78.26,True,False,,True,True
+863734,277591,Filip Lissah,F. Lissah,Filip Lissah,2004-12-08,exact,100.0,False,False,6.0,True,True
+669915,277599,Filippo Distefano,F. Distefano,Filippo Distefano,2003-08-28,exact,100.0,True,False,,False,True
+607144,277664,Espen van Ee,E. van Ee,Espen van Ee,2003-07-05,exact,100.0,True,False,5.0,True,True
+869067,277672,Oliver Johansen Braude,O. Braude,Oliver Braude,2004-02-21,strong_alias,76.19,True,False,12.0,True,True
+657550,277696,Alessandro Sersanti,A. Sersanti,Alessandro Sersanti,2002-02-16,exact,100.0,True,False,,False,True
+567472,277769,Federico Zuccon,F. Zuccon,Federico Zuccon,2003-04-01,exact,100.0,True,False,,False,True
+957544,277809,Kodai Sano佐野 航大,K. Sano,Kodai Sano,2003-09-25,strong_alias,100.0,True,False,4.0,True,True
+1135452,277825,Jorge Benito de Valle Martín,Jorge Benito,Jorge Benito,2006-06-06,strong_alias,100.0,True,False,,True,True
+820635,277870,Costantino Favasuli,C. Favasuli,Costantino Favasuli,2004-04-26,exact,100.0,True,False,,False,True
+732096,277878,Santiago García González,Santi García,Santi García,2001-08-29,strong_alias,100.0,True,False,4.0,True,True
+746973,277928,Mannou Berger,M. Berger,Mannou Berger,2004-10-15,exact,100.0,True,False,12.0,False,True
+855215,277938,Ange Loïc N'Gatta,A. N'Gatta,Ange Loïc N'Gatta,2003-12-11,exact,100.0,False,False,6.0,False,True
+935096,277985,Mahamadou Diarra,M. Diarra,Mahamadou Diarra,2003-11-30,exact,100.0,True,False,4.0,True,True
+1127616,277997,Owen Elding,O. Elding,Owen Elding,2006-03-07,exact,100.0,False,False,8.0,False,True
+734424,278030,Luca Stephenson,L. Stephenson,Luca Stephenson,2003-09-17,exact,100.0,True,False,4.0,True,True
+745596,278056,Batuhan Yavuz,B. Yavuz,Batuhan Yavuz,2005-05-04,exact,100.0,False,True,0.0,True,True
+953135,278101,Callum Marshall,C. Marshall,Callum Marshall,2004-11-28,exact,100.0,True,False,9.0,True,True
+599224,278157,Ángel Yesid Torres Quiñones,Á. Torres,Ángel Torres,2000-04-06,strong_alias,80.0,True,False,5.0,True,True
+758876,278197,Macarton Louis Nickson,M. Nickson,Macarton Louis Nickson,2004-03-19,exact,100.0,True,False,,False,True
+970665,278201,Ali Al Masoud,A. Al Masoud,Ali Al-Masoud,2004-01-03,exact,100.0,True,False,,True,True
+936867,278239,Jimmy-Jay Morgan,J. Morgan,Jimmy-Jay Morgan,2006-01-21,exact,100.0,True,False,,False,True
+774771,278260,Malamine Efekele,M. Efekele,Malamine Efekele,2004-07-19,exact,100.0,True,False,8.0,True,True
+825024,278290,Ronnie Stutter,R. Stutter,Ronnie Stutter,2005-01-06,exact,100.0,True,False,,False,True
+934386,278301,Pietro Candelari,P. Candelari,Pietro Candelari,2005-01-21,exact,100.0,True,False,,False,True
+886189,278321,Daniel Theiner,D. Theiner,Daniel Theiner,2004-02-25,exact,100.0,True,False,,False,True
+964087,278326,Alphadjo Cissè,A. Cissè,Alphadjo Cissè,2006-10-22,exact,100.0,True,False,5.0,False,True
+746712,278340,Pietro Comuzzo,P. Comuzzo,Pietro Comuzzo,2005-02-20,exact,100.0,True,False,5.0,False,True
+848124,278366,Adam Nygaard Andersen,A. Andersen,Adam Nygaard,2005-09-23,strong_alias,72.73,True,False,,True,True
+856592,278434,Tobías Medina,T. Medina,Tobías Medina,2004-03-03,exact,100.0,True,False,10.0,True,True
+1001839,278596,Luke Graham,L. Graham,Luke Graham,2004-02-11,exact,100.0,True,False,6.0,True,True
+1041600,278600,James Wilson,J. Wilson,James Wilson,2007-03-06,exact,100.0,True,False,14.0,False,True
+700144,278602,Makenzie Kirk,M. Kirk,Makenzie Kirk,2004-02-06,exact,100.0,True,False,6.0,False,True
+986866,278606,Samson Adeniran Lawal,S. Lawal,Samson Lawal,2004-04-25,strong_alias,73.68,True,False,7.0,True,True
+1006799,278701,Martin Gjone,M. Gjone,Martin Gjone,2005-05-29,exact,100.0,True,False,11.0,False,True
+1007816,278721,Jesper Eikrem,J. Eikrem,Jesper Eikrem,2007-07-02,exact,100.0,True,False,5.0,False,True
+1065319,278815,Denis Bordun,D. Bordun,Denis Bordun,2005-09-24,exact,100.0,True,False,,True,True
+884820,278854,Almugera Raouf Mohammed Kabar,A. Kabar,Almugera Kabar,2006-06-06,strong_alias,66.67,True,False,5.0,True,True
+1193900,278873,Boaz Broekmans,B. Broekmans,Boaz Broekmans,2006-11-08,exact,100.0,True,False,,False,True
+1007383,278875,Zavier Gozo,Z. Gozo,Zavier Gozo,2007-03-22,exact,100.0,True,False,10.0,True,True
+1088817,278895,Jayden Luker,J. Luker,Jayden Luker,2005-04-30,exact,100.0,True,False,,False,True
+1031293,278896,Ryan Oné,R. Oné,Ryan Oné,2006-06-26,exact,100.0,True,False,,True,True
+1097139,278901,Ayyoub Bouaddi,A. Bouaddi,Ayyoub Bouaddi,2007-10-02,exact,100.0,False,True,1.0,False,True
+1178474,278902,Amadou Koné,A. Koné,Amadou Koné,2005-05-14,exact,100.0,True,False,7.0,False,True
+947524,278965,Viktor Baier,V. Baier,Viktor Baier,2005-01-16,exact,100.0,True,False,10.0,True,True
+1073654,278995,Axl De Corte,A. De Corte,Axl De Corte,2006-03-24,exact,100.0,True,False,,True,True
+1102235,279005,Milo Horemans,M. Horemans,Milo Horemans,2006-05-18,exact,100.0,True,False,,True,True
+921995,279008,Luc Rollet De Fougerolles,L. De Fougerolles,Luc De Fougerolles,2005-10-12,strong_alias,94.12,True,False,5.0,True,True
+926993,279015,Victor Mow Froholdt,V. Froholdt,Victor Froholdt,2006-02-25,strong_alias,88.24,True,False,7.0,True,True
+965940,279042,Zack Mark Anthony Emeka Nelson,Z. Nelson,Zack Nelson,2005-04-21,strong_alias,84.21,True,False,,True,True
+668259,279052,Hamza Abdallah,H. Abdallah,Hamza Abdallah,2003-06-13,exact,100.0,False,True,0.0,True,True
+921553,279188,Šimun Hrgović,Š. Hrgović,Simun Hrgovic,2004-03-20,exact,100.0,True,False,,False,True
+1058368,279202,Francesco Camarda,F. Camarda,Francesco Camarda,2008-03-10,exact,100.0,True,False,5.0,False,True
+1052291,279209,Beres Owusu,B. Owusu,Beres Owusu,2003-09-19,exact,100.0,True,False,5.0,True,True
+1028125,279474,Abdellah Baallal,A. Baallal,Abdellah Baallal,2004-11-07,exact,100.0,True,False,,True,True
+866655,279497,Tyler-Jay Robert Dibling,T. Dibling,Tyler Dibling,2006-02-17,strong_alias,81.82,True,False,8.0,True,True
+745851,279572,Sydie Frederick Peck,S. Peck,Sydie Peck,2004-09-13,strong_alias,75.0,True,False,12.0,True,True
+1055263,279584,Sahil Poonia,S. Poonia,Sahil Poonia,2006-03-08,exact,100.0,True,False,,False,True
+1013473,279619,Alejandro Urzua,A. Urzua,Alejandro Urzua,2006-04-03,exact,100.0,True,False,,True,True
+872171,279709,Lucas Lopes Beraldo,Lucas Beraldo,Lucas Beraldo,2003-11-24,strong_alias,100.0,True,False,4.0,True,True
+582987,279896,Adrian Bajrami,A. Bajrami,Adrian Bajrami,2002-04-05,exact,100.0,False,True,0.0,True,True
+740293,279942,Guilherme da Trindade Dubas,Guilherme Biro,Guilherme Biro,2000-05-01,strong_alias,100.0,True,False,4.0,True,True
+946855,280142,Dylan Ruward,D. Ruward,Dylan Ruward,2005-01-21,exact,100.0,True,False,,True,True

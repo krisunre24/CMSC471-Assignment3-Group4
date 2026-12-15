@@ -1,0 +1,13 @@
+{
+    "snapshot_date": "2025-09-19",
+    "first_date_in_window": "2024-09-20",
+    "last_date_in_window": "2025-09-19",
+    "raw_appearances": 1894350,
+    "appearances_after_snapshot_excluded": 128391,
+    "appearances_in_window": 151064,
+    "matched_players": 12941,
+    "players_with_appearances": 6282,
+    "coverage_percent": 48.54,
+    "players_below_rate_minimum": 2474,
+    "minimum_minutes_for_rates": 450
+}

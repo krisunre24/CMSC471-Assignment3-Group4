@@ -1,0 +1,36 @@
+{
+    "snapshot_date": "2025-09-19",
+    "maximum_valuation_age_days": 180,
+    "raw_valuation_records": 656301,
+    "invalid_valuation_dates": 0,
+    "future_valuation_records": 42548,
+    "historical_valuation_records": 613753,
+    "matched_players": 12941,
+    "eligible_players": 9712,
+    "excluded_players": 3229,
+    "eligibility_rate_percent": 75.05,
+    "exclusions_by_reason": {
+        "outdated_valuation": 1858,
+        "no_historical_valuation": 1371
+    },
+    "identity_review": {
+        "flagged_matched_players": 997,
+        "flagged_eligible_players": 626,
+        "flagged_eligibility_percent": 62.79,
+        "unflagged_matched_players": 11944,
+        "unflagged_eligible_players": 9086,
+        "unflagged_eligibility_percent": 76.07
+    },
+    "market_value_eur": {
+        "minimum": 10000.0,
+        "median": 1000000.0,
+        "mean": 4379733.83,
+        "maximum": 200000000.0
+    },
+    "valuation_age_days": {
+        "minimum": 0.0,
+        "median": 105.0,
+        "mean": 99.91,
+        "maximum": 172.0
+    }
+}
