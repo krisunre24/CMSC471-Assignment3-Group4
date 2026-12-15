@@ -1,0 +1,529 @@
+/*
+ * Squad builder styles: the interactive pitch and its slots.
+ */
+
+.pitch-layout {
+    max-width: 520px;
+    margin: 20px auto 0;
+}
+
+.pitch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1d6b45;
+    border-radius: var(--radius-medium);
+}
+
+.pitch-markings rect,
+.pitch-markings line,
+.pitch-markings circle,
+.pitch-markings path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 3;
+}
+
+.pitch-markings .pitch-stripe {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: none;
+}
+
+.pitch-slot {
+    cursor: pointer;
+}
+
+.pitch-slot circle {
+    fill: var(--color-surface);
+    stroke: var(--color-text);
+    stroke-width: 3;
+    transition: fill 150ms, stroke 150ms;
+}
+
+.pitch-slot text {
+    fill: var(--color-text);
+    font-size: 26px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+}
+
+.pitch-slot:hover circle {
+    fill: var(--color-surface-raised);
+    stroke: var(--color-accent);
+}
+
+.pitch-slot:focus {
+    outline: none;
+}
+
+.pitch-slot:focus-visible circle {
+    stroke: var(--color-midfielder);
+    stroke-width: 9;
+}
+
+.pitch-slot.is-selected circle {
+    fill: var(--color-accent);
+    stroke: var(--color-text);
+}
+
+.pitch-slot.is-selected text {
+    fill: var(--color-background);
+}
+
+.pitch-slot.is-filled circle {
+    stroke: var(--color-accent);
+    stroke-width: 6;
+}
+
+.pitch-slot.is-out-of-position circle {
+    stroke: var(--color-midfielder);
+    stroke-dasharray: 12 8;
+}
+
+.pitch-slot .slot-name {
+    font-size: 23px;
+    paint-order: stroke;
+    stroke: #10261b;
+    stroke-width: 6;
+}
+
+/* The name sits below the circle, so it cannot use the dark label color. */
+.pitch-slot.is-selected .slot-name {
+    fill: var(--color-accent);
+    stroke: var(--color-accent);
+    stroke-width: 1;
+}
+
+.pitch-status {
+    margin: 14px 0 0;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pitch-slot circle {
+        transition: none;
+    }
+}
+
+/* Formation menu. */
+
+.formation-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.formation-selector legend {
+    width: 100%;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.formation-option {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Keep the radio focusable while the label is drawn as a button. */
+.formation-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.formation-option span {
+    display: block;
+    min-width: 84px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface-raised);
+    text-align: center;
+}
+
+.formation-option:hover span {
+    border-color: var(--color-accent);
+}
+
+.formation-option input:checked + span {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-background);
+    font-weight: 700;
+}
+
+.formation-option input:focus-visible + span {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.formation-note {
+    max-width: 520px;
+    margin: 14px auto 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Budget control. */
+
+.budget-control {
+    max-width: 520px;
+    margin: 0 auto 28px;
+}
+
+.budget-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.budget-amount {
+    color: var(--color-accent);
+    font-size: 26px;
+}
+
+.budget-control input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-accent);
+}
+
+.budget-meter {
+    height: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-small);
+}
+
+.budget-meter-fill {
+    height: 100%;
+    background: var(--color-accent);
+    transition: width 300ms;
+}
+
+.budget-totals {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0 0;
+}
+
+.budget-totals dt {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.budget-totals dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.budget-totals div:last-child {
+    text-align: right;
+}
+
+.budget-message {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.is-over-budget .budget-meter-fill {
+    background: var(--color-error);
+}
+
+.is-over-budget .budget-totals div:last-child dd,
+.is-over-budget .budget-message {
+    color: var(--color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .budget-meter-fill {
+        transition: none;
+    }
+}
+
+/* Pitch and player picker. */
+
+.squad-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.squad-layout .pitch-layout {
+    width: 100%;
+}
+
+.player-picker {
+    margin-top: 20px;
+}
+
+.player-picker h3 {
+    font-size: 20px;
+}
+
+.picker-current {
+    padding: 10px 14px;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-medium);
+}
+
+.picker-current p {
+    margin-bottom: 8px;
+}
+
+.picker-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-block: 12px;
+    font-size: 14px;
+}
+
+.player-picker input[type="search"] {
+    width: 100%;
+}
+
+.player-picker input[type="search"],
+.player-picker select,
+.player-picker .squad-button,
+.squad-actions .squad-button {
+    padding: 8px 12px;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.squad-button {
+    cursor: pointer;
+}
+
+.squad-button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.squad-actions {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.picker-results {
+    max-height: 560px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.picker-results button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    color: var(--color-text);
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+}
+
+.picker-results button:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+}
+
+.picker-rating {
+    min-width: 2ch;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.picker-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.picker-details small {
+    color: var(--color-text-muted);
+}
+
+.picker-cost {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.picker-cost.is-unaffordable {
+    color: var(--color-error);
+}
+
+@media (max-width: 900px) {
+    .squad-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Chemistry lines and panel. */
+
+.pitch-link .link-line {
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 2;
+}
+
+.pitch-link.is-unknown .link-line {
+    stroke-dasharray: 14 12;
+}
+
+.pitch-link.is-active .link-line {
+    filter: drop-shadow(0 0 8px #ffffff);
+}
+
+/* A wide invisible line makes links easier to click. */
+.pitch-link .link-hit {
+    stroke: transparent;
+    stroke-width: 30;
+    pointer-events: none;
+}
+
+.pitch-link.is-scored .link-hit {
+    pointer-events: stroke;
+    cursor: pointer;
+}
+
+.chemistry-panel {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.chemistry-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chemistry-heading h3,
+.chemistry-heading p {
+    margin-bottom: 4px;
+}
+
+.chemistry-score {
+    color: #ffc93c;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.chemistry-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.legend-line {
+    display: inline-block;
+    width: 34px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-top: 2px solid #dfe7ec;
+}
+
+.legend-line.is-strong {
+    border-top: 6px solid #ffc93c;
+}
+
+.legend-line.is-unknown {
+    border-top: 3px dashed #dfe7ec;
+}
+
+.chemistry-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    align-items: start;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.chemistry-links button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 12px;
+    color: var(--color-text);
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+}
+
+.chemistry-links button:hover,
+.chemistry-links button[aria-expanded="true"] {
+    border-color: #ffc93c;
+    background: var(--color-surface-raised);
+}
+
+.chemistry-value {
+    min-width: 3ch;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chemistry-breakdown {
+    margin: 6px 0 0;
+    padding-left: 30px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* Dragging players between positions. */
+
+.pitch-slot.is-filled {
+    cursor: grab;
+}
+
+.pitch-slot.is-dragging {
+    cursor: grabbing;
+    opacity: 0.85;
+}
+
+.pitch-slot.is-drop-target circle {
+    stroke: #ffffff;
+    stroke-width: 10;
+}
+
+.pitch-slot.is-drop-blocked circle {
+    stroke: var(--color-error);
+    stroke-width: 10;
+}
+
+.picker-swap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
