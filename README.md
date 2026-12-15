@@ -1,5 +1,9 @@
-# CMSC471-Assignment3-Group4
+# Building the Best XI 
 Interactive soccer team builder using EA FC 26 player attributes, Transfermarkt market values, machine learning, and squad optimization.
+
+**CMSC471 Assignment 3 - Group 4**
+- Kiran Manoj
+- Trenton Regis
 
 ## Table of contents
 
