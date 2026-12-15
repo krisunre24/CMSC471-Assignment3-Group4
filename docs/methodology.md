@@ -269,11 +269,11 @@ All 31 integration-specific tests and all 164 project-wide tests passed at the c
 
 ### Limitations and Downstream Considerations
 
-The current implementation integrates the four available base datasets. Historical player performance data has not yet been incorporated because its shared schema and temporal validation requirements remain to be finalized.
+The implementation integrates the four base datasets and the validated historical player performance features. Historical performance is joined by canonical player identifier without excluding players who lack appearance records.
 
-The `has_performance_data` indicator is therefore false for all players in the current base dataset. This indicates that historical performance data has not been integrated, rather than that these players have no real-world performance history.
+The `has_performance_data` indicator identifies players with available historical appearance records. Historical performance is available for 5,829 of the 9,712 eligible merged players, including 5,475 of the 9,086 unflagged modeling players. Missing records indicate incomplete dataset coverage rather than an absence of real-world performance.
 
-The proposed primary machine learning population consists of the 9,086 unflagged eligible identities. Flagged identities remain available for potential sensitivity analyses, subject to downstream validation and agreement.
+The primary machine learning population consists of the 9,086 unflagged eligible identities. Flagged identities remain available for potential sensitivity analyses, subject to downstream validation and agreement.
 
 The merged population represents approximately 52.77% of the original FC26 dataset. Matching and valuation eligibility requirements may introduce selection bias toward better-documented players.
 
@@ -395,13 +395,144 @@ These intermediate outputs are generated locally and excluded from version contr
 
 ### Limitations and Remaining Work
 
-Configuration A currently uses FC26 attributes only. Configuration B will incorporate approved historical player performance features once the corresponding preprocessing and integration are completed.
+Configuration A uses FC26 attributes only. Configuration B adds eight validated historical performance features. Both configurations have been evaluated across Linear Regression, Random Forest, and XGBoost using controlled common-population comparisons.
 
 The selected feature set represents an initial modeling configuration rather than an empirically established optimal feature combination. Excluding flagged identities reduces potential matching errors but does not guarantee perfect identity accuracy or eliminate population selection bias.
 
 Historical valuation dates may precede the FC26 snapshot date. Consequently, the modeling task should be interpreted as cross-sectional market valuation estimation rather than prospective forecasting.
 
-Predictive model training, target transformation comparisons, held-out evaluation, and website prediction exports remain outstanding.
+Predictive model training, target transformation comparisons, held-out evaluation, and website prediction exports have been completed. Detailed experimental results are documented in `docs/model_results.md`.
+
+## Historical Performance Model Evaluation
+
+### Objective
+
+The historical performance experiments investigate whether recent
+appearance statistics provide additional predictive information beyond
+FC26 player attributes.
+
+### Controlled Experimental Population
+
+Historical performance records are available for 5,475 of the 9,086
+primary modeling players, representing approximately 60.3% coverage.
+
+All paired Configuration A and Configuration B experiments use the same
+5,475 player identities and preserve their original training, held-out,
+and cross-validation assignments.
+
+| Setting | Value |
+|---|---:|
+| Common modeling population | 5,475 |
+| Training players | 4,402 |
+| Held-out players | 1,073 |
+| Training cross-validation folds | 5 |
+| Configuration A raw features | 47 |
+| Configuration B raw features | 55 |
+| Additional historical features | 8 |
+
+The additional features include appearances, minutes played, goals,
+assists, yellow cards, red cards, goals per 90 minutes, and assists
+per 90 minutes.
+
+The per-90 features remain missing for players below the minimum
+450-minute threshold. Within the common population, 1,954 players
+have missing values for each per-90 feature. Missing numerical
+values are handled through training-fitted median imputation.
+
+### Evaluation Approach
+
+Linear Regression, Random Forest, and XGBoost are evaluated using
+FC26-only and combined-feature configurations.
+
+The paired Linear Regression and XGBoost experiments reuse their
+original model settings. Random Forest additionally evaluates
+hyperparameter-tuned configurations using training cross-validation.
+
+Both raw and log1p target transformations are evaluated. Pooled
+training cross-validation MAE remains the primary selection metric,
+with held-out MAE, RMSE, and R-squared providing complementary
+evaluation information.
+
+The shared evaluation infrastructure ensures consistent preprocessing,
+prediction export, baseline calculation, and metric definitions.
+
+### Findings and Final Model Selection
+
+Historical performance features reduced Linear Regression cross-validation
+MAE by approximately 1.29% and held-out RMSE by approximately 10.14%,
+while held-out MAE remained nearly unchanged.
+
+The additional features did not improve the primary selection metric
+for Random Forest or XGBoost under the evaluated configurations.
+
+These findings indicate that the additional historical features did
+not consistently improve market valuation estimation.
+
+Full-population XGBoost (Experiment A3) is selected for the website
+because it achieved the lowest pooled training cross-validation MAE
+among the evaluated full-population models and provides predictions
+for all 9,086 eligible players.
+
+Random Forest achieved better held-out RMSE and R-squared, demonstrating
+that model preference depends on the evaluation objective.
+
+### Implementation and Reproduction
+
+The paired Linear Regression and XGBoost experiments are implemented in
+`scripts/ml/historical_performance_models.py`.
+
+Run the experiments after preparing the original ML features and
+historical performance features:
+
+```bash
+python -m scripts.ml.historical_performance_models --model all
+```
+
+Individual model families can be evaluated using `--model linear`
+or `--model xgboost`.
+
+Each experiment exports its metrics and player predictions to
+`data/intermediate/model_results/` without replacing the original
+full-population A1 and A3 outputs.
+
+### Validation
+
+The implementation passed 76 focused automated tests covering data
+validation, population alignment, split preservation, feature
+selection, model configuration, and shared evaluator integration.
+
+All four experiments exported exactly 5,475 unique player predictions,
+including 4,402 training cross-validation predictions and 1,073
+held-out predictions.
+
+Exact player and prediction-source alignment was verified across
+all four exports.
+
+### Limitations
+
+Historical appearance coverage varies substantially across leagues,
+restricting the common-population findings to players with available
+records.
+
+The common-population metrics should not be directly compared with
+full-population metrics to isolate the effect of additional features.
+
+Historical performance statistics are limited to eight aggregate
+features and may omit important tactical, positional, and contextual
+information.
+
+The snapshot cutoff excludes later records but does not guarantee
+that all input features precede each individual historical valuation
+date. The task remains cross-sectional estimation rather than
+prospective forecasting.
+
+Different hyperparameter search budgets limit conclusions about the
+relative capabilities of the model families.
+
+Small performance differences have not been evaluated for statistical
+significance.
+
+Detailed numerical results are available in `docs/model_results.md`.
 
 ## Interactive Player Rating and Market Valuation Scatterplot
 
@@ -801,7 +932,7 @@ A positive valuation gap may identify a player worth investigating further, but 
 
 The visualization uses the listed and model-predicted valuations exported to `data/processed/players.json`. All monetary values are expressed in euros.
 
-The initial implementation uses the provisional XGBoost model from Experiment A3, which predicts market valuation using FC26 player attributes. The visualization retrieves model information and held-out evaluation metrics dynamically from `data/processed/metadata.json`, allowing the prediction model to be replaced without redesigning the interface.
+The final selected website model is XGBoost from Experiment A3, which estimates market valuation using FC26 player attributes and the log1p target transformation. The visualization retrieves model information and held-out evaluation metrics dynamically from `data/processed/metadata.json`, allowing the prediction model to be replaced without redesigning the interface.
 
 The current dataset contains 9,086 eligible, unflagged matched players, including 8,056 outfield players and 1,030 goalkeepers.
 
@@ -866,7 +997,7 @@ Predictions are identified as either cross-validation predictions or held-out te
 - **Cross-validation predictions:** Generated using models trained without the corresponding player's record in that fold. Cross-validation also informs model selection, so these predictions should not be interpreted as an entirely independent evaluation of the selected modeling procedure.
 - **Held-out test predictions:** Generated for players reserved for test evaluation rather than model training.
 
-The provisional A3 model achieved the following held-out evaluation results:
+The selected A3 model achieved the following held-out evaluation results:
 
 | Metric | Result |
 | --- | ---: |
@@ -934,7 +1065,7 @@ All JavaScript syntax checks and the Git whitespace check also passed.
 - The prediction model may omit relevant financial, contractual, tactical, and contextual factors.
 - Large valuation differences can reflect model error rather than genuine market inefficiency. In particular, predictions for exceptionally expensive players may underestimate their listed valuations.
 - The logarithmic visualization and individual comparison currently require strictly positive listed and predicted valuations. Zero, negative, missing, and non-finite valuation pairs are treated as unavailable. All players in the current exported dataset have valid positive valuation pairs.
-- The model remains provisional until the remaining model configurations have been evaluated and the final model selection process is complete.
+- The selected model achieved the lowest pooled training cross-validation MAE among the evaluated full-population configurations. This does not establish that it is universally superior or that individual valuation estimates are reliable.
 
 Squad budget calculations use listed valuations rather than model predictions, ensuring that estimated valuation differences do not artificially increase the available squad budget.
 

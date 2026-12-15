@@ -490,7 +490,7 @@ def validate_exports(players, history):
 
 
 def build_metadata(players, history, model_results):
-    """Describe the exported data and provisional prediction model."""
+    """Describe the exported data and prediction model."""
     goalkeeper_count = sum(player["is_goalkeeper"] for player in players)
 
     return {
@@ -510,7 +510,9 @@ def build_metadata(players, history, model_results):
             "target_transformation": model_results["selected_target_transformation"],
             "selection_metric": model_results["selection_metric"],
             "holdout_metrics": model_results["holdout"]["metrics"],
-            "status": "provisional",
+            "status": (
+                "final" if model_results["experiment_id"] == "A3" else "provisional"
+            ),
         },
         "sources": [
             {

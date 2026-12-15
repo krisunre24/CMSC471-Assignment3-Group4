@@ -462,10 +462,25 @@ def test_inconsistent_transfer_count_is_rejected(
 # Metadata and browser-compatible JSON serialization.
 
 
+@pytest.mark.parametrize(
+    "experiment_id, model_name, configuration, expected_status",
+    [
+        ("A1", "Linear Regression", "A", "provisional"),
+        ("A2", "Random Forest", "A", "provisional"),
+        ("A3", "XGBoost", "A", "final"),
+        ("B1", "Linear Regression", "B", "provisional"),
+        ("B2", "Random Forest", "B", "provisional"),
+        ("B3", "XGBoost", "B", "provisional"),
+    ],
+)
 def test_model_metadata(
     player_row,
     transfer_data,
     integrated_players,
+    experiment_id,
+    model_name,
+    configuration,
+    expected_status,
 ):
     players = [build_player_record(player_row)]
 
@@ -475,9 +490,9 @@ def test_model_metadata(
     )
 
     model_results = {
-        "experiment_id": "A3",
-        "model_name": "XGBoost",
-        "configuration": "A",
+        "experiment_id": experiment_id,
+        "model_name": model_name,
+        "configuration": configuration,
         "selected_target_transformation": "log1p",
         "selection_metric": "pooled_cv_mae",
         "holdout": {
@@ -502,8 +517,16 @@ def test_model_metadata(
     assert metadata["goalkeeper_count"] == 0
     assert metadata["outfield_count"] == 1
     assert metadata["transfer_record_count"] == 2
-    assert metadata["prediction_model"]["experiment_id"] == "A3"
-    assert metadata["prediction_model"]["status"] == "provisional"
+
+    prediction_model = metadata["prediction_model"]
+
+    assert prediction_model["experiment_id"] == experiment_id
+    assert prediction_model["model_name"] == model_name
+    assert prediction_model["configuration"] == configuration
+    assert prediction_model["status"] == expected_status
+    assert prediction_model["target_transformation"] == "log1p"
+    assert prediction_model["selection_metric"] == "pooled_cv_mae"
+    assert prediction_model["holdout_metrics"] == (model_results["holdout"]["metrics"])
 
 
 def test_json_serialization_preserves_unicode_and_null(
