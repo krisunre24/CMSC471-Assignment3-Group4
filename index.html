@@ -14,6 +14,7 @@
 
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/scouting.css">
+    <link rel="stylesheet" href="css/squad.css">
 
     <!-- D3 provides the scales, axes, marks, and interactions. -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -978,6 +979,149 @@
                     for other positions in your starting XI.
                 </p>
             </aside>
+        </section>
+
+        <section id="squad-builder" class="chapter" hidden>
+            <div class="chapter-heading">
+                <p class="eyebrow">02 / Build your squad</p>
+
+                <h2>Every position asks for something different</h2>
+
+                <p>
+                    A starting XI has eleven roles to fill from one
+                    transfer budget. Spending heavily on one position
+                    leaves less for the other ten. Costs are listed
+                    market valuations. Drag a picked player to another
+                    position to swap them.
+                </p>
+            </div>
+
+            <div class="visualization-panel">
+                <div id="budget-control" class="budget-control"></div>
+
+                <fieldset id="formation-selector" class="formation-selector">
+                    <legend>Formation</legend>
+                </fieldset>
+
+                <p id="formation-note" class="formation-note"
+                   aria-live="polite"></p>
+
+                <div class="squad-layout">
+                    <div class="pitch-layout">
+                        <div id="squad-pitch"></div>
+
+                        <p id="pitch-status" class="pitch-status"
+                           aria-live="polite"></p>
+
+                        <div class="squad-actions">
+                            <button id="clear-squad" type="button"
+                                    class="squad-button">
+                                Clear squad
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="player-picker" class="player-picker">
+                        <h3 id="picker-title" aria-live="polite"></h3>
+
+                        <div id="picker-controls" hidden>
+                            <div id="picker-current" class="picker-current"
+                                 hidden>
+                                <p></p>
+                                <button type="button"
+                                        class="squad-button picker-remove">
+                                    Remove player
+                                </button>
+
+                                <div class="picker-swap">
+                                    <label for="picker-swap-target">
+                                        Swap with
+                                    </label>
+                                    <select id="picker-swap-target"></select>
+                                    <button id="picker-swap-button"
+                                            type="button"
+                                            class="squad-button">
+                                        Swap
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="picker-options">
+                                <label>
+                                    <input id="picker-affordable"
+                                           type="checkbox" checked>
+                                    Within budget
+                                </label>
+                                <label>
+                                    <input id="picker-natural"
+                                           type="checkbox" checked>
+                                    Listed position only
+                                </label>
+                                <label>
+                                    Sort by
+                                    <select id="picker-sort">
+                                        <option value="rating">
+                                            Highest rating
+                                        </option>
+                                        <option value="price">
+                                            Lowest price
+                                        </option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <input id="picker-search" type="search"
+                                   placeholder="Search by player name..."
+                                   aria-label="Search players by name">
+
+                            <p id="picker-count" class="panel-description"
+                               aria-live="polite"></p>
+
+                            <ul id="picker-results"
+                                class="picker-results"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chemistry-panel" class="chemistry-panel">
+                    <div class="chemistry-heading">
+                        <h3>Team chemistry</h3>
+                        <p>
+                            <span id="chemistry-score"
+                                  class="chemistry-score">–</span>
+                            out of 100
+                        </p>
+                    </div>
+
+                    <p id="chemistry-message" class="panel-description"
+                       aria-live="polite"></p>
+
+                    <ul class="chemistry-legend">
+                        <li><span class="legend-line is-weak"></span>
+                            Weak link</li>
+                        <li><span class="legend-line is-strong"></span>
+                            Strong link</li>
+                        <li><span class="legend-line is-unknown"></span>
+                            Unknown history</li>
+                    </ul>
+
+                    <p class="panel-description">
+                        Each link between neighbors earns up to 50 points
+                        for starting matches together in the year to
+                        September 2025 (full marks at 20), 25 for the same
+                        club, 15 for the same league and 10 for the same
+                        nationality. Select a link for its breakdown.
+                    </p>
+
+                    <ul id="chemistry-links" class="chemistry-links"></ul>
+
+                    <p class="panel-description">
+                        This is a simplified measure of familiarity, not of
+                        how well people get along. The factors overlap, and
+                        unknown history adds no points.
+                    </p>
+                </div>
+            </div>
         </section>
 
     </main>

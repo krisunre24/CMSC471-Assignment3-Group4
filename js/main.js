@@ -30,10 +30,16 @@ import {
     createPlayerValuation
 } from "./scouting/valuationChart.js";
 
+import {
+    createTeamBuilder
+} from "./squad/teamBuilder.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
-    transferHistory: "./data/processed/transfer_history.json"
+    transferHistory: "./data/processed/transfer_history.json",
+    formations: "./data/processed/formations.json",
+    chemistry: "./data/processed/chemistry.json"
 };
 
 /**
@@ -137,6 +143,27 @@ function updateSelectedPlayer(state) {
 }
 
 /**
+ * Show the squad builder. A problem here must not take down the scouting
+ * interface.
+ */
+async function initializeSquadBuilder(players) {
+    const section = document.querySelector("#squad-builder");
+
+    try {
+        const [{ formations }, chemistry] = await Promise.all([
+            d3.json(DATA_PATHS.formations),
+            d3.json(DATA_PATHS.chemistry)
+        ]);
+
+        createTeamBuilder(section, players, formations, chemistry);
+        section.hidden = false;
+
+    } catch (error) {
+        console.error("Squad builder initialization failed:", error);
+    }
+}
+
+/**
  * Initialize the website after its required datasets have loaded.
  */
 async function initializeApp() {
@@ -205,6 +232,8 @@ async function initializeApp() {
         });
 
         status.hidden = true;
+
+        initializeSquadBuilder(players);
 
         console.info(
             `Initialized scouting interface with ${players.length} players.`

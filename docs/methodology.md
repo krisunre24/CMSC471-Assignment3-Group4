@@ -1085,3 +1085,121 @@ device, assistive technology, or accessibility standard.
 Further integration testing will be required after the scouting
 interface is connected to the squad construction and team comparison
 components.
+
+## Historical Performance Preprocessing
+
+### Approach
+
+Appearance records are aggregated for each matched player over the 12 months
+ending at the September 19, 2025 snapshot (September 20, 2024 onward). Later
+matches are excluded to prevent leakage.
+
+| Feature | Description |
+|---|---|
+| perf_appearances | Recorded matches |
+| perf_minutes, perf_goals, perf_assists | Totals |
+| perf_yellow_cards, perf_red_cards | Totals |
+| perf_goals_per_90, perf_assists_per_90 | Rates, missing below 450 minutes |
+
+Players with no records in the window have missing values, not zeros.
+`merge_features.py` attaches these features when
+`data/intermediate/performance_features.csv` exists and sets
+`has_performance_data`.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Raw appearance records | 1,894,350 |
+| Records after the snapshot, excluded | 128,391 |
+| Records in the 12-month window | 151,064 |
+| Matched players with records | 6,282 of 12,941 (48.54%) |
+| Of those, players below 450 minutes | 2,474 |
+| Modeling population with records | 5,475 of 9,086 (60.3%) |
+
+The Configuration A feature file and split assignments were unchanged after
+rerunning integration.
+
+### Reproduction
+
+```bash
+python -m scripts.preprocessing.prepare_performance
+python -m scripts.preprocessing.merge_features
+python -m pytest tests/test_prepare_performance.py -q
+```
+
+### Limitations
+
+Coverage depends heavily on the player's league. Among modeling players it is
+about 95% for the Premier League and La Liga but under 10% for Major League
+Soccer and the Argentine league (leagues as listed at the snapshot). Any
+comparison between Configurations A and B must use the same player population,
+and results should not be generalized to poorly covered leagues. Records cover
+only competitions present in the source.
+
+
+## Historical Teammate Familiarity
+
+### Approach
+
+For the 9,086 website players, starting lineups from the 12 months ending at
+the September 19, 2025 snapshot are grouped by game and club. Every two
+players in a group gain one shared start. Substitute appearances are not
+counted. Club and national team matches both count.
+
+### Output: chemistry.json
+
+| Field | Description |
+|---|---|
+| schema_version | Currently 1 |
+| snapshot_date | End of the window |
+| full_familiarity_starts | Shared starts treated as fully familiar (20) |
+| players_with_starts | IDs of players with at least one recorded start |
+| pairs | `[lower player_id, higher player_id, shared starts]` |
+
+Familiarity between two players is
+`min(shared starts / full_familiarity_starts, 1)`. If both players are in
+`players_with_starts` and have no pair, familiarity is an observed zero. If
+either is absent from that list, it is unknown.
+
+The cap of 20 is a simple, explainable choice, not a fitted or validated
+value.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Website players with recorded starts | 7,669 of 9,086 (84.4%) |
+| Pairs with at least one shared start | 65,966 |
+| Fully familiar pairs | 4,910 |
+| File size | 1.26 MB |
+
+### Reproduction
+
+```bash
+python -m scripts.preprocessing.prepare_chemistry
+python -m pytest tests/test_prepare_chemistry.py -q
+```
+
+### Limitations
+
+Only competitions present in the source are covered, and coverage differs by
+league. Shared starts do not measure how well two players actually combine.
+A player who recently changed club can appear unfamiliar with current
+teammates.
+
+
+## Chemistry Visualization
+
+Lines join tactically neighboring positions. Each link between two picked
+players is scored out of 100: 50 points for shared starts (scaled to the
+familiarity cap), 25 for the same club, 15 for the same league and 10 for the
+same nationality. Team chemistry is the average over filled links.
+
+Score is encoded by line width and color. A dashed line marks a pair whose
+shared-start history is unknown; it earns no familiarity points, so its score
+is a lower bound.
+
+The weights are the team's provisional proposal, not fitted or validated.
+The factors overlap: players who start together usually share a club and a
+league. Team chemistry is not adjusted for how many links are filled.
