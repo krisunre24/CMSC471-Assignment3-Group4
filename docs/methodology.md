@@ -1334,3 +1334,134 @@ is a lower bound.
 The weights are the team's provisional proposal, not fitted or validated.
 The factors overlap: players who start together usually share a club and a
 league. Team chemistry is not adjusted for how many links are filled.
+
+## Team scoring and budget efficiency
+
+The squad builder evaluates player assignments using a shared scoring
+engine in `js/comparison/teamScore.js`. The scoring panel presents
+these results without duplicating the underlying calculations.
+
+### Position-adjusted ability
+
+Team ability is the arithmetic mean of the base FC26 position ratings
+for the players' assigned formation roles.
+
+- Assigned-position ratings are used instead of overall ratings.
+- Position rating modifiers are excluded.
+- Outfield players may occupy non-listed outfield positions.
+- Goalkeepers and outfield players cannot exchange roles.
+- Missing position ratings are not replaced with overall ratings or zero.
+
+This approach allows the same players to produce different ability
+scores when their positional assignments change.
+
+### Team chemistry
+
+Team chemistry is the arithmetic mean of the chemistry scores across
+occupied neighboring-player links defined by the selected formation.
+
+Each link combines:
+
+- Historical shared starts: up to 50 points.
+- Same club: 25 points.
+- Same league: 15 points.
+- Same nationality: 10 points.
+
+Unknown historical familiarity contributes no historical points.
+The interface reports evaluated links and unknown-history coverage.
+
+### Overall team quality
+
+Overall team quality is calculated as:
+
+    Quality = 0.85 * Ability + 0.15 * Chemistry
+
+Ability and chemistry are measured on a 0-100 scale.
+
+The weights prioritize individual positional ability while retaining
+a meaningful contribution from teammate familiarity.
+
+These weights are design choices rather than empirically validated
+predictors of soccer match performance.
+
+### Budget efficiency and utilization
+
+Budget efficiency measures team quality relative to actual spending:
+
+    Efficiency = Quality / (Spending / 100,000,000)
+
+The result represents quality points per EUR 100 million spent.
+Efficiency is not a percentage and is not bounded by 100.
+
+Budget utilization is calculated separately:
+
+    Utilization = 100 * Spending / Budget
+
+Utilization may exceed 100 percent when a squad exceeds its budget.
+
+Spending uses listed historical market valuations rather than
+machine-learning valuation predictions.
+
+Efficiency is a descriptive comparison metric, not the optimization
+objective. The recommended XI should maximize overall team quality
+subject to the available budget and assignment constraints.
+
+### Completion and feasibility
+
+Partial squads display available ability, chemistry, spending and
+budget utilization.
+
+Overall quality and efficiency require a complete, structurally valid
+starting XI containing eleven unique players.
+
+Complete squads exceeding the budget retain their diagnostic quality
+and efficiency scores but are explicitly marked as infeasible.
+
+Changing only the budget does not change the quality or efficiency
+of an otherwise unchanged squad.
+
+### Frontend integration
+
+The squad builder refreshes its evaluation when player assignments,
+formation or budget changes.
+
+Selecting a position or chemistry link without modifying the squad
+does not trigger an unnecessary scoring recalculation.
+
+The scoring panel uses fixed 0-100 visual scales for quality, ability
+and chemistry. Efficiency and utilization are displayed separately
+because they are not bounded ratings.
+
+The squad builder exposes evaluation, squad, formation and budget
+getters, together with change subscriptions, for later recommendation
+and comparison features.
+
+### Validation
+
+The scoring implementation was validated through:
+
+- 93 scoring-engine unit tests.
+- 33 scoring-presentation unit tests.
+- 851 passing JavaScript tests across the complete existing suite.
+- Real-data validation using 9,086 players, six formations and
+  65,966 historical chemistry pairs.
+- Independent calculations of ability, chemistry, quality,
+  spending, efficiency and utilization.
+- Empty, partial, complete, exact-budget and over-budget states.
+- Browser checks covering player assignments, position swapping,
+  formation changes, budget changes, player removal, squad clearing
+  and responsive presentation.
+
+### Limitations
+
+The scoring system is an educational approximation of squad quality,
+not a prediction of match results.
+
+Historical familiarity is an imperfect proxy for teammate compatibility,
+and incomplete historical coverage may disadvantage some players.
+
+Position ratings do not fully capture tactical systems, coaching
+strategies, playing styles or player-specific tactical responsibilities.
+
+More sophisticated tactical compatibility modeling is reserved for
+future work.

@@ -6,6 +6,8 @@
  */
 
 import { formatCurrency, normalizeSearchText } from "../state.js";
+import { evaluateSquad } from "../comparison/teamScore.js";
+import { createTeamScorePanel } from "../comparison/teamScorePanel.js";
 import { createBudgetControl, summarizeBudget } from "./budget.js";
 import {
     createChemistryPanel,
@@ -165,8 +167,8 @@ export function findCandidates(players, {
 /**
  * Build the squad section inside the given element.
  *
- * Returns getSquad(), getFormation() and getChemistry() for later
- * comparison features.
+ * Exposes squad, formation, budget and evaluation getters, plus
+ * subscriptions for recommendation and comparison features.
  */
 export function createTeamBuilder(
     root,
@@ -202,8 +204,19 @@ export function createTeamBuilder(
     const familiarity = createFamiliarityIndex(chemistryData);
     const getChemistry = () => scoreSquad(formation, squad, familiarity);
 
+    const scorePanel = createTeamScorePanel(find("#team-score-panel"));
+    const listeners = new Set();
+
+    let lastScoredSquad = null;
+    let lastScoredFormation = null;
+    let lastScoredBudget = null;
+    let evaluation = null;
+
     const budget = createBudgetControl(find("#budget-control"), {
-        onChange: () => renderPicker()
+        onChange() {
+            renderPicker();
+            renderScore();
+        }
     });
 
     function selectLink(key) {
@@ -379,6 +392,46 @@ export function createTeamBuilder(
         });
     }
 
+    /**
+     * Refresh evaluation only when a scoring input changes.
+     * Selecting a slot or chemistry link does not change team quality.
+     */
+    function renderScore() {
+        const currentBudget = budget.getBudget();
+
+        if (
+            squad === lastScoredSquad
+            && formation === lastScoredFormation
+            && currentBudget === lastScoredBudget
+        ) {
+            return;
+        }
+
+        evaluation = evaluateSquad(
+            formation,
+            squad,
+            currentBudget,
+            familiarity
+        );
+
+        lastScoredSquad = squad;
+        lastScoredFormation = formation;
+        lastScoredBudget = currentBudget;
+
+        scorePanel.render(evaluation);
+
+        for (const listener of listeners) {
+            listener(getEvaluation());
+        }
+    }
+
+    /** Return an independent snapshot of the current evaluation. */
+    function getEvaluation() {
+        return evaluation
+            ? { ...evaluation, issues: [...evaluation.issues] }
+            : null;
+    }
+
     function render() {
         const result = getChemistry();
 
@@ -396,6 +449,7 @@ export function createTeamBuilder(
             `${formation.id}: ${squad.size} of 11 players picked.`;
         clear.property("disabled", squad.size === 0);
         renderPicker();
+        renderScore();
     }
 
     createFormationSelector(find("#formation-selector"), formations, {
@@ -444,6 +498,17 @@ export function createTeamBuilder(
     return {
         getSquad: () => new Map(squad),
         getFormation: () => formation,
-        getChemistry
+        getChemistry,
+        getBudget: () => budget.getBudget(),
+        getEvaluation,
+        subscribe(listener) {
+            if (typeof listener !== "function") {
+                throw new TypeError("Listener must be a function.");
+            }
+
+            listeners.add(listener);
+
+            return () => listeners.delete(listener);
+        }
     };
 }

@@ -1083,6 +1083,93 @@
                     </div>
                 </div>
 
+                <section id="team-score-panel"
+                         class="team-score-panel"
+                         aria-labelledby="team-score-heading">
+                    <h3 id="team-score-heading">Evaluate your starting XI</h3>
+
+                    <p id="team-score-completion"
+                       class="panel-description"></p>
+
+                    <div class="team-score-primary">
+                        <p>Overall team quality</p>
+                        <div class="team-score-number">
+                            <strong id="team-quality-value">?</strong>
+                            <span>/ 100</span>
+                        </div>
+                        <div class="team-score-track" aria-hidden="true">
+                            <div id="team-quality-bar"
+                                 class="team-score-fill quality-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="team-score-grid">
+                        <div class="team-score-metric">
+                            <h4>Position-adjusted ability</h4>
+                            <div class="team-score-number">
+                                <strong id="team-ability-value">?</strong>
+                                <span>/ 100</span>
+                            </div>
+                            <div class="team-score-track" aria-hidden="true">
+                                <div id="team-ability-bar"
+                                     class="team-score-fill ability-fill"></div>
+                            </div>
+                            <p>85% of overall quality</p>
+                        </div>
+
+                        <div class="team-score-metric">
+                            <h4>Team chemistry</h4>
+                            <div class="team-score-number">
+                                <strong id="team-chemistry-value">?</strong>
+                                <span>/ 100</span>
+                            </div>
+                            <div class="team-score-track" aria-hidden="true">
+                                <div id="team-chemistry-bar"
+                                     class="team-score-fill chemistry-fill"></div>
+                            </div>
+                            <p>15% of overall quality</p>
+                        </div>
+
+                        <div class="team-score-metric">
+                            <h4>Budget efficiency</h4>
+                            <div class="team-score-number">
+                                <strong id="team-efficiency-value">?</strong>
+                            </div>
+                            <p>Quality points per ?100M spent</p>
+                        </div>
+
+                        <div class="team-score-metric">
+                            <h4>Budget utilization</h4>
+                            <div class="team-score-number">
+                                <strong id="team-utilization-value">?</strong>
+                            </div>
+                            <p id="team-score-spending"></p>
+                        </div>
+                    </div>
+
+                    <p id="team-score-status"
+                       class="team-score-status"
+                       role="status"></p>
+
+                    <p id="team-score-coverage"
+                       class="panel-description"></p>
+
+                    <p class="panel-description">
+                        Overall quality combines average assigned-position
+                        ratings (85%) and neighboring-player chemistry (15%).
+                        Budget efficiency measures quality relative to spending,
+                        so cheaper teams may be more efficient without being
+                        stronger overall.
+                    </p>
+
+                    <p class="panel-description">
+                        Partial squads show available ability and chemistry.
+                        Complete-team quality and efficiency require eleven
+                        valid assignments. These scores are simplified
+                        assessments, not predictions of match outcomes.
+                    </p>
+                </section>
+
                 <div id="chemistry-panel" class="chemistry-panel">
                     <div class="chemistry-heading">
                         <h3>Team chemistry</h3>
