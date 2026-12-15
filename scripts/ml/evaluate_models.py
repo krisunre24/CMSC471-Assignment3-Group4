@@ -354,6 +354,9 @@ def serialize_model_parameters(estimator):
     """Convert estimator parameters into JSON-compatible metadata."""
 
     def normalize(value):
+        """Recursively convert NumPy values and special floats into plain, strict-
+        JSON-safe Python values.
+        """
         # Convert NumPy scalars into ordinary Python values.
         if isinstance(value, np.generic):
             return normalize(value.item())

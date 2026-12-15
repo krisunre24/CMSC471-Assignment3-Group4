@@ -555,6 +555,10 @@ export function createPlayerProfile(
     let requestVersion = 0;
 
 
+    /**
+     * Show or hide the transfer history and keep the button's aria-expanded
+     * attribute in sync.
+     */
     function setHistoryExpanded(expanded) {
         historyExpanded = expanded;
 
@@ -571,6 +575,10 @@ export function createPlayerProfile(
     }
 
 
+    /**
+     * Collapse and clear the transfer history. Incrementing requestVersion
+     * makes any load still in flight discard its result.
+     */
     function resetTransferHistory() {
         requestVersion += 1;
 
@@ -652,6 +660,10 @@ export function createPlayerProfile(
     }
 
 
+    /**
+     * Collapse the transfer history if it is open, otherwise load and show
+     * it.
+     */
     function toggleTransferHistory() {
         if (historyExpanded) {
             resetTransferHistory();

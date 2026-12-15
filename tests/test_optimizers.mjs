@@ -1,3 +1,9 @@
+/**
+ * Unit tests for the research optimizers.
+ *
+ * Run with: node --test tests/test_optimizers.mjs
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

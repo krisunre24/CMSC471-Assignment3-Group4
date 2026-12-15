@@ -11,8 +11,8 @@ import {
     summarizeBudget
 } from "../squad/budget.js";
 
-export const ABILITY_WEIGHT = 0.85;
-export const CHEMISTRY_WEIGHT = 0.15;
+export const ABILITY_WEIGHT = 0.98;
+export const CHEMISTRY_WEIGHT = 0.02;
 export const EFFICIENCY_COST_UNIT = 100_000_000;
 
 /** Check whether a value is a valid rating on the 0-100 scale. */
@@ -33,6 +33,42 @@ export function getPositionRating(player, role) {
 export function isEligibleForRole(player, role) {
     return typeof player?.is_goalkeeper === "boolean"
         && player.is_goalkeeper === (role === "GK");
+}
+
+/**
+ * FC26 positions a coach would realistically use in each formation role.
+ * EA still rates a right back around 79 at striker, so ratings alone cannot
+ * be trusted outside a player's real position.
+ */
+export const ROLE_POSITIONS = {
+    GK: ["GK"],
+    CB: ["CB"],
+    LB: ["LB"],
+    RB: ["RB"],
+    LWB: ["LB", "LM"],
+    RWB: ["RB", "RM"],
+    CDM: ["CDM", "CM"],
+    CM: ["CM", "CDM", "CAM"],
+    CAM: ["CAM", "CM"],
+    LM: ["LM", "LW"],
+    RM: ["RM", "RW"],
+    LW: ["LW", "LM"],
+    RW: ["RW", "RM"],
+    ST: ["ST"]
+};
+
+/**
+ * Whether a player's listed positions fit the role. Records without
+ * position data are not restricted.
+ */
+export function isSuitableForRole(player, role) {
+    if (!Array.isArray(player?.positions) || player.positions.length === 0) {
+        return true;
+    }
+
+    const fits = ROLE_POSITIONS[role] ?? [role];
+
+    return player.positions.some(position => fits.includes(position));
 }
 
 /**

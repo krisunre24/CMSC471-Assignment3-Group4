@@ -65,7 +65,7 @@ function makeEvaluation(
 
 /** Wrap an evaluation in the recommendation controller's format. */
 function makeRecommendation(
-    evaluation = makeEvaluation(82, 74, 177_500_000),
+    evaluation = makeEvaluation(86, 74, 177_500_000),
     overrides = {}
 ) {
     return {
@@ -79,7 +79,7 @@ function makeRecommendation(
 /** Create a valid comparison for mathematical and explanation tests. */
 function makeComparison(
     user = makeEvaluation(),
-    recommended = makeEvaluation(82, 74, 177_500_000)
+    recommended = makeEvaluation(86, 74, 177_500_000)
 ) {
     const result = compareTeams(
         user,
@@ -314,12 +314,12 @@ test("squads spending exactly the budget remain comparable", () => {
 test("metric differences use recommended minus user", () => {
     const differences = calculateMetricDifferences(
         makeEvaluation(),
-        makeEvaluation(82, 74, 177_500_000)
+        makeEvaluation(86, 74, 177_500_000)
     );
 
-    assert.equal(differences.ability, -2);
+    assert.equal(differences.ability, 2);
     assert.equal(differences.chemistry, 42);
-    assertClose(differences.quality, 4.6);
+    assertClose(differences.quality, 2.8);
     assert.equal(differences.spent, -17_500_000);
     assert.equal(differences.remaining, 17_500_000);
     assertClose(differences.utilization, -8.75);
@@ -327,7 +327,7 @@ test("metric differences use recommended minus user", () => {
 
 test("efficiency difference uses unrounded evaluation values", () => {
     const user = makeEvaluation();
-    const recommended = makeEvaluation(82, 74, 177_500_000);
+    const recommended = makeEvaluation(86, 74, 177_500_000);
 
     const differences = calculateMetricDifferences(
         user,
@@ -355,7 +355,7 @@ test("identical evaluations have zero differences", () => {
 
 test("reversing the teams reverses all metric differences", () => {
     const user = makeEvaluation();
-    const recommended = makeEvaluation(82, 74, 177_500_000);
+    const recommended = makeEvaluation(86, 74, 177_500_000);
 
     const forward = calculateMetricDifferences(user, recommended);
     const reverse = calculateMetricDifferences(recommended, user);
@@ -365,35 +365,35 @@ test("reversing the teams reverses all metric differences", () => {
     }
 });
 
-test("ability contribution uses the 85 percent weight", () => {
+test("ability contribution uses the 98 percent weight", () => {
     const result = calculateQualityContributions(10, 0);
 
-    assertClose(result.ability, 8.5);
+    assertClose(result.ability, 9.8);
     assert.equal(result.chemistry, 0);
-    assertClose(result.total, 8.5);
+    assertClose(result.total, 9.8);
 });
 
-test("chemistry contribution uses the 15 percent weight", () => {
+test("chemistry contribution uses the 2 percent weight", () => {
     const result = calculateQualityContributions(0, 10);
 
     assert.equal(result.ability, 0);
-    assertClose(result.chemistry, 1.5);
-    assertClose(result.total, 1.5);
+    assertClose(result.chemistry, 0.2);
+    assertClose(result.total, 0.2);
 });
 
 test("opposing contributions combine correctly", () => {
     const result = calculateQualityContributions(-2, 42);
 
-    assertClose(result.ability, -1.7);
-    assertClose(result.chemistry, 6.3);
-    assertClose(result.total, 4.6);
+    assertClose(result.ability, -1.96);
+    assertClose(result.chemistry, 0.84);
+    assertClose(result.total, -1.12);
 });
 
 test("opposing contributions can cancel exactly", () => {
-    const result = calculateQualityContributions(3, -17);
+    const result = calculateQualityContributions(1, -49);
 
-    assertClose(result.ability, 2.55);
-    assertClose(result.chemistry, -2.55);
+    assertClose(result.ability, 0.98);
+    assertClose(result.chemistry, -0.98);
     assert.equal(result.total, 0);
 });
 
@@ -458,7 +458,7 @@ test("recommended squad can outperform the user", () => {
 
 test("user squad can outperform the recommendation", () => {
     const comparison = makeComparison(
-        makeEvaluation(82, 74, 177_500_000),
+        makeEvaluation(86, 74, 177_500_000),
         makeEvaluation()
     );
 
@@ -477,12 +477,12 @@ test("identical squads produce a tie", () => {
 test("equal quality does not require equal component scores", () => {
     const comparison = makeComparison(
         makeEvaluation(80, 60),
-        makeEvaluation(83, 43)
+        makeEvaluation(81, 11)
     );
 
     assert.equal(comparison.outcome, "tie");
-    assert.equal(comparison.differences.ability, 3);
-    assert.equal(comparison.differences.chemistry, -17);
+    assert.equal(comparison.differences.ability, 1);
+    assert.equal(comparison.differences.chemistry, -49);
 });
 
 test("comparison preserves the shared formation and budget", () => {
@@ -530,13 +530,13 @@ test("comparison returns independent evaluation snapshots", () => {
 test("quality explanation reports the recommendation advantage", () => {
     assert.match(
         explainQualityOutcome(makeComparison()),
-        /4\.60 points higher/
+        /2\.80 points higher/
     );
 });
 
 test("quality explanation acknowledges user superiority", () => {
     const comparison = makeComparison(
-        makeEvaluation(82, 74, 177_500_000),
+        makeEvaluation(86, 74, 177_500_000),
         makeEvaluation()
     );
 
@@ -572,10 +572,13 @@ test("quality explanation preserves tiny meaningful advantages", () => {
 // Ability and chemistry trade-off explanations.
 
 test("chemistry can outweigh a lower ability score", () => {
-    const message = explainQualityTradeoff(makeComparison());
+    const message = explainQualityTradeoff(makeComparison(
+        makeEvaluation(84, 10),
+        makeEvaluation(83, 90, 177_500_000)
+    ));
 
-    assert.match(message, /2\.00 fewer/);
-    assert.match(message, /42\.00 more chemistry/);
+    assert.match(message, /1\.00 fewer/);
+    assert.match(message, /80\.00 more chemistry/);
     assert.match(message, /weighted chemistry advantage/);
     assert.match(message, /favoring the recommended XI/);
 });
@@ -594,8 +597,8 @@ test("ability can outweigh a lower chemistry score", () => {
 
 test("opposing components can favor the user", () => {
     const comparison = makeComparison(
-        makeEvaluation(82, 74, 177_500_000),
-        makeEvaluation()
+        makeEvaluation(86, 30),
+        makeEvaluation(84, 70, 177_500_000)
     );
 
     assert.match(
@@ -666,7 +669,7 @@ test("both components can favor the user", () => {
 test("offsetting component differences are explained as a tie", () => {
     const comparison = makeComparison(
         makeEvaluation(80, 60),
-        makeEvaluation(83, 43)
+        makeEvaluation(81, 11)
     );
 
     assert.match(
@@ -687,7 +690,7 @@ test("recommendation can achieve higher quality while spending less", () => {
 
 test("user can achieve higher quality while spending less", () => {
     const comparison = makeComparison(
-        makeEvaluation(82, 74, 177_500_000),
+        makeEvaluation(86, 74, 177_500_000),
         makeEvaluation()
     );
 
@@ -791,7 +794,7 @@ test("higher recommendation efficiency is explained", () => {
 
 test("higher user efficiency is explained", () => {
     const comparison = makeComparison(
-        makeEvaluation(82, 74, 177_500_000),
+        makeEvaluation(86, 74, 177_500_000),
         makeEvaluation()
     );
 
@@ -865,7 +868,7 @@ test("unknown history is not presented as known zero shared starts", () => {
         makeEvaluation(84, 32, 195_000_000, {
             unknownHistoryLinks: 18
         }),
-        makeEvaluation(82, 74, 177_500_000)
+        makeEvaluation(86, 74, 177_500_000)
     );
 
     const message = explainChemistryCoverage(comparison);

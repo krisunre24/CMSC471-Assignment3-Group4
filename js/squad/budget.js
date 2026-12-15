@@ -106,6 +106,7 @@ export function createBudgetControl(
     const totals = root.append("dl")
         .attr("class", "budget-totals");
 
+    /** Add a labelled row to the totals list and return its value element. */
     const addTotal = label => {
         const group = totals.append("div");
 
@@ -121,6 +122,10 @@ export function createBudgetControl(
         .attr("class", "budget-message")
         .attr("aria-live", "polite");
 
+    /**
+     * Redraw the budget figures for a squad. Without an argument it reuses
+     * the last squad shown, so moving the slider still works.
+     */
     function update(players = currentPlayers) {
         currentPlayers = players;
 

@@ -19,6 +19,7 @@ import {
     localSearch
 } from "./optimizers.mjs";
 
+/** Read a generated JSON file from data/processed. */
 const read = path => JSON.parse(
     readFileSync(new URL(`../../data/processed/${path}`, import.meta.url))
 );
@@ -45,6 +46,10 @@ const rows = [];
 for (const formation of formations) {
     for (const millions of BUDGETS) {
         const budget = millions * 1e6;
+        /**
+         * Build a search problem for this formation and budget, optionally
+         * overriding the problem options.
+         */
         const make = options =>
             createProblem(players, formation, budget, index, options);
         const scored = make();
@@ -101,6 +106,7 @@ console.table(names.map(method => {
     const gaps = own.map(row =>
         best.get(`${row.formation}|${row.budget}`) - row.score);
     const times = own.map(row => row.milliseconds).sort((a, b) => a - b);
+    /** Arithmetic mean of a list of numbers. */
     const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
 
     return {

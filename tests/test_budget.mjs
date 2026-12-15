@@ -1,3 +1,9 @@
+/**
+ * Unit tests for the budget module.
+ *
+ * Run with: node --test tests/test_budget.mjs
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

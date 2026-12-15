@@ -1,3 +1,9 @@
+/**
+ * Unit tests for the squad builder logic.
+ *
+ * Run with: node --test tests/test_team_builder.mjs
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

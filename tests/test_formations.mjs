@@ -1,3 +1,9 @@
+/**
+ * Unit tests for formation notes and slot matching.
+ *
+ * Run with: node --test tests/test_formations.mjs
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

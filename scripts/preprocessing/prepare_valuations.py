@@ -394,6 +394,7 @@ def create_valuation_report(
     unflagged_eligible = eligible_count - flagged_eligible
 
     def percentage(numerator, denominator):
+        """Percentage rounded to two decimals, or 0.0 when the denominator is zero."""
         if denominator == 0:
             return 0.0
 
@@ -403,6 +404,7 @@ def create_valuation_report(
         )
 
     def summarize_numeric(series):
+        """Minimum, median, mean and maximum of a series; all None when it is empty."""
         # Empty datasets must still produce valid JSON.
         if series.empty:
             return {

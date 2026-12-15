@@ -23,10 +23,20 @@ export const FORMATION_NOTES = {
         + "line of four, leaving one striker up front."
 };
 
+// Extra cost, in the same units as the squared pitch distance, for moving a
+// player between defense, midfield and attack. It is multiplied by the
+// squared number of lines crossed, so a striker becoming a defender costs
+// four times as much as becoming a midfielder.
 const LINE_PENALTY = 3000;
+// Extra cost for sending a player to a slot with a different ID when their
+// own slot ID still exists in the new formation, so players stay put where
+// they can.
 const RENAME_PENALTY = 2000;
 
-/** 0 for defense, 1 for midfield and 2 for attack. */
+/**
+ * 0 for defense, 1 for midfield and 2 for attack, from the slot's depth on
+ * the pitch (y is 0 at its own goal and 100 at the opponent's).
+ */
 function getLine({ y }) {
     if (y < 35) {
         return 0;

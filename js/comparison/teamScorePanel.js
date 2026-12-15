@@ -83,6 +83,10 @@ export function createTeamScorePanel(container) {
         ["chemistry", "chemistry-value", "chemistry-bar"]
     ];
 
+    /**
+     * Redraw the panel from an evaluateSquad() result, including its status
+     * message, rating bars and chemistry coverage.
+     */
     function render(result) {
         const state = getScoreStatus(result);
 

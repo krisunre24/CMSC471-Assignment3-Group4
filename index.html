@@ -23,17 +23,128 @@
 </head>
 
 <body>
+    <!-- Notice that must be acknowledged before the site is used. -->
+    <dialog id="data-notice" class="data-notice"
+            aria-labelledby="data-notice-title"
+            aria-describedby="data-notice-summary">
+        <p class="eyebrow">Before you begin</p>
+
+        <h2 id="data-notice-title">About the data behind this site</h2>
+
+        <div id="data-notice-summary">
+            <ul>
+                <li>
+                    Everything here is built from two public Kaggle
+                    datasets: FC26 player ratings, and Transfermarkt market
+                    values, transfers and lineups, as of
+                    September 19, 2025.
+                </li>
+                <li>
+                    The site covers 9,086 players who could be matched
+                    across both datasets and had a recent market valuation.
+                    Uncertain matches were left out.
+                </li>
+                <li>
+                    Some numbers are calculated, not recorded: predicted
+                    valuations come from an XGBoost model, chemistry from
+                    shared starts, club, league and nationality, and team
+                    scores from ratings and chemistry. They are simplified
+                    estimates, not facts about real players.
+                </li>
+                <li>
+                    FC26 ratings are game-derived, and listed market values
+                    are estimates, not guaranteed transfer prices.
+                </li>
+            </ul>
+        </div>
+
+        <label class="data-notice-remember">
+            <input type="checkbox" data-remember>
+            Don't show this message again
+        </label>
+
+        <div class="data-notice-actions">
+            <button type="button" class="primary-button"
+                    data-acknowledge>
+                I understand
+            </button>
+
+            <a class="data-notice-link" href="#about-data"
+               data-acknowledge data-open="dataset-details">
+                Acknowledge and read the full data description
+            </a>
+        </div>
+    </dialog>
+
     <header class="site-header">
         <div class="page-container header-content">
             <a class="site-brand" href="#introduction">
                 Building the Best XI
             </a>
 
-            <span class="course-label">
-                CMSC471 | Group 4
-            </span>
+            <div class="header-meta">
+                <a class="header-link" href="#about-data">
+                    About the data
+                </a>
+
+                <span class="course-label">
+                    CMSC471 | Group 4
+                </span>
+            </div>
         </div>
     </header>
+
+    <!-- Shows which part of the page the visitor is reading. -->
+    <nav class="site-sidebar" aria-label="Page sections">
+        <p class="sidebar-title">Sections</p>
+
+        <ol class="sidebar-list">
+            <li>
+                <a href="#introduction" data-section>Introduction</a>
+            </li>
+
+            <li>
+                <a href="#about-data" data-section>About the data</a>
+            </li>
+
+            <li>
+                <a href="#scouting" data-section>
+                    <span class="sidebar-step">1</span>
+                    Explore players
+                </a>
+
+                <ol class="sidebar-sublist">
+                    <li><a href="#player-filters">Filters</a></li>
+                    <li><a href="#player-rating-chart">Rating vs. value</a></li>
+                    <li><a href="#player-results">Player results</a></li>
+                    <li><a href="#player-profile">Player profile</a></li>
+                    <li><a href="#player-radar">Compare players</a></li>
+                    <li><a href="#player-valuation">ML valuation</a></li>
+                </ol>
+            </li>
+
+            <li>
+                <a href="#squad-builder" data-section>
+                    <span class="sidebar-step">2</span>
+                    Build your XI
+                </a>
+            </li>
+
+            <li>
+                <a href="#recommended-xi" data-section>
+                    <span class="sidebar-step">3</span>
+                    Recommended XI
+                </a>
+            </li>
+
+            <li>
+                <a href="#team-comparison" data-section>
+                    <span class="sidebar-step">4</span>
+                    Compare teams
+                </a>
+            </li>
+        </ol>
+    </nav>
 
     <main class="page-container">
 
@@ -63,6 +174,176 @@
             <a class="primary-button" href="#scouting">
                 Start exploring
             </a>
+        </section>
+
+        <!-- Explain the visualization problem, data sources, processing and schema. -->
+        <section id="about-data" class="chapter about-data"
+                 aria-labelledby="about-data-heading">
+            <div class="chapter-heading">
+                <p class="eyebrow">About the project</p>
+
+                <h2 id="about-data-heading">The problem and the data</h2>
+            </div>
+
+            <div class="about-content">
+                <h3>Visualization Problem</h3>
+
+                <p>When building a soccer team, clubs have to make difficult decisions about which players to sign and how to spend their money. Signing the highest-rated players might seem like the obvious choice, but clubs also need to stay within their budget, find players who fit their formation, and consider how well those players work together. This raises an interesting question: how can clubs build the strongest possible team with the resources they have?</p>
+                <p>The goal of our visualization is to help users understand the reasoning behind these decisions by putting them in the position of building their own team. Users can explore player ratings and market values, compare players, choose a formation, and build a starting XI within a budget. They can then compare their team with a computer-recommended team to see how their decisions affect individual ability, chemistry, spending, and overall team quality. Through this experience, we want users to understand why spending more money or signing better individual players does not always lead to a stronger team.</p>
+
+                <details id="dataset-details" class="dataset-details">
+                    <summary>
+                        <h3>Dataset Description</h3>
+                        <span class="summary-hint">
+                            Sources, processing and schema
+                        </span>
+                    </summary>
+
+                    <div class="dataset-details-body">
+                    <h4>Data Sources</h4>
+                    <p>Our project combines two publicly available datasets obtained from Kaggle:</p>
+
+                    <ul class="data-sources">
+                        <li>
+                            <strong>FC26 FIFA 26 Player Data:</strong>
+                            Contains player attributes such as overall rating, potential, age, nationality, club, preferred positions, position-specific ratings, and technical and physical abilities.
+                            Source:
+                            <a href="https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data">https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data</a>
+                        </li>
+                        <li>
+                            <strong>Transfermarkt Player Scores:</strong>
+                            Contains historical player market valuations, transfer records, match appearances, lineups, club information, and competition data.
+                            Source:
+                            <a href="https://www.kaggle.com/datasets/davidcariboo/player-scores">https://www.kaggle.com/datasets/davidcariboo/player-scores</a>
+                        </li>
+                    </ul>
+
+                    <p>The FC26 dataset provides detailed player ability and positional information, while the Transfermarkt dataset provides financial and historical information. Combining these sources allows us to examine squad construction from both a sporting and financial perspective.</p>
+
+                    <h4>Data Transformations</h4>
+                    <p>Since the two datasets use different player identifiers, we first matched players using their names, dates of birth, and supporting information such as nationality, height, and club affiliation. We standardized player names, handled duplicate and missing records, and excluded uncertain matches from the final visualization dataset.</p>
+                    <p>We used September 19, 2025, as a common reference date to maintain consistency across the datasets. For each matched player, we selected the most recent valid market valuation available on or before this date and excluded valuations that were more than 180 days old. We also processed historical transfers and aggregated match appearances, minutes played, goals, assists, and other performance statistics.</p>
+                    <p>To estimate player familiarity, we used historical lineup records to identify players who had previously started matches together. This information was combined with shared club, league, and nationality information to construct a simplified team chemistry measure.</p>
+                    <p>We also trained Linear Regression, Random Forest, and XGBoost models to estimate player market valuations from their attributes. The final visualization uses XGBoost predictions to help users identify differences between estimated and listed market values. Listed market values, rather than predicted values, are used when calculating squad costs.</p>
+                    <p>Finally, we converted the processed data into JSON files so that the visualizations and interactive team-building tools could access the data directly in the browser.</p>
+
+                    <h4>Dataset Size and Schema</h4>
+                    <p>The original FC26 dataset contains 18,405 players, while the Transfermarkt player dataset contains 50,149 player records. After matching the datasets, we identified 12,941 corresponding players. Following valuation filtering and match-quality checks, the final visualization dataset contains 9,086 eligible players, including 8,056 outfield players and 1,030 goalkeepers.</p>
+                    <p>The processed data also contains 71,387 historical transfer records associated with the eligible players and 65,966 historical teammate relationships used by the chemistry system.</p>
+                    <p>The main data fields used in our visualization are summarized below, with Kylian Mbappé's record shown as an example.</p>
+
+                    <div class="data-table-wrapper" role="region"
+                         aria-labelledby="data-table-caption" tabindex="0">
+                        <table class="data-table">
+                            <caption id="data-table-caption">Main data fields, with Kylian Mbappé&#x27;s record as the example</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Attribute</th>
+                                    <th scope="col">Data Type</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Player ID</th>
+                                    <td>Integer</td>
+                                    <td>Unique identifier for each player</td>
+                                    <td>342229</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Player name</th>
+                                    <td>String</td>
+                                    <td>Player's name</td>
+                                    <td>Kylian Mbappé Lottin</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Age</th>
+                                    <td>Integer</td>
+                                    <td>Player's age</td>
+                                    <td>26</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Nationality</th>
+                                    <td>Categorical</td>
+                                    <td>Player's nationality</td>
+                                    <td>France</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Club and league</th>
+                                    <td>Categorical</td>
+                                    <td>Player's club and league</td>
+                                    <td>Real Madrid, La Liga</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Primary position</th>
+                                    <td>Categorical</td>
+                                    <td>Player's main playing position</td>
+                                    <td>ST (striker)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Overall rating</th>
+                                    <td>Numerical</td>
+                                    <td>General player ability rating</td>
+                                    <td>91</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Potential</th>
+                                    <td>Numerical</td>
+                                    <td>Estimated potential ability</td>
+                                    <td>94</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Position ratings</th>
+                                    <td>Object</td>
+                                    <td>Ability ratings for different playing positions</td>
+                                    <td>ST 90, LW 90, CAM 89, CM 81, CB 55 (27 positions in total)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Player attributes</th>
+                                    <td>Object</td>
+                                    <td>Technical, physical, or goalkeeping attributes</td>
+                                    <td>Pace 97, shooting 90, passing 81, dribbling 92, defending 37, physical 76</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Market valuation</th>
+                                    <td>Numerical</td>
+                                    <td>Listed market value in euros</td>
+                                    <td>€180,000,000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Predicted valuation</th>
+                                    <td>Numerical</td>
+                                    <td>Market value estimated by the XGBoost model</td>
+                                    <td>€89,432,800</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Valuation gap</th>
+                                    <td>Numerical</td>
+                                    <td>Difference between predicted and listed market values</td>
+                                    <td>−€90,567,200 (predicted is below listed)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Transfer history</th>
+                                    <td>Array</td>
+                                    <td>Historical transfers, dates, clubs, and available fees</td>
+                                    <td>8 records; most recent: 1 July 2024, PSG → Real Madrid, free transfer (€0 fee)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Shared stats</th>
+                                    <td>Integer</td>
+                                    <td>Number of historical matches started together by two players</td>
+                                    <td>44 (Mbappé and Federico Valverde)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>The processed data is organized into separate player, transfer history, chemistry, and formation files. This structure allows the application to access the information needed for each visualization without requiring a server-side database.</p>
+                    <p>All underlying player and historical records originate from the two real datasets. Predicted valuations, chemistry scores, and overall team scores are calculated analytical outputs rather than artificially generated source data.</p>
+                    </div>
+                </details>
+            </div>
         </section>
 
         <!-- Report loading failures instead of displaying an empty chart. -->
@@ -1119,7 +1400,7 @@
                                      data-score="ability-bar"
                                      class="team-score-fill ability-fill"></div>
                             </div>
-                            <p>85% of overall quality</p>
+                            <p>98% of overall quality</p>
                         </div>
 
                         <div class="team-score-metric">
@@ -1134,7 +1415,7 @@
                                      data-score="chemistry-bar"
                                      class="team-score-fill chemistry-fill"></div>
                             </div>
-                            <p>15% of overall quality</p>
+                            <p>2% of overall quality</p>
                         </div>
 
                         <div class="team-score-metric">
@@ -1168,7 +1449,7 @@
 
                     <p class="panel-description">
                         Overall quality combines average assigned-position
-                        ratings (85%) and neighboring-player chemistry (15%).
+                        ratings (98%) and neighboring-player chemistry (2%).
                         Budget efficiency measures quality relative to spending,
                         so cheaper teams may be more efficient without being
                         stronger overall.
@@ -1347,7 +1628,7 @@
                                         </div>
                                     </div>
 
-                                    <p>85% of overall quality</p>
+                                    <p>98% of overall quality</p>
                                 </div>
 
                                 <div class="team-score-metric">
@@ -1365,7 +1646,7 @@
                                         </div>
                                     </div>
 
-                                    <p>15% of overall quality</p>
+                                    <p>2% of overall quality</p>
                                 </div>
 
                                 <div class="team-score-metric">
@@ -1404,8 +1685,8 @@
                     <p>
                         The optimizer uses beam search followed by local
                         search to find a strong feasible starting XI.
-                        Overall team quality combines 85% position-adjusted
-                        ability and 15% team chemistry.
+                        Overall team quality combines 98% position-adjusted
+                        ability and 2% team chemistry.
                     </p>
 
                     <p>
@@ -1508,8 +1789,8 @@
                             </h3>
 
                             <p class="panel-description">
-                                Ability contributes 85% of overall quality,
-                                while chemistry contributes 15%.
+                                Ability contributes 98% of overall quality,
+                                while chemistry contributes 2%.
                             </p>
 
                             <div data-comparison="contributions"></div>

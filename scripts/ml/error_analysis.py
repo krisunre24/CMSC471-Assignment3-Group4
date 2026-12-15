@@ -68,6 +68,9 @@ def errors_by_position(holdout):
 
 
 def main():
+    """Print holdout errors by price band and position for an experiment (default
+    a2).
+    """
     experiment_id = sys.argv[1] if len(sys.argv) > 1 else "a2"
     holdout = load_holdout(experiment_id.lower())
 

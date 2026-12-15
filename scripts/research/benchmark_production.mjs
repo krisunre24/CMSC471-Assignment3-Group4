@@ -25,6 +25,8 @@ import {
 } from "../../js/squad/chemistry.js";
 
 import {
+    ABILITY_WEIGHT,
+    CHEMISTRY_WEIGHT,
     createProblem,
     beamThenLocalSearch,
     isFeasible
@@ -120,7 +122,7 @@ function validateRecommendation(
         0
     ) / formation.links.length;
 
-    const quality = 0.85 * ability + 0.15 * chemistry;
+    const quality = 0.98 * ability + 0.02 * chemistry;
     const efficiency = quality / (spent / (100 * MILLION));
     const utilization = 100 * spent / budget;
 
@@ -205,9 +207,11 @@ function benchmarkCase(formation, budget) {
 
     assert.equal(researchEvaluation.isFeasible, true);
 
+    // The research search score must equal the shared quality.
     assert.ok(
         Math.abs(
-            researchEvaluation.quality
+            ABILITY_WEIGHT * researchEvaluation.ability
+                + CHEMISTRY_WEIGHT * researchEvaluation.chemistry
                 - problem.score(researchTeam)
         ) < EPSILON
     );

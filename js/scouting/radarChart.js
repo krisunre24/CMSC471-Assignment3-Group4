@@ -889,6 +889,7 @@ export function createRadarRenderer(
     }
 
 
+    /** Remove the chart, its tooltip and its legend entries from the page. */
     function destroy() {
         svg.remove();
         tooltip.remove();

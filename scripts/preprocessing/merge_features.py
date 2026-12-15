@@ -399,6 +399,9 @@ def create_integration_report(
     flagged = merged.loc[merged["review_required"]]
 
     def coverage(subset):
+        """Count how many players in the subset have transfer, fee and performance
+        data.
+        """
         total = len(subset)
         with_history = int(subset["transfer_count"].gt(0).sum())
         with_known_fees = int(subset["known_fee_count"].gt(0).sum())

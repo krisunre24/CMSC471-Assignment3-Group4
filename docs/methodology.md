@@ -1374,7 +1374,7 @@ The interface reports evaluated links and unknown-history coverage.
 
 Overall team quality is calculated as:
 
-    Quality = 0.85 * Ability + 0.15 * Chemistry
+    Quality = 0.98 * Ability + 0.02 * Chemistry
 
 Ability and chemistry are measured on a 0-100 scale.
 
@@ -1483,7 +1483,7 @@ population, and scoring rules as the user's manually constructed squad.
 
 The optimizer maximizes overall team quality:
 
-Q = 0.85A + 0.15C
+Q = 0.98A + 0.02C
 
 where A is mean position-adjusted ability and C is mean chemistry
 across the formation's neighboring position links.
@@ -1824,7 +1824,7 @@ implementation in `js/comparison/teamScore.js`.
 
 Overall team quality is calculated as:
 
-Q = 0.85A + 0.15C
+Q = 0.98A + 0.02C
 
 where:
 
@@ -1873,11 +1873,11 @@ Delta A = A_recommended - A_user
 
 Delta C = C_recommended - C_user
 
-Ability contribution = 0.85 * Delta A
+Ability contribution = 0.98 * Delta A
 
-Chemistry contribution = 0.15 * Delta C
+Chemistry contribution = 0.02 * Delta C
 
-Delta Q = (0.85 * Delta A) + (0.15 * Delta C)
+Delta Q = (0.98 * Delta A) + (0.02 * Delta C)
 
 This decomposition explains how differences in individual
 ability and chemistry contribute to the final quality
@@ -2184,7 +2184,7 @@ the underlying data, scoring model and optimization method.
   independently validated measures of real-world ability.
 - Listed market valuations are estimates rather than
   guaranteed transfer prices.
-- The 85% ability and 15% chemistry weights are simplified
+- The 98% ability and 2% chemistry weights are simplified
   modeling assumptions.
 - Chemistry is a heuristic estimate of compatibility.
 - Historical teammate familiarity coverage is incomplete

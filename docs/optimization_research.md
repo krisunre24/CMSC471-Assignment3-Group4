@@ -9,16 +9,63 @@ in Node. Label its result a **recommended XI**, not the best possible XI.
 
 ## Problem
 
-Choose 11 distinct players, one per formation slot, to maximize
+Choose 11 distinct players, one per formation slot, to get the highest
 
-    team score = 0.85 x average position rating + 0.15 x average link chemistry
+    team score = 0.98 x average position rating + 0.02 x average link chemistry
+
 
 subject to total listed value within the budget, goalkeepers only in goal and
 outfield players only outfield. Leftover budget earns nothing. Chemistry is
 the website's own `scoreLink()`.
 
-The 85/15 weights are the proposal's fallback without formation suitability.
-They are a choice, not a validated measure of team quality.
+The team score weights started at the proposal's 85/15 fallback and are now
+98/2, so the score and the search are the same thing. They are a choice, not
+a validated measure of team quality. Ability is weighted heavily on purpose:
+squads can play well together without long shared history, so the score treats
+chemistry as a tiebreaker.
+
+## Update: ability first, realistic positions
+
+The first version of the search produced squads that looked unrealistic: a
+right back at striker, and ten players from one club. Two causes, two fixes.
+
+1. **Position fit.** EA rates every outfield player at every position, and
+   those ratings are generous away from home (Dumfries, a right back, is
+   rated 79 at striker). Players may now only fill roles that fit their
+   listed positions (`ROLE_POSITIONS` and `isSuitableForRole` in
+   `js/comparison/teamScore.js`). Neighbouring roles are allowed: a left
+   back or left midfielder can play left wing back, a central midfielder can
+   play defensive midfield, a left midfielder can play left wing. Players
+   without position data are not restricted. Building a squad by hand is
+   unchanged: the user may still play anyone out of position.
+2. **Chemistry weight.** Chemistry is on a 0-100 scale and varies far more
+   between squads than ratings do, so at 15% (the original weight) it
+   outweighed real quality differences and pulled whole squads from one club.
+   At 10%, 3-5-2 at EUR 1000M became an XI of 11 players from one club and
+   left EUR 544M unspent. The team score is now 98% ability and 2% chemistry
+   (`ABILITY_WEIGHT` and `CHEMISTRY_WEIGHT` in `js/comparison/teamScore.js`),
+   used by the squad builder, the comparison view and the search alike, so
+   the optimizer maximizes exactly the score shown. Chemistry only separates
+   squads of near-equal ability.
+
+   Across 18 cases (6 formations x 3 budgets), searching at 2% scored 84.05
+   on the 98/2 score against 82.63 for a 10% search, and a five times wider
+   beam found nothing better. Each search wins under its own score, so this
+   shows the optimizer is consistent with the score, not that 2% is the
+   correct weight.
+
+Effect on the 4-3-3 recommendation, average ability and the most players
+from one club:
+
+| Budget | Before | After |
+|---|---|---|
+| EUR 50M | 79.8, 6 from one club | 82.8, 5 |
+| EUR 200M | 82.2, 10 | 85.2, 4 |
+| EUR 1000M | 85.6, 10 | 87.8, 4 |
+
+Production and research methods still tie in all 30 benchmark cases. The
+benchmark numbers and exact-solver check below were measured with the earlier
+85/15 objective and unrestricted positions, and have not been rerun.
 
 ## Methods compared
 

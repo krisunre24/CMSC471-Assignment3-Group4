@@ -22,6 +22,7 @@ import {
 } from "./formations.js";
 import { createPitch, getRoleName } from "./pitch.js";
 
+// Most candidates listed in the picker at once.
 const RESULT_LIMIT = 20;
 
 const SORTS = {
@@ -176,6 +177,7 @@ export function createTeamBuilder(
     formations,
     chemistryData
 ) {
+    /** Look up an element inside the squad builder section. */
     const find = selector => root.querySelector(selector);
 
     const status = find("#pitch-status");
@@ -202,6 +204,7 @@ export function createTeamBuilder(
     let activeLinkKey = null;
 
     const familiarity = createFamiliarityIndex(chemistryData);
+    /** Score every chemistry link of the current squad. */
     const getChemistry = () => scoreSquad(formation, squad, familiarity);
 
     const scorePanel = createTeamScorePanel(find("#team-score-panel"));
@@ -219,6 +222,10 @@ export function createTeamBuilder(
         }
     });
 
+    /**
+     * Open the explanation for a chemistry link, or close it if it is already
+     * open.
+     */
     function selectLink(key) {
         // Choosing the open link again closes it.
         activeLinkKey = key === activeLinkKey ? null : key;
@@ -279,10 +286,18 @@ export function createTeamBuilder(
         }
     });
 
+    /**
+     * The formation slot currently selected on the pitch, or undefined if
+     * none.
+     */
     const getSelectedSlot = () => formation.slots.find(
         slot => slot.slot_id === selectedSlotId
     );
 
+    /**
+     * Redraw the player picker for the selected slot: current player, swap
+     * options and the list of candidates.
+     */
     function renderPicker() {
         const slot = getSelectedSlot();
 
@@ -432,6 +447,10 @@ export function createTeamBuilder(
             : null;
     }
 
+    /**
+     * Redraw everything that depends on the squad: pitch, chemistry, budget,
+     * picker and team score.
+     */
     function render() {
         const result = getChemistry();
 

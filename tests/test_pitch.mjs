@@ -1,3 +1,9 @@
+/**
+ * Unit tests for the pitch geometry and role names.
+ *
+ * Run with: node --test tests/test_pitch.mjs
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

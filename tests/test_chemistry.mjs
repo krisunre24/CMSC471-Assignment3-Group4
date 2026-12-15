@@ -1,3 +1,9 @@
+/**
+ * Unit tests for the chemistry scoring module.
+ *
+ * Run with: node --test tests/test_chemistry.mjs
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

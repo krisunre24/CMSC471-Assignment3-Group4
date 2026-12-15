@@ -155,6 +155,10 @@ export function createPlayerFilters(appState) {
     const cleanupFunctions = [];
 
 
+    /**
+     * Attach an event listener and remember how to remove it, so destroy()
+     * can clean up.
+     */
     function addListener(element, eventType, callback) {
         element.addEventListener(eventType, callback);
 
@@ -212,12 +216,14 @@ export function createPlayerFilters(appState) {
     }
 
 
+    /** Show a validation message in the filter error area. */
     function showError(message) {
         elements.error.textContent = message;
         elements.error.hidden = false;
     }
 
 
+    /** Hide the validation message. */
     function clearError() {
         elements.error.textContent = "";
         elements.error.hidden = true;
@@ -475,6 +481,7 @@ export function createPlayerFilters(appState) {
     }
 
 
+    /** Select a player, or deselect them if they are already selected. */
     function togglePlayerSelection(playerId) {
         const selectedId =
             appState.getState().selectedPlayerId;

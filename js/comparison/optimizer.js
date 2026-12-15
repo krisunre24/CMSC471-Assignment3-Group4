@@ -11,7 +11,7 @@ import {
     CHEMISTRY_WEIGHT,
     getPositionRating,
     isEligibleForRole,
-    calculateTeamQuality,
+    isSuitableForRole,
     evaluateSquad
 } from "./teamScore.js";
 
@@ -20,14 +20,22 @@ export const DEFAULT_FRONTIER_LIMIT = 8;
 
 const EPSILON = 1e-9;
 
+/**
+ * Listed market value in euros: the price each player costs against the
+ * budget.
+ */
 const cost = player => player.market_value_in_eur;
 
-/** Check whether a player has the data required for optimization. */
+/**
+ * Check whether a player has the data required for optimization and
+ * realistically fits the role (a right back is not a striker).
+ */
 export function isValidCandidate(player, role) {
     return Number.isSafeInteger(player?.player_id)
         && Number.isFinite(player.market_value_in_eur)
         && player.market_value_in_eur > 0
         && isEligibleForRole(player, role)
+        && isSuitableForRole(player, role)
         && getPositionRating(player, role) !== null;
 }
 
@@ -166,6 +174,10 @@ function createProblem(
 
     const chemistryCache = new Map();
 
+    /**
+     * Chemistry score of a pair. Cached under an order-independent key
+     * because the search scores the same pairs many times.
+     */
     function link(first, second) {
         const low = Math.min(first.player_id, second.player_id);
         const high = Math.max(first.player_id, second.player_id);
@@ -181,7 +193,7 @@ function createProblem(
         return chemistryCache.get(key);
     }
 
-    /** Use the shared quality formula during complete-team search. */
+    /** Score a complete team with the shared scoring weights. */
     function score(team) {
         const ability = team.reduce(
             (total, player, i) =>
@@ -194,7 +206,8 @@ function createProblem(
             0
         ) / links.length;
 
-        return calculateTeamQuality(ability, chemistry);
+        return ABILITY_WEIGHT * ability
+            + CHEMISTRY_WEIGHT * chemistry;
     }
 
     return {
@@ -376,7 +389,13 @@ function beamSearch(problem, width) {
 
                 const remaining = slots.length - i - 1;
 
-                // Temporary search heuristic, not a final score bonus.
+                // Rank partial squads by points so far plus a bonus for money
+                // kept for the empty slots, so a cheap early pick is not
+                // dropped just because it scores a little lower. The bonus
+                // grows with the share of slots still to fill, and is at its
+                // full size once the money left covers an even share of the
+                // budget for each of them. 12 is a tuning constant. It only
+                // orders the beam; it is never part of a squad's score.
                 const rank = points + (remaining > 0
                     ? 12 * remaining / slots.length
                         * Math.min(

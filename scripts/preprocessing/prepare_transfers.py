@@ -473,9 +473,11 @@ def create_transfer_report(
     known_fees = history["transfer_fee_eur"].dropna()
 
     def percentage(numerator, denominator):
+        """Percentage rounded to two decimals, or 0.0 when the denominator is zero."""
         return round(100 * numerator / denominator, 2) if denominator else 0.0
 
     def format_date(date):
+        """Format a date as YYYY-MM-DD, or None when it is missing."""
         return date.strftime("%Y-%m-%d") if pd.notna(date) else None
 
     return {

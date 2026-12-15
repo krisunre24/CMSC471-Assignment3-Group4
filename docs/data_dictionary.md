@@ -172,7 +172,7 @@ The initial frontend population excludes 626 eligible players whose identity mat
 
 The initial generated player and transfer datasets occupy approximately 34.76 MB of uncompressed JSON. Browser loading performance and data size should be evaluated before deployment. Transfer history should be loaded separately when needed.
 
-Historical performance and chemistry integration remain pending. Dataset redistribution permissions must be verified before publishing populated datasets to the public repository.
+Historical performance and chemistry are integrated; see the methodology document. The populated processed datasets are committed to the repository, and both original datasets are credited in the README and on the website. The raw Kaggle files are not committed because several exceed GitHub's 100 MB file limit.
 
 ### Validation
 

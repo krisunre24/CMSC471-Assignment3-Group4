@@ -13,6 +13,7 @@ import {
     EFFICIENCY_COST_UNIT,
     getPositionRating,
     isEligibleForRole,
+    isSuitableForRole,
     calculateTeamAbility,
     calculateTeamQuality,
     calculateBudgetEfficiency,
@@ -123,14 +124,14 @@ function assertClose(actual, expected) {
 // Scoring constants and mathematical calculations.
 
 test("scoring weights sum to one", () => {
-    assert.equal(ABILITY_WEIGHT, 0.85);
-    assert.equal(CHEMISTRY_WEIGHT, 0.15);
+    assert.equal(ABILITY_WEIGHT, 0.98);
+    assert.equal(CHEMISTRY_WEIGHT, 0.02);
     assert.equal(ABILITY_WEIGHT + CHEMISTRY_WEIGHT, 1);
     assert.equal(EFFICIENCY_COST_UNIT, 100_000_000);
 });
 
 test("quality combines ability and chemistry", () => {
-    assertClose(calculateTeamQuality(85, 60), 81.25);
+    assertClose(calculateTeamQuality(85, 60), 84.5);
 });
 
 test("quality supports minimum and maximum ratings", () => {
@@ -143,12 +144,12 @@ test("ability has greater influence than chemistry", () => {
 
     assertClose(
         calculateTeamQuality(80, 50) - baseline,
-        8.5
+        9.8
     );
 
     assertClose(
         calculateTeamQuality(70, 60) - baseline,
-        1.5
+        0.2
     );
 });
 
@@ -407,8 +408,8 @@ test("complete squad receives all scoring metrics", () => {
     assert.equal(result.openSlots, 0);
     assert.equal(result.ability, 80);
     assert.equal(result.chemistry, 50);
-    assertClose(result.quality, 75.5);
-    assertClose(result.efficiency, 75.5 / 1.1);
+    assertClose(result.quality, 79.4);
+    assertClose(result.efficiency, 79.4 / 1.1);
     assert.equal(result.spent, 110_000_000);
     assert.equal(result.remaining, 90_000_000);
     assertClose(result.utilization, 55);
@@ -441,7 +442,7 @@ test("over-budget squad retains scores but is not feasible", () => {
     assert.equal(result.isFeasible, false);
     assert.equal(result.remaining, -10_000_000);
     assertClose(result.utilization, 110);
-    assertClose(result.quality, 75.5);
+    assertClose(result.quality, 79.4);
     assert.ok(result.efficiency > 0);
 });
 
@@ -551,7 +552,7 @@ test("zero chemistry is a valid score", () => {
     );
 
     assert.equal(result.chemistry, 0);
-    assertClose(result.quality, 68);
+    assertClose(result.quality, 78.4);
     assert.equal(result.isFeasible, true);
 });
 
@@ -842,5 +843,49 @@ test("repeated evaluation produces identical results", () => {
     assert.deepEqual(
         evaluateSquad(formation, squad, BUDGET, index),
         evaluateSquad(formation, squad, BUDGET, index)
+    );
+});
+
+// Realistic position fit used by the recommended XI.
+
+test("a right back does not suit striker or the left side", () => {
+    const rightBack = { positions: ["RB"] };
+
+    assert.equal(isSuitableForRole(rightBack, "RB"), true);
+    assert.equal(isSuitableForRole(rightBack, "RWB"), true);
+    assert.equal(isSuitableForRole(rightBack, "ST"), false);
+    assert.equal(isSuitableForRole(rightBack, "LB"), false);
+    assert.equal(isSuitableForRole(rightBack, "CAM"), false);
+});
+
+test("neighbouring positions are allowed", () => {
+    assert.equal(isSuitableForRole({ positions: ["CM"] }, "CDM"), true);
+    assert.equal(isSuitableForRole({ positions: ["CDM"] }, "CM"), true);
+    assert.equal(isSuitableForRole({ positions: ["LM"] }, "LW"), true);
+    assert.equal(isSuitableForRole({ positions: ["LB"] }, "LWB"), true);
+    assert.equal(isSuitableForRole({ positions: ["LW"] }, "ST"), false);
+});
+
+test("any listed position can qualify a player", () => {
+    const winger = { positions: ["LW", "ST"] };
+
+    assert.equal(isSuitableForRole(winger, "ST"), true);
+    assert.equal(isSuitableForRole(winger, "RW"), false);
+});
+
+test("players without position data are not restricted", () => {
+    assert.equal(isSuitableForRole({}, "ST"), true);
+    assert.equal(isSuitableForRole({ positions: [] }, "ST"), true);
+});
+
+test("a role outside the table must match exactly", () => {
+    assert.equal(isSuitableForRole({ positions: ["SW"] }, "SW"), true);
+    assert.equal(isSuitableForRole({ positions: ["CB"] }, "SW"), false);
+});
+
+test("manual squads may still use players out of position", () => {
+    assert.equal(
+        isEligibleForRole({ is_goalkeeper: false, positions: ["RB"] }, "ST"),
+        true
     );
 });

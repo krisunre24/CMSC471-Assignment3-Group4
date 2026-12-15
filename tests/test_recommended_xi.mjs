@@ -16,6 +16,8 @@ import {
 } from "../js/comparison/optimizer.js";
 
 import {
+    ABILITY_WEIGHT,
+    CHEMISTRY_WEIGHT,
     evaluateSquad,
     getPositionRating
 } from "../js/comparison/teamScore.js";
@@ -636,7 +638,7 @@ test("matches independently calculated ability and chemistry", () => {
         0
     ) / formation.links.length;
 
-    const quality = 0.85 * ability + 0.15 * chemistry;
+    const quality = 0.98 * ability + 0.02 * chemistry;
 
     assert.ok(
         Math.abs(result.evaluation.ability - ability) < EPSILON
@@ -781,4 +783,64 @@ test("remains feasible across several affordable budgets", () => {
             amount
         );
     }
+});
+
+// Realistic positions and ability-first selection.
+
+test("the search maximizes the shared ability-first score", () => {
+    assert.ok(ABILITY_WEIGHT >= 0.95);
+    assert.equal(ABILITY_WEIGHT + CHEMISTRY_WEIGHT, 1);
+});
+
+test("rejects a candidate whose positions do not fit the role", () => {
+    const rightBack = makePlayer(50, false, MILLION, 95, {
+        positions: ["RB"]
+    });
+
+    assert.equal(isValidCandidate(rightBack, "ST"), false);
+    assert.equal(isValidCandidate(rightBack, "RB"), true);
+});
+
+test("never plays a right back at striker despite a high rating", () => {
+    const players = [
+        ...makeMinimumPool(),
+        makePlayer(50, false, MILLION, 95, { positions: ["RB"] })
+    ];
+    const result = recommend(players);
+
+    assertFeasible(result, players, 20 * MILLION);
+
+    for (const slot of formation.slots) {
+        const player = result.squad.get(slot.slot_id);
+
+        if (player.player_id === 50) {
+            assert.equal(slot.role, "RB");
+        }
+    }
+});
+
+test("prefers a cheaper natural striker over an out-of-position star", () => {
+    const players = [
+        ...makeMinimumPool(),
+        makePlayer(50, false, MILLION, 95, { positions: ["RB"] }),
+        makePlayer(51, false, MILLION, 80, { positions: ["ST"] })
+    ];
+    const result = recommend(players);
+    const striker = formation.slots.find(slot => slot.role === "ST");
+
+    assert.equal(result.squad.get(striker.slot_id).player_id, 51);
+});
+
+test("takes a clearly stronger player over better chemistry", () => {
+    const players = [
+        ...makeMinimumPool(),
+        makePlayer(60, false, MILLION, 80, {
+            club_team_id: 2,
+            league_id: 2,
+            nationality_id: 2
+        })
+    ];
+    const result = recommend(players);
+
+    assert.ok(squadIds(result).includes(60));
 });

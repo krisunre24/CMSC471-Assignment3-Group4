@@ -4,16 +4,30 @@
  * Research code: it reuses the website's chemistry scoring so results match
  * what the squad builder would show.
  *
- * Team score = 85% average slot rating + 15% average link chemistry.
+ * Team score = 98% average slot rating + 2% average link chemistry, the same
+ * weights as the website. Chemistry only separates squads of near-equal
+ * ability.
+ *
+ * Players only fill roles that fit their listed positions (a right back is
+ * never a striker), using the same rule as the website optimizer.
  */
 
 import { scoreLink } from "../../js/squad/chemistry.js";
+import { isSuitableForRole } from "../../js/comparison/teamScore.js";
 
-export const ABILITY_WEIGHT = 0.85;
-export const CHEMISTRY_WEIGHT = 0.15;
+export const ABILITY_WEIGHT = 0.98;
+export const CHEMISTRY_WEIGHT = 0.02;
 
+/** Position-adjusted rating of a player in the given role. */
 const rating = (player, role) => player.position_ratings[role].base;
+/** Listed market value in euros. */
 const cost = player => player.market_value_in_eur;
+/**
+ * Whether a player can fill a role: goalkeepers only in goal, and outfield
+ * players only where their listed positions fit.
+ */
+const fits = (player, role) =>
+    player.is_goalkeeper === (role === "GK") && isSuitableForRole(player, role);
 
 /**
  * Keep players that fewer than `limit` others beat on both rating and cost.
@@ -56,7 +70,7 @@ export function createProblem(players, formation, budget, index, options = {}) {
     const general = slots.map(slot => {
         if (!byRole.has(slot.role)) {
             const eligible = players.filter(player =>
-                player.is_goalkeeper === (slot.role === "GK"));
+                fits(player, slot.role));
 
             byRole.set(slot.role, frontier(eligible, slot.role, limit));
         }
@@ -77,6 +91,10 @@ export function createProblem(players, formation, budget, index, options = {}) {
     }
 
     const cache = new Map();
+    /**
+     * Chemistry score of a pair, cached under an order-independent numeric
+     * key.
+     */
     const link = (first, second) => {
         const key = first.player_id < second.player_id
             ? first.player_id * 1e7 + second.player_id
@@ -91,6 +109,10 @@ export function createProblem(players, formation, budget, index, options = {}) {
         return value;
     };
 
+    /**
+     * Team score: weighted average slot rating plus weighted average link
+     * chemistry.
+     */
     const score = team => {
         let ability = 0;
         let chemistry = 0;
@@ -113,14 +135,18 @@ export function createProblem(players, formation, budget, index, options = {}) {
     };
 }
 
+/** Total listed value of a team. */
 const spend = team => team.reduce((total, player) => total + cost(player), 0);
 
+/**
+ * Whether a team is a valid answer: one fitting player per slot, no
+ * duplicates, and within budget.
+ */
 export function isFeasible(problem, team) {
     return team.length === problem.slots.length
         && spend(team) <= problem.budget
         && new Set(team.map(player => player.player_id)).size === team.length
-        && team.every((player, i) =>
-            player.is_goalkeeper === (problem.slots[i].role === "GK"));
+        && team.every((player, i) => fits(player, problem.slots[i].role));
 }
 
 /**
@@ -129,11 +155,11 @@ export function isFeasible(problem, team) {
  */
 function candidates(problem, team, i) {
     const pool = new Set(problem.general[i]);
-    const goalkeeper = problem.slots[i].role === "GK";
+    const { role } = problem.slots[i];
 
     for (const j of problem.neighbours[i]) {
         for (const player of problem.clubs.get(team[j]?.club_team_id) ?? []) {
-            if (player.is_goalkeeper === goalkeeper) {
+            if (fits(player, role)) {
                 pool.add(player);
             }
         }
@@ -184,6 +210,10 @@ export function localSearch(problem, start, { pairs = true } = {}) {
     let best = problem.score(team);
     let money = problem.budget - spend(team);
 
+    /**
+     * Find the best single replacement that improves the score within the
+     * remaining money, or null if none does.
+     */
     const singles = () => {
         let move = null;
 
@@ -210,6 +240,10 @@ export function localSearch(problem, start, { pairs = true } = {}) {
         return move;
     };
 
+    /**
+     * Find an improving swap of two slots at once, using only the most
+     * promising candidates for each, or null if none exists.
+     */
     const doubles = () => {
         const short = team.map((current, i) => {
             const role = problem.slots[i].role;
@@ -282,7 +316,7 @@ function clubStart(problem, squad, fallback) {
         const { role } = problem.slots[i];
         const money = problem.budget - spend(team) + cost(team[i]);
         const options = squad.filter(player =>
-            player.is_goalkeeper === (role === "GK")
+            fits(player, role)
             && !used.has(player.player_id)
             && cost(player) <= money);
 
@@ -336,6 +370,11 @@ function random(seed) {
     };
 }
 
+/**
+ * Simulated annealing from the greedy squad. Random single-slot replacements
+ * are accepted if they help, or with a probability that shrinks as the
+ * temperature cools.
+ */
 export function annealing(problem, { steps = 300000, seed = 42 } = {}) {
     const next = random(seed);
     const team = greedy(problem);
@@ -356,7 +395,7 @@ export function annealing(problem, { steps = 300000, seed = 42 } = {}) {
         const player = pool[Math.floor(next() * pool.length)];
         const current = team[i];
 
-        if (player.is_goalkeeper !== (problem.slots[i].role === "GK")
+        if (!fits(player, problem.slots[i].role)
             || cost(player) - cost(current) > money
             || team.includes(player)) {
             continue;
@@ -414,7 +453,13 @@ export function beamSearch(problem, { width = 300 } = {}) {
                         * problem.link(partial.team[Math.min(a, b)], player);
                 }
 
-                // Prefer squads that keep money for the remaining slots.
+                // Rank partial squads by points so far plus a bonus for money
+                // kept for the empty slots, so a cheap early pick is not
+                // dropped just because it scores a little lower. The bonus
+                // grows with the share of slots still to fill, and is at its
+                // full size once the money left covers an even share of the
+                // budget for each of them. 12 is a tuning constant. It only
+                // orders the beam; it is never part of a squad's score.
                 const rank = points + (i < slots.length - 1
                     ? 12 * (slots.length - i - 1) / slots.length
                         * Math.min(1, money / budget

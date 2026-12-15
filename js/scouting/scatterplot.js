@@ -219,6 +219,10 @@ export function createScatterplot(container, legendContainer, appState) {
             .style("top", `${top}px`);
     }
 
+    /**
+     * Fill the tooltip with the hovered player's details and show it next to
+     * the pointer.
+     */
     function showTooltip(event, player) {
         tooltip.selectAll("*").remove();
 
@@ -252,6 +256,7 @@ export function createScatterplot(container, legendContainer, appState) {
         positionTooltip(event);
     }
 
+    /** Hide the tooltip. */
     function hideTooltip() {
         tooltip.attr("hidden", true);
     }

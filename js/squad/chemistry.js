@@ -13,6 +13,7 @@ export const CHEMISTRY_WEIGHTS = {
     nationality: 10
 };
 
+/** Order-independent key for a pair of player IDs. */
 const pairKey = (first, second) =>
     first < second ? `${first}-${second}` : `${second}-${first}`;
 
@@ -53,6 +54,10 @@ export function scoreLink(first, second, index) {
         first.player_id,
         second.player_id
     );
+    /**
+     * Whether both players have the same known value for a field. An unknown
+     * value never matches, so missing data adds no chemistry.
+     */
     const same = field =>
         first[field] !== null
         && first[field] !== undefined
@@ -147,6 +152,11 @@ export function createChemistryPanel(container, { index, onLinkSelect }) {
     const message = root.select("#chemistry-message");
     const list = root.select("#chemistry-links");
 
+    /**
+     * Redraw the team score and link list. A selected position narrows the
+     * list to its own links; activeKey marks the link whose explanation is
+     * open.
+     */
     function render(result, selectedSlotId, activeKey) {
         score.text(
             result.teamScore === null ? "–" : Math.round(result.teamScore)

@@ -250,6 +250,10 @@ export function createAppState(players, metadata) {
     }
 
 
+    /**
+     * Call every subscriber with a snapshot of the state and the kind of
+     * change.
+     */
     function notifySubscribers(changeType) {
         const currentState = getState();
 
@@ -259,6 +263,10 @@ export function createAppState(players, metadata) {
     }
 
 
+    /**
+     * Select a player by ID, or pass null to clear. Unknown IDs throw, and
+     * selecting the current player does nothing.
+     */
     function selectPlayer(playerId) {
         if (playerId !== null && !playerById.has(playerId)) {
             throw new Error(`Unknown player ID: ${playerId}`);
@@ -274,6 +282,10 @@ export function createAppState(players, metadata) {
     }
 
 
+    /**
+     * Choose the second player to compare against, or pass null to
+     * clear. Unknown IDs throw.
+     */
     function selectComparisonPlayer(playerId) {
         if (playerId !== null && !playerById.has(playerId)) {
             throw new Error(`Unknown comparison player ID: ${playerId}`);
@@ -348,6 +360,10 @@ export function createAppState(players, metadata) {
     }
 
 
+    /**
+     * Merge filter changes, validate them and notify subscribers only if a
+     * value actually changed.
+     */
     function updateFilters(updates) {
         const nextFilters = { ...filters, ...updates };
 
@@ -378,6 +394,7 @@ export function createAppState(players, metadata) {
     }
 
 
+    /** Restore every filter to its default value. */
     function resetFilters() {
         updateFilters({ ...DEFAULT_FILTERS });
     }

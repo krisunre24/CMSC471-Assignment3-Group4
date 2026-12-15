@@ -6,6 +6,14 @@
  */
 
 import {
+    initializeDataNotice
+} from "./dataNotice.js";
+
+import {
+    initializeSectionNav
+} from "./sectionNav.js";
+
+import {
     createAppState,
     formatCurrency
 } from "./state.js";
@@ -349,5 +357,11 @@ async function initializeApp() {
             "is being served through a local HTTP server.";
     }
 }
+
+// Show the data notice first, even if the datasets fail to load below.
+initializeDataNotice(document.querySelector("#data-notice"));
+
+// Highlight the section being read in the sidebar.
+initializeSectionNav(document.querySelector(".site-sidebar"));
 
 initializeApp();

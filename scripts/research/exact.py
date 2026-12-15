@@ -6,6 +6,10 @@ players plus everyone any method selected, and their most used clubs), so
 "optimal" means optimal within that pool.
 
 Usage: python -m scripts.research.exact   (after benchmark.mjs)
+
+Reads the benchmark's results, so rerun benchmark.mjs first. Pools are built
+without the position-fit rule used by the website optimizer, so compare its
+output with benchmark.mjs results produced under the same setup.
 """
 
 import json
@@ -22,10 +26,16 @@ PROCESSED = ROOT / "data/processed"
 BENCHMARK = ROOT / "data/intermediate/optimization_benchmark.json"
 
 FORMATION_IDS = ["4-3-3", "4-4-2", "3-5-2"]
-TIME_LIMIT = 120
+TIME_LIMIT = 120  # seconds the solver may spend per case
+
+# Team score weights; keep these equal to ABILITY_WEIGHT and
+# CHEMISTRY_WEIGHT in js/comparison/teamScore.js.
+ABILITY_WEIGHT = 0.98
+CHEMISTRY_WEIGHT = 0.02
 
 
 def load(name):
+    """Read a generated JSON file from data/processed."""
     return json.loads((PROCESSED / name).read_text(encoding="utf-8"))
 
 
@@ -36,6 +46,9 @@ def make_link_score(chemistry):
     full = chemistry["full_familiarity_starts"]
 
     def score(first, second):
+        """Chemistry score of a pair of players, with the same weights as the
+        website.
+        """
         a, b = sorted((first["player_id"], second["player_id"]))
         starts = shared.get((a, b), 0) if a in covered and b in covered else 0
         total = 50 * min(starts / full, 1)
@@ -83,12 +96,15 @@ def solve(formation, budget, pools, link_score):
     for slot, pool in zip(slots, pools):
         for player in pool:
             rating = player["position_ratings"][slot["role"]]["base"]
-            gain.append(0.85 * rating / len(slots))
+            gain.append(ABILITY_WEIGHT * rating / len(slots))
 
     rows, columns, values, upper = [], [], [], []
     row = 0
 
     def add(entries, limit):
+        """Append one constraint row (sum of coefficient x variable <= limit) to the
+        sparse matrix.
+        """
         nonlocal row
 
         for column, value in entries:
@@ -110,7 +126,7 @@ def solve(formation, budget, pools, link_score):
             points = link_score(first, second)
 
             if points and first["player_id"] != second["player_id"]:
-                gain.append(0.15 * points / len(links))
+                gain.append(CHEMISTRY_WEIGHT * points / len(links))
                 by_first.setdefault(i, []).append(variable)
                 by_second.setdefault(j, []).append(variable)
                 variable += 1
@@ -157,6 +173,9 @@ def solve(formation, budget, pools, link_score):
 
 
 def main():
+    """Solve each benchmark case exactly within its reduced pool and report how far
+    each method falls short.
+    """
     players = load("players.json")
     by_id = {p["player_id"]: p for p in players}
     formations = {f["id"]: f for f in load("formations.json")["formations"]}
