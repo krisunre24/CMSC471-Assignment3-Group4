@@ -66,18 +66,21 @@ export function getScoreStatus(result) {
     };
 }
 
-/** Connect evaluation results to the scoring panel. */
+/**
+ * Connect evaluation results to a reusable scoring panel.
+ * Data attributes allow multiple independent panels on the same page.
+ */
 export function createTeamScorePanel(container) {
     const root = d3.select(container);
 
-    const status = root.select("#team-score-status");
-    const completion = root.select("#team-score-completion");
-    const spending = root.select("#team-score-spending");
+    const status = root.select('[data-score="status"]');
+    const completion = root.select('[data-score="completion"]');
+    const spending = root.select('[data-score="spending"]');
 
     const metrics = [
-        ["quality", "#team-quality-value", "#team-quality-bar"],
-        ["ability", "#team-ability-value", "#team-ability-bar"],
-        ["chemistry", "#team-chemistry-value", "#team-chemistry-bar"]
+        ["quality", "quality-value", "quality-bar"],
+        ["ability", "ability-value", "ability-bar"],
+        ["chemistry", "chemistry-value", "chemistry-bar"]
     ];
 
     function render(result) {
@@ -92,18 +95,19 @@ export function createTeamScorePanel(container) {
             .classed("is-success", state.type === "success");
 
         // All three rating bars share the same fixed 0-100 scale.
-        for (const [key, valueSelector, barSelector] of metrics) {
-            root.select(valueSelector).text(formatScore(result[key]));
+        for (const [key, valueField, barField] of metrics) {
+            root.select(`[data-score="${valueField}"]`)
+                .text(formatScore(result[key]));
 
-            root.select(barSelector)
+            root.select(`[data-score="${barField}"]`)
                 .style("width", `${getScoreWidth(result[key])}%`);
         }
 
         // Efficiency is a ratio, not a percentage or bounded rating.
-        root.select("#team-efficiency-value")
+        root.select('[data-score="efficiency-value"]')
             .text(formatScore(result.efficiency));
 
-        root.select("#team-utilization-value")
+        root.select('[data-score="utilization-value"]')
             .text(Number.isFinite(result.utilization)
                 ? `${formatScore(result.utilization)}%`
                 : "–");
@@ -113,7 +117,7 @@ export function createTeamScorePanel(container) {
             + formatCurrency(result.budget)
         );
 
-        root.select("#team-score-coverage")
+        root.select('[data-score="coverage"]')
             .text(
                 `${result.filledLinks} of ${result.possibleLinks} `
                 + "chemistry links evaluated. "

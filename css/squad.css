@@ -657,3 +657,141 @@
         transition: none;
     }
 }
+
+/* Read-only recommendation pitch. */
+
+.pitch-svg.is-read-only .pitch-slot,
+.pitch-svg.is-read-only .pitch-slot.is-filled,
+.pitch-svg.is-read-only .pitch-link.is-scored .link-hit {
+    cursor: default;
+}
+
+.pitch-svg.is-read-only .pitch-slot:hover circle {
+    fill: var(--color-surface);
+}
+
+/* Computer-recommended starting XI. */
+
+.recommendation-controls {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.recommendation-controls h3,
+.recommendation-lineup h3 {
+    margin-bottom: 6px;
+}
+
+.recommendation-context {
+    margin: 16px 0 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.recommendation-generate {
+    padding: 12px 20px;
+    background: var(--color-accent);
+    color: var(--color-background);
+    border: 1px solid var(--color-accent);
+    font-weight: 700;
+}
+
+.recommendation-generate:not(:disabled):hover {
+    filter: brightness(1.08);
+}
+
+.recommendation-generate:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.recommendation-status {
+    min-height: 24px;
+    margin: 12px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.recommendation-status.is-success {
+    color: var(--color-accent);
+}
+
+.recommendation-status.is-error {
+    color: var(--color-error);
+}
+
+/* Reuse the existing pitch and scoring visualizations. */
+
+.recommendation-results {
+    margin-top: 24px;
+}
+
+.recommendation-results[hidden] {
+    display: none;
+}
+
+.recommendation-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 520px)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.recommendation-lineup,
+.recommendation-score {
+    min-width: 0;
+}
+
+.recommendation-score {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.recommendation-note {
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.recommendation-note h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.recommendation-note p {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Stack the lineup and scores on smaller screens. */
+
+@media (max-width: 900px) {
+    .recommendation-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .recommendation-generate {
+        width: 100%;
+    }
+
+    .recommendation-layout {
+        gap: 20px;
+    }
+
+    .recommendation-note {
+        padding: 12px;
+    }
+
+    .recommendation-context {
+        overflow-wrap: anywhere;
+    }
+}

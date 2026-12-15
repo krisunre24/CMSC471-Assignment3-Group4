@@ -96,3 +96,134 @@ node --test tests/test_optimizers.mjs
 ```
 
 Both need the generated `players.json` and `chemistry.json`.
+
+
+## Production Implementation and Validation
+
+The recommended beam-search and local-search approach was
+implemented in `js/comparison/optimizer.js`.
+
+The production implementation adds input validation, deterministic
+candidate ordering, explicit failure reporting, minimum-cost
+bounds, bounded local search, and final feasibility validation
+through the shared squad evaluation function.
+
+The default production configuration uses a beam width of 300,
+a frontier limit of 8, and a maximum of 100 local-search
+iterations.
+
+### Production Benchmark Design
+
+The production implementation was compared with the original
+research implementation using the same eligible player population,
+formations, budgets, chemistry data, and optimization objective.
+
+The benchmark includes 9,086 eligible players and the following
+six formations:
+
+- 4-3-3
+- 4-4-2
+- 4-2-3-1
+- 3-5-2
+- 3-4-3
+- 4-1-4-1
+
+Each formation was evaluated at budgets of EUR 25M, 100M, 200M,
+500M, and 1B, producing 30 benchmark scenarios.
+
+### Production Team Quality Results
+
+All values represent overall team quality on the shared
+0-100 scale.
+
+| Formation | EUR 25M | EUR 100M | EUR 200M | EUR 500M | EUR 1B |
+|---|---:|---:|---:|---:|---:|
+| 4-3-3 | 75.518 | 78.664 | 80.875 | 84.847 | 85.833 |
+| 4-4-2 | 75.355 | 78.182 | 80.365 | 84.955 | 85.342 |
+| 4-2-3-1 | 74.807 | 78.230 | 80.978 | 84.732 | 85.239 |
+| 3-5-2 | 76.063 | 78.844 | 80.924 | 85.411 | 85.411 |
+| 3-4-3 | 75.505 | 78.359 | 80.791 | 85.095 | 85.069 |
+| 4-1-4-1 | 75.363 | 78.120 | 80.439 | 84.862 | 85.595 |
+
+### Research and Production Comparison
+
+| Metric | Research implementation | Production implementation |
+|---|---:|---:|
+| Feasible recommendations | 30/30 | 30/30 |
+| Mean team quality | 80.9923 | 80.9923 |
+| Median runtime | 368.2 ms | 657.4 ms |
+| Mean runtime | 370.5 ms | 668.2 ms |
+| Maximum runtime | 458.3 ms | 841.3 ms |
+
+The production implementation matched the research implementation's
+team quality in all 30 scenarios. The observed mean and maximum
+quality differences were zero.
+
+The production implementation had approximately 1.79 times the
+median runtime of the research implementation.
+
+Both timing measurements include problem construction. Production
+timing additionally includes its internal final evaluation,
+whereas independent external validation is excluded from the
+research timing.
+
+The measurements are therefore useful as an implementation-level
+comparison but are not perfectly symmetric algorithm-only timings.
+The individual sources of runtime overhead were not separately
+profiled.
+
+### Additional Validation
+
+Independent benchmark checks verified:
+
+- Eleven distinct eligible players in every successful result.
+- Correct goalkeeper and outfield eligibility.
+- Valid assigned-position ratings.
+- Spending within the selected budget.
+- Agreement with independently calculated ability, chemistry,
+  quality, efficiency, and utilization.
+- Agreement with the shared squad evaluation function.
+- Rejection of budgets below the calculated lower bound.
+- Feasibility at the EUR 230,000 minimum-cost bound for all six
+  formations in the evaluated dataset.
+- Feasibility at the supported EUR 10M and EUR 2B budget endpoints.
+- Deterministic behavior when the input player order is reversed.
+
+### Interpretation
+
+The production implementation preserves the observed solution
+quality of the research implementation while adding application
+validation and integration safeguards.
+
+Matching the research implementation does not establish global
+optimality. Both implementations use approximate search methods.
+
+For example, the 3-4-3 formation produced a slightly lower quality
+score at EUR 1B than at EUR 500M. This behavior reflects heuristic
+search limitations rather than a reduction in the underlying
+feasible solution space.
+
+The production optimizer runs in a browser Web Worker to avoid
+blocking the main interface during optimization. Node.js benchmark
+measurements should not be treated as guaranteed browser execution
+times.
+
+### Production Benchmark Reproduction
+
+With the processed player, formation, and chemistry datasets
+available, run:
+
+```bash
+node scripts/research/benchmark_production.mjs
+```
+
+Focused production tests can be reproduced with:
+
+```bash
+node --test tests/test_recommended_xi.mjs
+node --test tests/test_recommendation_controller.mjs
+```
+
+See [methodology.md](methodology.md) for the production frontend
+architecture, interaction design, regression testing, and
+implementation limitations.
