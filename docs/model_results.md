@@ -25,12 +25,14 @@ beyond FC26 player attributes alone.
 | A1 | Linear Regression | FC26 attributes | Completed |
 | A2 | Random Forest | FC26 attributes | Completed |
 | A3 | XGBoost | FC26 attributes | Completed |
-| B1 | Linear Regression | FC26 + historical performance | Pending |
+| B1 | Linear Regression | FC26 + historical performance | Completed |
 | B2 | Random Forest | FC26 + historical performance | Completed |
-| B3 | XGBoost | FC26 + historical performance | Pending |
+| B3 | XGBoost | FC26 + historical performance | Completed |
 
-Configuration B requires historical performance integration
-and validation before its experiments can be conducted.
+Historical performance integration and validation are complete.
+Configuration B experiments use a common population of 5,475
+players with available appearance records. Configuration A is
+also evaluated on this population for controlled comparisons.
 
 ## 3. Shared Evaluation Methodology
 
@@ -319,8 +321,8 @@ python -m pytest tests/ -q
 
 ## 5. Configuration A Model Comparison
 
-This table will be updated as the remaining models
-are evaluated using the shared Configuration A protocol.
+All three model families have been evaluated using the
+shared full-population Configuration A protocol.
 
 | Model | Selected Target | Pooled CV MAE (EUR) | Test MAE (EUR) | Test RMSE (EUR) | Test R² |
 |---|---|---:|---:|---:|---:|
@@ -328,21 +330,111 @@ are evaluated using the shared Configuration A protocol.
 | Random Forest | Log1p | 1,492,079.42 | 1,355,684.51 | 3,610,000.69 | 0.8951 |
 | XGBoost | Log1p | 1,411,014.30 | 1,293,704.25 | 4,037,700.50 | 0.8687 |
 
-The final model recommendation will be based primarily on
-training cross-validation MAE rather than repeated
-selection using held-out test results.
+XGBoost A3 is selected using the predetermined primary
+criterion of pooled training cross-validation MAE.
+Random Forest achieves better held-out RMSE and R-squared,
+so the selected model is not superior under every metric.
 
 ## 6. Configuration B Model Comparison
 
-Pending historical performance integration and validation.
+### Common Modeling Population
 
-Comparisons between Configurations A and B should use
-equivalent player populations and split assignments.
+All paired comparisons use identical player identities and preserve
+the original training, held-out, and cross-validation assignments.
 
-If historical performance coverage requires a reduced
-population, Configuration A should also be evaluated on
-that common population before attributing performance
-differences to additional features.
+| Setting | Value |
+|---|---:|
+| Common players | 5,475 |
+| Training players | 4,402 |
+| Held-out players | 1,073 |
+| Configuration A raw features | 47 |
+| Configuration B raw features | 55 |
+| Historical performance features | 8 |
+| Training CV folds | 5 |
+| Historical coverage of primary population | 60.3% |
+
+The common-population held-out median baseline achieved an MAE of
+EUR 5,733,923.58, RMSE of EUR 14,734,621.92, and R-squared of -0.1076.
+
+### Experimental Results
+
+All selected configurations use the log1p target transformation.
+
+| Experiment | Pooled CV MAE (EUR) | Test MAE (EUR) | Test RMSE (EUR) | Test R-squared |
+|---|---:|---:|---:|---:|
+| A1_common | 2,446,386.96 | 2,339,201.27 | 8,201,502.29 | 0.6568 |
+| B1 | 2,414,747.79 | 2,340,067.87 | 7,370,188.83 | 0.7229 |
+| A2_common_tuned | 2,141,851 | 2,011,999 | 4,418,930 | 0.9004 |
+| B2_tuned | 2,146,769 | 2,021,448 | 4,623,104 | 0.8910 |
+| A3_common | 1,984,970.07 | 1,947,735.57 | 5,139,602.53 | 0.8652 |
+| B3 | 1,998,470.73 | 1,960,733.06 | 5,343,734.91 | 0.8543 |
+
+The Random Forest results are taken from the previously documented
+team experiments. The four Linear Regression and XGBoost experiments
+were executed and their prediction exports validated separately.
+
+### Effect of Historical Performance Features
+
+Percentage changes are calculated relative to each model family's
+FC26-only common-population experiment. Negative error changes
+indicate improvement.
+
+| Model family | CV MAE change | Test MAE change | Test RMSE change | Test R-squared change |
+|---|---:|---:|---:|---:|
+| Linear Regression | -1.29% | +0.04% | -10.14% | +0.0660 |
+| Random Forest (tuned) | +0.23% | +0.47% | +4.62% | -0.0094 |
+| XGBoost | +0.68% | +0.67% | +3.97% | -0.0109 |
+
+Historical performance provides metric-dependent benefits for
+Linear Regression. It improves cross-validation MAE, held-out
+RMSE, and held-out R-squared, but does not improve held-out MAE.
+
+Random Forest and XGBoost exhibit slightly higher errors after
+adding historical performance under the evaluated configurations.
+
+The results do not demonstrate a consistent predictive benefit
+from the eight additional features. They do not establish that
+historical performance is inherently uninformative.
+
+A possible explanation is that FC26 ratings already encode some
+information related to recent player performance. This explanation
+was not independently tested.
+
+### Final Model Selection
+
+Full-population XGBoost A3 is selected for the interactive website.
+
+The selection is supported by:
+
+- Lowest pooled training CV MAE among the evaluated full-population models.
+- Lowest held-out MAE among those full-population models.
+- Prediction coverage for all 9,086 eligible players.
+- No dependence on incomplete historical appearance coverage.
+- A consistent implementation and existing validated prediction exports.
+
+Random Forest remains competitive and achieves better held-out RMSE
+and R-squared. The final selection reflects the predetermined MAE
+criterion rather than universal superiority.
+
+The common-population experiments support the decision not to require
+historical performance features for website valuation estimates.
+
+### Interpretation Limitations
+
+Full-population and common-population errors are not directly
+comparable as estimates of the effect of adding features.
+
+Historical coverage varies across leagues. The common population
+may differ systematically from players without appearance records.
+
+Random Forest received more extensive hyperparameter tuning than
+Linear Regression or XGBoost.
+
+No statistical significance tests were conducted for the observed
+performance differences.
+
+The selected model estimates listed market valuations rather than
+future transfer prices or objective player worth.
 
 ## 7. Limitations and Visualization Implications
 
@@ -381,8 +473,9 @@ The interactive scouting interface should clearly distinguish:
 The squad construction system uses listed market valuations
 as simulated purchasing costs, rather than model predictions.
 
-The final model selection and visualization integration
-remain pending completion of the remaining experiments.
+The final selected website model is full-population XGBoost
+A3 using the log1p target transformation. Its predictions
+cover all 9,086 eligible modeling players.
 
 
 ---
@@ -535,9 +628,9 @@ Relative to Linear Regression, XGBoost achieved:
 - Approximately 11.98% lower median absolute error.
 - An increase of approximately 0.1042 in held-out R².
 
-XGBoost is the strongest model among A1 and A3 under the
-predetermined primary selection metric. Final model
-selection remains pending the remaining experiments.
+XGBoost outperforms Linear Regression under the predetermined
+primary selection metric and is the final selected website
+model following the completed experimental comparisons.
 
 ### Individual Player Comparison
 
@@ -717,11 +810,9 @@ The fixed hyperparameter configuration has not been
 established as optimal.
 
 Random Forest A2 and the combined-feature Configuration B
-experiments remain necessary before final model selection.
-
-Final model selection should primarily use pooled training
-cross-validation MAE rather than repeatedly selecting
-models based on held-out results.
+experiments have subsequently been completed. Their results
+support selecting full-population A3 using pooled training
+cross-validation MAE as the primary criterion.
 
 ### Reproduction
 
@@ -879,7 +970,7 @@ recent performance.
   covered leagues.
 - Held-out results for the fixed settings had been viewed before tuning, so
   cross-validation is the primary comparison.
-- B1 and B3 were not run.
+- B1 and B3 were subsequently completed using the same common population.
 
 ### Reproduction
 
@@ -887,4 +978,127 @@ recent performance.
 python -m scripts.preprocessing.prepare_performance
 python -m scripts.ml.random_forest_b
 python -m scripts.ml.random_forest_b --tune
+```
+
+---
+
+## Experiments B1 and B3: Historical Performance Evaluation
+
+### Experimental Design
+
+The paired Linear Regression and XGBoost experiments evaluate
+the contribution of eight historical performance features while
+controlling for player population, target valuations, original
+split assignments, and model hyperparameters.
+
+A1_common and A3_common use the original 47 FC26 features.
+B1 and B3 use those features plus eight historical performance
+features, for a total of 55 raw inputs.
+
+Linear Regression uses the original ordinary least-squares
+configuration with numerical standardization. XGBoost uses
+the original fixed A3 hyperparameters without standardization.
+
+The original five training cross-validation folds are retained.
+
+### Target Transformation Results
+
+| Experiment | Target | Pooled CV MAE (EUR) | Pooled CV RMSE (EUR) | Pooled CV R-squared |
+|---|---|---:|---:|---:|
+| A1_common | Raw | 3,989,337.27 | 7,829,634.55 | 0.6600 |
+| A1_common | Log1p | 2,446,386.96 | 7,568,511.66 | 0.6823 |
+| B1 | Raw | 3,852,050.07 | 7,463,892.45 | 0.6910 |
+| B1 | Log1p | 2,414,747.79 | 7,225,164.41 | 0.7105 |
+| A3_common | Raw | 2,089,936.48 | 4,486,544.93 | 0.8884 |
+| A3_common | Log1p | 1,984,970.07 | 4,647,082.36 | 0.8802 |
+| B3 | Raw | 2,105,424.76 | 4,534,081.81 | 0.8860 |
+| B3 | Log1p | 1,998,470.73 | 4,725,501.94 | 0.8762 |
+
+Log1p was selected for all four experiments using the lowest
+pooled training cross-validation MAE.
+
+### Held-Out Evaluation
+
+| Experiment | MAE (EUR) | RMSE (EUR) | R-squared | MAE improvement over baseline |
+|---|---:|---:|---:|---:|
+| Median baseline | 5,733,923.58 | 14,734,621.92 | -0.1076 | -- |
+| A1_common | 2,339,201.27 | 8,201,502.29 | 0.6568 | 59.20% |
+| B1 | 2,340,067.87 | 7,370,188.83 | 0.7229 | 59.19% |
+| A3_common | 1,947,735.57 | 5,139,602.53 | 0.8652 | 66.03% |
+| B3 | 1,960,733.06 | 5,343,734.91 | 0.8543 | 65.80% |
+
+No negative held-out predictions required clipping.
+
+### Generated Outputs
+
+The experiments generate the following files in
+`data/intermediate/model_results/`:
+
+- `a1_common_results.json`
+- `a1_common_predictions.csv`
+- `b1_results.json`
+- `b1_predictions.csv`
+- `a3_common_results.json`
+- `a3_common_predictions.csv`
+- `b3_results.json`
+- `b3_predictions.csv`
+
+Each prediction file contains 5,475 unique players, including
+4,402 training cross-validation predictions and 1,073 held-out
+predictions.
+
+The four experiments produce 21,900 prediction records in total.
+
+The original full-population A1 and A3 result files are preserved.
+
+### Validation and Automated Testing
+
+The historical performance model implementation was validated
+through 76 focused automated tests covering:
+
+- Required feature validation and numerical integrity.
+- Missing historical rate preservation.
+- Unique player identifiers and one-to-one population alignment.
+- Original split and cross-validation fold preservation.
+- Configuration A and B feature selection.
+- Paired model parameter consistency.
+- Shared evaluator integration.
+- Distinct experiment identifiers and export destinations.
+
+All 76 focused tests passed.
+
+The complete Python test suite passed with 395 tests.
+
+All four prediction exports were checked against the expected
+common player population and prediction-source assignments.
+
+Ruff linting, formatting, and Python compilation checks passed.
+
+### Reproduction
+
+Run from the repository root after preparing the original ML
+features and historical performance features:
+
+```bash
+python -m scripts.preprocessing.prepare_performance
+python -m scripts.ml.historical_performance_models --model all
+```
+
+To run model families separately:
+
+```bash
+python -m scripts.ml.historical_performance_models --model linear
+python -m scripts.ml.historical_performance_models --model xgboost
+```
+
+Run the focused automated tests:
+
+```bash
+python -m pytest tests/test_historical_performance_models.py -v
+```
+
+Run the complete Python test suite:
+
+```bash
+python -m pytest tests -q
 ```

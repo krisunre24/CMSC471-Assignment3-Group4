@@ -269,11 +269,11 @@ All 31 integration-specific tests and all 164 project-wide tests passed at the c
 
 ### Limitations and Downstream Considerations
 
-The current implementation integrates the four available base datasets. Historical player performance data has not yet been incorporated because its shared schema and temporal validation requirements remain to be finalized.
+The implementation integrates the four base datasets and the validated historical player performance features. Historical performance is joined by canonical player identifier without excluding players who lack appearance records.
 
-The `has_performance_data` indicator is therefore false for all players in the current base dataset. This indicates that historical performance data has not been integrated, rather than that these players have no real-world performance history.
+The `has_performance_data` indicator identifies players with available historical appearance records. Historical performance is available for 5,829 of the 9,712 eligible merged players, including 5,475 of the 9,086 unflagged modeling players. Missing records indicate incomplete dataset coverage rather than an absence of real-world performance.
 
-The proposed primary machine learning population consists of the 9,086 unflagged eligible identities. Flagged identities remain available for potential sensitivity analyses, subject to downstream validation and agreement.
+The primary machine learning population consists of the 9,086 unflagged eligible identities. Flagged identities remain available for potential sensitivity analyses, subject to downstream validation and agreement.
 
 The merged population represents approximately 52.77% of the original FC26 dataset. Matching and valuation eligibility requirements may introduce selection bias toward better-documented players.
 
@@ -395,13 +395,144 @@ These intermediate outputs are generated locally and excluded from version contr
 
 ### Limitations and Remaining Work
 
-Configuration A currently uses FC26 attributes only. Configuration B will incorporate approved historical player performance features once the corresponding preprocessing and integration are completed.
+Configuration A uses FC26 attributes only. Configuration B adds eight validated historical performance features. Both configurations have been evaluated across Linear Regression, Random Forest, and XGBoost using controlled common-population comparisons.
 
 The selected feature set represents an initial modeling configuration rather than an empirically established optimal feature combination. Excluding flagged identities reduces potential matching errors but does not guarantee perfect identity accuracy or eliminate population selection bias.
 
 Historical valuation dates may precede the FC26 snapshot date. Consequently, the modeling task should be interpreted as cross-sectional market valuation estimation rather than prospective forecasting.
 
-Predictive model training, target transformation comparisons, held-out evaluation, and website prediction exports remain outstanding.
+Predictive model training, target transformation comparisons, held-out evaluation, and website prediction exports have been completed. Detailed experimental results are documented in `docs/model_results.md`.
+
+## Historical Performance Model Evaluation
+
+### Objective
+
+The historical performance experiments investigate whether recent
+appearance statistics provide additional predictive information beyond
+FC26 player attributes.
+
+### Controlled Experimental Population
+
+Historical performance records are available for 5,475 of the 9,086
+primary modeling players, representing approximately 60.3% coverage.
+
+All paired Configuration A and Configuration B experiments use the same
+5,475 player identities and preserve their original training, held-out,
+and cross-validation assignments.
+
+| Setting | Value |
+|---|---:|
+| Common modeling population | 5,475 |
+| Training players | 4,402 |
+| Held-out players | 1,073 |
+| Training cross-validation folds | 5 |
+| Configuration A raw features | 47 |
+| Configuration B raw features | 55 |
+| Additional historical features | 8 |
+
+The additional features include appearances, minutes played, goals,
+assists, yellow cards, red cards, goals per 90 minutes, and assists
+per 90 minutes.
+
+The per-90 features remain missing for players below the minimum
+450-minute threshold. Within the common population, 1,954 players
+have missing values for each per-90 feature. Missing numerical
+values are handled through training-fitted median imputation.
+
+### Evaluation Approach
+
+Linear Regression, Random Forest, and XGBoost are evaluated using
+FC26-only and combined-feature configurations.
+
+The paired Linear Regression and XGBoost experiments reuse their
+original model settings. Random Forest additionally evaluates
+hyperparameter-tuned configurations using training cross-validation.
+
+Both raw and log1p target transformations are evaluated. Pooled
+training cross-validation MAE remains the primary selection metric,
+with held-out MAE, RMSE, and R-squared providing complementary
+evaluation information.
+
+The shared evaluation infrastructure ensures consistent preprocessing,
+prediction export, baseline calculation, and metric definitions.
+
+### Findings and Final Model Selection
+
+Historical performance features reduced Linear Regression cross-validation
+MAE by approximately 1.29% and held-out RMSE by approximately 10.14%,
+while held-out MAE remained nearly unchanged.
+
+The additional features did not improve the primary selection metric
+for Random Forest or XGBoost under the evaluated configurations.
+
+These findings indicate that the additional historical features did
+not consistently improve market valuation estimation.
+
+Full-population XGBoost (Experiment A3) is selected for the website
+because it achieved the lowest pooled training cross-validation MAE
+among the evaluated full-population models and provides predictions
+for all 9,086 eligible players.
+
+Random Forest achieved better held-out RMSE and R-squared, demonstrating
+that model preference depends on the evaluation objective.
+
+### Implementation and Reproduction
+
+The paired Linear Regression and XGBoost experiments are implemented in
+`scripts/ml/historical_performance_models.py`.
+
+Run the experiments after preparing the original ML features and
+historical performance features:
+
+```bash
+python -m scripts.ml.historical_performance_models --model all
+```
+
+Individual model families can be evaluated using `--model linear`
+or `--model xgboost`.
+
+Each experiment exports its metrics and player predictions to
+`data/intermediate/model_results/` without replacing the original
+full-population A1 and A3 outputs.
+
+### Validation
+
+The implementation passed 76 focused automated tests covering data
+validation, population alignment, split preservation, feature
+selection, model configuration, and shared evaluator integration.
+
+All four experiments exported exactly 5,475 unique player predictions,
+including 4,402 training cross-validation predictions and 1,073
+held-out predictions.
+
+Exact player and prediction-source alignment was verified across
+all four exports.
+
+### Limitations
+
+Historical appearance coverage varies substantially across leagues,
+restricting the common-population findings to players with available
+records.
+
+The common-population metrics should not be directly compared with
+full-population metrics to isolate the effect of additional features.
+
+Historical performance statistics are limited to eight aggregate
+features and may omit important tactical, positional, and contextual
+information.
+
+The snapshot cutoff excludes later records but does not guarantee
+that all input features precede each individual historical valuation
+date. The task remains cross-sectional estimation rather than
+prospective forecasting.
+
+Different hyperparameter search budgets limit conclusions about the
+relative capabilities of the model families.
+
+Small performance differences have not been evaluated for statistical
+significance.
+
+Detailed numerical results are available in `docs/model_results.md`.
 
 ## Interactive Player Rating and Market Valuation Scatterplot
 
@@ -801,7 +932,7 @@ A positive valuation gap may identify a player worth investigating further, but 
 
 The visualization uses the listed and model-predicted valuations exported to `data/processed/players.json`. All monetary values are expressed in euros.
 
-The initial implementation uses the provisional XGBoost model from Experiment A3, which predicts market valuation using FC26 player attributes. The visualization retrieves model information and held-out evaluation metrics dynamically from `data/processed/metadata.json`, allowing the prediction model to be replaced without redesigning the interface.
+The final selected website model is XGBoost from Experiment A3, which estimates market valuation using FC26 player attributes and the log1p target transformation. The visualization retrieves model information and held-out evaluation metrics dynamically from `data/processed/metadata.json`, allowing the prediction model to be replaced without redesigning the interface.
 
 The current dataset contains 9,086 eligible, unflagged matched players, including 8,056 outfield players and 1,030 goalkeepers.
 
@@ -866,7 +997,7 @@ Predictions are identified as either cross-validation predictions or held-out te
 - **Cross-validation predictions:** Generated using models trained without the corresponding player's record in that fold. Cross-validation also informs model selection, so these predictions should not be interpreted as an entirely independent evaluation of the selected modeling procedure.
 - **Held-out test predictions:** Generated for players reserved for test evaluation rather than model training.
 
-The provisional A3 model achieved the following held-out evaluation results:
+The selected A3 model achieved the following held-out evaluation results:
 
 | Metric | Result |
 | --- | ---: |
@@ -934,7 +1065,7 @@ All JavaScript syntax checks and the Git whitespace check also passed.
 - The prediction model may omit relevant financial, contractual, tactical, and contextual factors.
 - Large valuation differences can reflect model error rather than genuine market inefficiency. In particular, predictions for exceptionally expensive players may underestimate their listed valuations.
 - The logarithmic visualization and individual comparison currently require strictly positive listed and predicted valuations. Zero, negative, missing, and non-finite valuation pairs are treated as unavailable. All players in the current exported dataset have valid positive valuation pairs.
-- The model remains provisional until the remaining model configurations have been evaluated and the final model selection process is complete.
+- The selected model achieved the lowest pooled training cross-validation MAE among the evaluated full-population configurations. This does not establish that it is universally superior or that individual valuation estimates are reliable.
 
 Squad budget calculations use listed valuations rather than model predictions, ensuring that estimated valuation differences do not artificially increase the available squad budget.
 
@@ -1203,3 +1334,873 @@ is a lower bound.
 The weights are the team's provisional proposal, not fitted or validated.
 The factors overlap: players who start together usually share a club and a
 league. Team chemistry is not adjusted for how many links are filled.
+
+## Team scoring and budget efficiency
+
+The squad builder evaluates player assignments using a shared scoring
+engine in `js/comparison/teamScore.js`. The scoring panel presents
+these results without duplicating the underlying calculations.
+
+### Position-adjusted ability
+
+Team ability is the arithmetic mean of the base FC26 position ratings
+for the players' assigned formation roles.
+
+- Assigned-position ratings are used instead of overall ratings.
+- Position rating modifiers are excluded.
+- Outfield players may occupy non-listed outfield positions.
+- Goalkeepers and outfield players cannot exchange roles.
+- Missing position ratings are not replaced with overall ratings or zero.
+
+This approach allows the same players to produce different ability
+scores when their positional assignments change.
+
+### Team chemistry
+
+Team chemistry is the arithmetic mean of the chemistry scores across
+occupied neighboring-player links defined by the selected formation.
+
+Each link combines:
+
+- Historical shared starts: up to 50 points.
+- Same club: 25 points.
+- Same league: 15 points.
+- Same nationality: 10 points.
+
+Unknown historical familiarity contributes no historical points.
+The interface reports evaluated links and unknown-history coverage.
+
+### Overall team quality
+
+Overall team quality is calculated as:
+
+    Quality = 0.85 * Ability + 0.15 * Chemistry
+
+Ability and chemistry are measured on a 0-100 scale.
+
+The weights prioritize individual positional ability while retaining
+a meaningful contribution from teammate familiarity.
+
+These weights are design choices rather than empirically validated
+predictors of soccer match performance.
+
+### Budget efficiency and utilization
+
+Budget efficiency measures team quality relative to actual spending:
+
+    Efficiency = Quality / (Spending / 100,000,000)
+
+The result represents quality points per EUR 100 million spent.
+Efficiency is not a percentage and is not bounded by 100.
+
+Budget utilization is calculated separately:
+
+    Utilization = 100 * Spending / Budget
+
+Utilization may exceed 100 percent when a squad exceeds its budget.
+
+Spending uses listed historical market valuations rather than
+machine-learning valuation predictions.
+
+Efficiency is a descriptive comparison metric, not the optimization
+objective. The recommended XI should maximize overall team quality
+subject to the available budget and assignment constraints.
+
+### Completion and feasibility
+
+Partial squads display available ability, chemistry, spending and
+budget utilization.
+
+Overall quality and efficiency require a complete, structurally valid
+starting XI containing eleven unique players.
+
+Complete squads exceeding the budget retain their diagnostic quality
+and efficiency scores but are explicitly marked as infeasible.
+
+Changing only the budget does not change the quality or efficiency
+of an otherwise unchanged squad.
+
+### Frontend integration
+
+The squad builder refreshes its evaluation when player assignments,
+formation or budget changes.
+
+Selecting a position or chemistry link without modifying the squad
+does not trigger an unnecessary scoring recalculation.
+
+The scoring panel uses fixed 0-100 visual scales for quality, ability
+and chemistry. Efficiency and utilization are displayed separately
+because they are not bounded ratings.
+
+The squad builder exposes evaluation, squad, formation and budget
+getters, together with change subscriptions, for later recommendation
+and comparison features.
+
+### Validation
+
+The scoring implementation was validated through:
+
+- 93 scoring-engine unit tests.
+- 33 scoring-presentation unit tests.
+- 851 passing JavaScript tests across the complete existing suite.
+- Real-data validation using 9,086 players, six formations and
+  65,966 historical chemistry pairs.
+- Independent calculations of ability, chemistry, quality,
+  spending, efficiency and utilization.
+- Empty, partial, complete, exact-budget and over-budget states.
+- Browser checks covering player assignments, position swapping,
+  formation changes, budget changes, player removal, squad clearing
+  and responsive presentation.
+
+### Limitations
+
+The scoring system is an educational approximation of squad quality,
+not a prediction of match results.
+
+Historical familiarity is an imperfect proxy for teammate compatibility,
+and incomplete historical coverage may disadvantage some players.
+
+Position ratings do not fully capture tactical systems, coaching
+strategies, playing styles or player-specific tactical responsibilities.
+
+More sophisticated tactical compatibility modeling is reserved for
+future work.
+
+
+## Computer-Recommended Starting XI
+
+### Purpose
+
+The recommended XI provides an alternative solution to the squad
+construction problem. It demonstrates how individual player ability,
+positional suitability, team chemistry, and financial constraints
+interact when constructing a complete starting lineup.
+
+The recommendation uses the same formation, budget, eligible player
+population, and scoring rules as the user's manually constructed squad.
+
+### Optimization Objective and Constraints
+
+The optimizer maximizes overall team quality:
+
+Q = 0.85A + 0.15C
+
+where A is mean position-adjusted ability and C is mean chemistry
+across the formation's neighboring position links.
+
+The optimization problem is subject to the following constraints:
+
+- Exactly eleven distinct players must be assigned.
+- Every formation slot must contain one eligible player.
+- Goalkeepers may only occupy goalkeeper positions.
+- Outfield players may only occupy outfield positions.
+- Each player must have a valid base rating for the assigned position.
+- Total listed market valuation must not exceed the selected budget.
+- All candidates must belong to the eligible frontend player population.
+
+Listed market valuations determine squad costs. Machine learning
+predictions are not used as transfer prices.
+
+Budget efficiency is reported separately and is not part of the
+optimization objective. The optimizer does not receive additional
+points for spending the entire budget or retaining unused funds.
+
+### Optimization Algorithm
+
+The production optimizer implements beam search followed by local
+search, based on the experiments described in
+[optimization_research.md](optimization_research.md).
+
+The main search procedure consists of the following stages:
+
+1. Construct eligible candidate pools for each formation position.
+2. Reduce candidate pools using price-rating frontier selection.
+3. Include eligible clubmates of neighboring assigned players to
+   preserve potentially valuable chemistry combinations.
+4. Calculate a lower bound on the minimum required squad cost.
+5. Construct an inexpensive feasible starting squad when possible.
+6. Use beam search to explore promising partial lineups.
+7. Select the stronger feasible starting solution.
+8. Improve the lineup through single-player and two-player
+   replacements.
+9. Independently validate the final recommendation using the shared
+   squad evaluation function.
+
+The default beam width is 300, the default frontier limit is 8,
+and local search is limited to 100 iterations.
+
+Candidate ordering and tie handling are deterministic. Repeated
+execution with identical inputs produces the same recommendation.
+
+The optimizer distinguishes between insufficient players,
+insufficient budget, unsuccessful search, and invalid results.
+An unsuccessful heuristic search is not presented as proof that
+no feasible squad exists.
+
+### Shared Scoring and Validation
+
+The recommendation uses the same evaluation implementation as the
+manual squad builder.
+
+The final evaluation reports:
+
+- Overall team quality.
+- Position-adjusted ability.
+- Team chemistry.
+- Budget efficiency.
+- Budget utilization.
+- Total spending and remaining budget.
+- Formation completion and feasibility.
+- Chemistry link coverage and unknown historical familiarity.
+
+Using a shared evaluation function prevents inconsistent scoring
+between manually constructed and computer-generated squads.
+
+### Web Worker Architecture
+
+Optimization runs in a separate browser Web Worker rather than
+blocking the main application thread.
+
+The recommendation controller prepares a reduced player dataset
+containing only the attributes required by the optimizer:
+
+- Canonical player ID.
+- Goalkeeper eligibility.
+- Listed market valuation.
+- Base position ratings.
+- Club, league, and nationality identifiers.
+
+The worker also receives historical chemistry data and constructs
+its familiarity index during initialization.
+
+Each optimization request includes the current formation, budget,
+and a request identifier. Successful responses contain formation
+slot IDs and recommended player IDs rather than complete player
+records.
+
+The main application reconstructs the recommendation using the
+original player records and independently checks its feasibility
+before displaying the result.
+
+Request identifiers and constraint tracking prevent outdated
+recommendations from being displayed after the formation or budget
+changes.
+
+### Visual Design and Interaction
+
+The recommendation interface includes:
+
+- Current formation and budget information.
+- An explicit recommendation generation button.
+- Loading, success, and failure messages.
+- A read-only formation pitch.
+- Chemistry links between neighboring positions.
+- Position-adjusted player ratings.
+- Dashed outlines for non-natural position assignments.
+- Overall quality, ability, and chemistry rating bars.
+- Budget efficiency, utilization, and spending information.
+- Explanatory notes describing the optimization procedure and its
+  limitations.
+
+The interface reuses the existing pitch and scoring components.
+Both scoring panels use container-scoped data attributes so that
+their visualizations remain independent.
+
+The recommended lineup and scoring panel appear side by side on
+larger screens and stack vertically on smaller screens.
+
+### State and Constraint Synchronization
+
+Recommendations are generated explicitly rather than automatically
+after every interaction.
+
+Changing the formation or budget invalidates the existing
+recommendation. The user can then generate a new lineup under
+the updated constraints.
+
+Changes to the user's manually constructed squad do not modify
+the recommended lineup when the formation and budget remain
+unchanged.
+
+Scouting filters do not restrict the optimizer. Recommendations
+always search the full eligible player population.
+
+### Implementation
+
+The primary implementation files are:
+
+- `js/comparison/optimizer.js`: Production optimization algorithm.
+- `js/comparison/optimizerWorker.js`: Background optimization.
+- `js/comparison/recommendationController.js`: Request management,
+  constraint synchronization, result validation, and visualization.
+- `js/comparison/teamScore.js`: Shared squad evaluation.
+- `js/comparison/teamScorePanel.js`: Reusable scoring visualization.
+- `js/squad/pitch.js`: Editable and read-only pitch rendering.
+- `js/main.js`: Application initialization and component integration.
+- `index.html`: Recommendation interface structure.
+- `css/squad.css`: Recommendation layout and responsive styling.
+
+The implementation uses JavaScript, D3.js, HTML, CSS, and native
+browser Web Workers. No additional runtime dependency or backend
+service is required.
+
+### Production Benchmark Results
+
+The production optimizer was evaluated using 9,086 eligible
+players, six formations, and five budget levels.
+
+| Benchmark characteristic | Result |
+|---|---:|
+| Eligible players | 9,086 |
+| Formations | 6 |
+| Budget levels | 5 |
+| Benchmark scenarios | 30 |
+| Feasible recommendations | 30/30 |
+| Quality matches against research implementation | 30/30 |
+| Mean overall team quality | 80.9923 |
+| Median production runtime | 657.4 ms |
+| Maximum observed production runtime | 841.3 ms |
+
+Runtime measurements were collected locally using Node.js and
+include production optimizer preprocessing and final evaluation.
+They should not be interpreted as guaranteed browser runtimes.
+
+Additional benchmark checks covered insufficient budgets,
+minimum-cost feasibility, supported budget endpoints, and
+deterministic behavior.
+
+### Validation and Testing
+
+Focused automated testing includes:
+
+- 73 production optimizer tests.
+- 37 recommendation controller helper-function tests.
+- Independent verification of squad feasibility and scoring.
+- Candidate eligibility and frontier selection.
+- Budget and formation validation.
+- Duplicate player prevention.
+- Deterministic recommendations.
+- Preservation of original player data.
+- Recommendation reconstruction and constraint tracking.
+
+The complete repository regression checks produced the following
+results:
+
+| Validation | Result |
+|---|---:|
+| JavaScript tests | 961/961 passed |
+| Python tests | 400/400 passed |
+| Combined automated tests | 1,361 passed |
+| JavaScript source syntax checks | 18/18 passed |
+| Python linting | Passed |
+| Python formatting | 37/37 files formatted |
+| Production benchmark scenarios | 30/30 passed |
+| Manual browser checks | 21/21 passed |
+
+Manual browser validation covered recommendation generation,
+read-only pitch behavior, user squad independence, deterministic
+results, budget and formation synchronization, scouting filter
+independence, loading states, rapid interactions, stale request
+handling, and supported budget endpoints.
+
+Responsive testing covered desktop (1440 x 900), tablet
+(768 x 1024), and mobile (390 x 844) layouts.
+
+Targeted accessibility testing covered keyboard navigation,
+visible focus, read-only marker behavior, and reduced-motion
+preferences.
+
+### Reproduction
+
+Run the focused recommendation tests from the repository root:
+
+```bash
+node --test tests/test_recommended_xi.mjs
+node --test tests/test_recommendation_controller.mjs
+```
+
+Run the complete automated test suites:
+
+```bash
+node --test tests/*.mjs
+python -m pytest -q
+```
+
+With the required processed datasets available, reproduce the
+production optimization benchmark:
+
+```bash
+node scripts/research/benchmark_production.mjs
+```
+
+Serve the website locally:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`, select a formation and budget,
+and generate a recommended starting XI.
+
+### Limitations
+
+- Beam search and local search are approximate optimization
+  methods and do not guarantee a globally optimal lineup.
+- Candidate reduction and bounded search can exclude potentially
+  stronger feasible combinations.
+- Increasing the available budget does not guarantee a higher
+  quality result from the heuristic search.
+- The minimum-cost bound is a lower bound and may not represent
+  an attainable assignment for every possible candidate dataset.
+- The scoring weights are modeling assumptions rather than
+  empirically validated predictors of match performance.
+- Players may occupy non-natural outfield positions when they
+  have valid ratings for those positions.
+- Missing historical familiarity contributes no familiarity
+  points, potentially disadvantaging players with limited
+  historical coverage.
+- Listed market valuations are estimates rather than guaranteed
+  transfer prices.
+- Local benchmark runtimes may differ across browsers, devices,
+  and hardware configurations.
+- Automated controller tests cover core helper functions;
+  browser lifecycle behavior was evaluated through manual testing.
+- Accessibility testing is targeted and does not establish
+  comprehensive accessibility compliance.
+
+The recommendation should therefore be interpreted as a strong
+feasible alternative under the project's simplified model,
+rather than a definitive prediction of the best real-world team.
+
+
+---
+
+## Explanatory Team Comparison
+
+### Purpose
+
+The explanatory team comparison helps users understand why
+different starting XIs can achieve different outcomes under
+identical financial and positional constraints.
+
+Rather than simply declaring one squad stronger than another,
+the interface explains how position-adjusted ability, team
+chemistry and spending contribute to the observed differences.
+
+This supports the project's central educational objective:
+individual player quality does not necessarily translate
+into collective team quality.
+
+### Comparison Eligibility
+
+A comparison is available only when:
+
+- Both starting XIs contain eleven distinct players.
+- Both squads satisfy the shared structural and positional
+  eligibility requirements.
+- Both squads remain within the selected budget.
+- Both squads use the same formation.
+- Both squads use the same budget.
+- All required evaluation metrics are available and finite.
+
+Incomplete, structurally invalid or over-budget squads cannot
+participate in the final comparison.
+
+The interface provides explanatory status messages when a
+comparison is unavailable.
+
+Changing the formation or budget invalidates the previous
+recommendation. Users must generate a new recommendation
+under the updated constraints.
+
+Changing the user's player assignments does not require
+regenerating the recommendation when the formation and
+budget remain unchanged.
+
+### Shared Scoring Rules
+
+Both squads are evaluated using the existing shared scoring
+implementation in `js/comparison/teamScore.js`.
+
+Overall team quality is calculated as:
+
+Q = 0.85A + 0.15C
+
+where:
+
+- A is mean position-adjusted ability.
+- C is mean chemistry across the formation's evaluated links.
+- Q is overall team quality.
+
+The comparison does not introduce an alternative scoring
+model or modify the existing optimization objective.
+
+Both squads use listed market valuations as their financial
+costs. Machine-learning-predicted valuations remain
+informational and do not determine budget feasibility.
+
+### Metric Differences
+
+All comparison differences are calculated as:
+
+Difference = Recommended XI - User XI
+
+The comparison evaluates differences in:
+
+- Overall team quality.
+- Position-adjusted ability.
+- Team chemistry.
+- Total spending.
+- Remaining budget.
+- Budget utilization.
+- Budget efficiency.
+
+Calculations retain full numerical precision until values
+are formatted for presentation.
+
+A numerical tolerance of 1e-9 prevents negligible
+floating-point differences from creating artificial winners.
+
+Small meaningful differences are preserved rather than
+incorrectly presented as exact ties.
+
+### Weighted Quality Decomposition
+
+The difference in overall team quality is decomposed into
+its two weighted components:
+
+Delta A = A_recommended - A_user
+
+Delta C = C_recommended - C_user
+
+Ability contribution = 0.85 * Delta A
+
+Chemistry contribution = 0.15 * Delta C
+
+Delta Q = (0.85 * Delta A) + (0.15 * Delta C)
+
+This decomposition explains how differences in individual
+ability and chemistry contribute to the final quality
+difference under the shared scoring model.
+
+A squad with lower position-adjusted ability may achieve
+higher overall quality when its weighted chemistry
+advantage outweighs its weighted ability disadvantage.
+
+Conversely, a sufficiently large ability advantage may
+outweigh a chemistry disadvantage.
+
+Opposing contributions may also cancel, producing equal
+overall quality despite different component scores.
+
+### Visual Encodings
+
+The comparison uses coordinated quantitative visualizations
+and explanatory annotations.
+
+#### Paired Rating Bars
+
+Overall quality, position-adjusted ability and chemistry
+are displayed using paired horizontal bars.
+
+All three metrics use a common zero-based scale from
+0 to 100.
+
+The user XI is consistently represented in blue, while the
+recommended XI is represented in green.
+
+Direct numerical labels and team names supplement color,
+allowing comparisons without relying solely on color.
+
+#### Diverging Contribution Bars
+
+Weighted ability and chemistry contributions are displayed
+using horizontal diverging bars centered at zero.
+
+Negative contributions favor the user XI.
+
+Positive contributions favor the recommended XI.
+
+The net quality difference is displayed alongside the
+individual contributions.
+
+All contribution bars share a symmetric quantitative
+domain determined by the largest absolute contribution.
+
+Equal absolute values therefore produce equal bar lengths,
+regardless of direction.
+
+#### Budget-Relative Spending Bars
+
+Spending is visualized relative to the common selected
+budget.
+
+Both squads share the same financial reference scale,
+allowing users to compare budget utilization directly.
+
+The financial comparison table provides numerical values
+for spending, remaining budget, utilization and efficiency.
+
+Budget efficiency is measured as overall quality points
+per 100 million euros spent.
+
+Efficiency remains separate from overall team quality
+and is not included in the optimizer's objective.
+
+A more efficient squad is not necessarily the squad with
+the highest overall quality.
+
+### Dynamic Educational Explanations
+
+The comparison generates five explanatory insights:
+
+1. Overall quality.
+2. Ability versus chemistry.
+3. Financial trade-off.
+4. Budget efficiency.
+5. Chemistry data coverage.
+
+The explanations are generated from the actual comparison
+results rather than fixed example text.
+
+They account for situations in which:
+
+- The recommended XI achieves higher overall quality.
+- The user XI achieves higher overall quality.
+- Both squads achieve equal overall quality.
+- Ability and chemistry favor different squads.
+- Both scoring components favor the same squad.
+- Opposing weighted contributions cancel.
+- Higher quality is achieved with lower spending.
+- Higher quality requires higher spending.
+- Equal quality is achieved at different costs.
+- Budget efficiency and overall quality favor different
+  squads.
+- Historical teammate familiarity data is incomplete.
+
+The recommendation is not automatically treated as superior.
+
+When the user constructs a higher-scoring squad, the
+interface acknowledges that result and explains that the
+optimizer is approximate.
+
+### Chemistry Coverage
+
+The comparison reports historical teammate familiarity
+coverage for both squads.
+
+Unknown historical familiarity contributes no familiarity
+points under the existing chemistry model.
+
+However, unknown history is distinguished from confirmed
+zero shared starts.
+
+Incomplete historical coverage may influence the comparison
+and should be considered when interpreting chemistry scores.
+
+Even complete historical coverage does not establish that
+the chemistry heuristic accurately measures real-world
+team compatibility.
+
+### Interactive Integration
+
+The comparison subscribes to the existing squad builder
+and recommendation controller.
+
+Whenever either evaluation changes, the comparison reads
+the latest available results and updates its visualizations
+and explanatory text.
+
+The comparison does not:
+
+- Modify either starting XI.
+- Rerun the optimizer when only the user squad changes.
+- Introduce a separate scoring implementation.
+- Depend on the current scouting filters.
+- Require additional datasets or external services.
+
+The existing recommendation remains available while users
+experiment with alternative player assignments under the
+same formation and budget.
+
+### Implementation Structure
+
+The comparison is organized into separate calculation,
+presentation and integration responsibilities.
+
+`js/comparison/teamComparison.js`
+
+- Determines whether comparisons are available.
+- Calculates metric differences.
+- Calculates weighted quality contributions.
+- Determines the quality outcome.
+- Generates educational explanations.
+
+`js/comparison/teamComparisonPanel.js`
+
+- Formats numerical comparison values.
+- Prepares visualization data.
+- Calculates quantitative bar geometry.
+- Renders comparison charts and financial metrics.
+- Renders explanatory insights and availability messages.
+
+`js/main.js`
+
+- Initializes the comparison interface.
+- Connects existing squad and recommendation subscriptions.
+- Refreshes the comparison when evaluations change.
+
+`index.html`
+
+- Defines the comparison chapter and semantic containers.
+
+`css/squad.css`
+
+- Defines comparison styling, visual encodings and
+  responsive layouts.
+
+This separation allows the mathematical and explanatory
+functions to be tested independently of the browser
+and visualization rendering.
+
+### Example Comparison
+
+During browser validation, two feasible starting XIs
+were evaluated using a 4-3-3 formation and a budget of
+200 million euros.
+
+| Metric | User XI | Recommended XI |
+|---|---:|---:|
+| Overall quality | 72.20 | 80.88 |
+| Position-adjusted ability | 82.27 | 82.18 |
+| Team chemistry | 15.14 | 73.47 |
+| Spending | EUR 194.25M | EUR 177.50M |
+| Remaining budget | EUR 5.75M | EUR 22.50M |
+| Budget utilization | 97.13% | 88.75% |
+| Budget efficiency | 37.17 | 45.56 |
+
+The recommended XI had slightly lower position-adjusted
+ability but substantially higher chemistry.
+
+The weighted contributions were approximately:
+
+- Ability contribution: -0.08 points.
+- Chemistry contribution: +8.75 points.
+- Net quality difference: +8.67 points.
+
+The recommended XI also spent 16.75 million euros less.
+
+This example demonstrates that maximizing individual
+ability or spending more money does not necessarily
+maximize overall quality under the project's scoring model.
+
+Displayed values are rounded independently. Consequently,
+subtracting displayed scores may differ slightly from
+differences calculated using full-precision values.
+
+This is an illustrative comparison, not evidence that
+the recommended XI would outperform the user XI in a
+real soccer match.
+
+### Automated Testing
+
+Two dedicated unit test files were added:
+
+`tests/test_team_comparison.mjs`
+
+- 96 passing tests.
+- Covers comparison eligibility, metric differences,
+  weighted contributions, quality outcomes, educational
+  explanations, chemistry coverage and input immutability.
+
+`tests/test_team_comparison_panel.mjs`
+
+- 96 passing tests.
+- Covers numerical formatting, bounded bar widths,
+  visualization data, symmetric contribution domains,
+  diverging bar geometry, financial formatting and
+  input immutability.
+
+All 192 new comparison unit tests passed.
+
+The combined scoring, recommendation and comparison
+regression suite passed all 428 tests.
+
+The complete repository-wide regression suite also passed:
+
+- 1,153 JavaScript tests.
+- 400 Python tests.
+- 1,553 automated tests in total.
+- Zero reported failures.
+
+All 19 JavaScript source files passed syntax validation.
+
+Python linting and formatting checks passed, with all
+37 Python files already formatted.
+
+### Browser Validation
+
+Manual browser testing verified:
+
+- Correct rendering for two feasible starting XIs.
+- Appropriate messages for incomplete and over-budget squads.
+- Automatic comparison updates after player replacement.
+- Hidden comparison results after player removal.
+- Restoration of comparison results after feasibility
+  is restored.
+- Recommendation invalidation after formation or budget
+  changes.
+- Deterministic recommendation regeneration.
+- Independence from scouting filters.
+- Correct ties when both squads contain identical players
+  in identical positions.
+- No duplicated charts, financial rows or explanations
+  after repeated updates.
+
+Responsive layouts were checked at:
+
+- Desktop: 1440 x 900.
+- Tablet: 768 x 1024.
+- Mobile: 390 x 844.
+
+Manual checks also confirmed readable visualizations,
+accessible financial tables, visible keyboard focus,
+normal keyboard navigation and understandable encodings
+without relying solely on color.
+
+No horizontal page overflow, duplicate HTML IDs or
+unexpected browser console errors were reported.
+
+These checks constitute practical functional and
+accessibility validation rather than comprehensive
+cross-browser or accessibility certification.
+
+### Limitations
+
+The explanatory comparison inherits the limitations of
+the underlying data, scoring model and optimization method.
+
+- FC26 ratings are game-derived assessments rather than
+  independently validated measures of real-world ability.
+- Listed market valuations are estimates rather than
+  guaranteed transfer prices.
+- The 85% ability and 15% chemistry weights are simplified
+  modeling assumptions.
+- Chemistry is a heuristic estimate of compatibility.
+- Historical teammate familiarity coverage is incomplete
+  for some players.
+- Budget efficiency may favor inexpensive squads and
+  should not be interpreted as absolute team quality.
+- The optimizer is approximate and does not guarantee
+  a globally optimal starting XI.
+- Tactical systems, managerial decisions, injuries,
+  substitutes and match-specific conditions are not
+  explicitly modeled.
+
+The weighted decomposition is an explanation of the
+project's mathematical scoring model, not a causal
+analysis of real-world soccer performance.
+
+The comparison is intended to communicate constrained
+optimization and squad-construction trade-offs rather
+than predict match outcomes.
