@@ -226,9 +226,10 @@ __marimo__/
 # CMSC471 Assignment 3 - Project-specific
 # ==========================================
 
-# Raw datasets and intermediate processing files
+# Raw Kaggle datasets. Several files exceed GitHub's 100 MB limit, so they
+# are not committed; download them from the sources listed in the README.
+# data/intermediate/ and data/processed/ are committed.
 data/raw/
-data/intermediate/
 *.zip
 
 # Trained machine learning model artifacts
@@ -245,3 +246,7 @@ Thumbs.db
 
 # Node.js dependencies (if needed later)
 node_modules/
+
+# Personal notes kept on the author's machine only
+PROJECT_CONTEXT.md
+docs/trenton_checklist.md
