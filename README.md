@@ -1,6 +1,118 @@
 # CMSC471-Assignment3-Group4
 Interactive soccer team builder using EA FC 26 player attributes, Transfermarkt market values, machine learning, and squad optimization.
 
+
+## Running the project
+
+### What you need
+
+| Tool | Version | Needed for |
+|---|---|---|
+| A modern web browser | Current Chrome, Edge, Firefox or Safari | Viewing the website |
+| Python | 3.11 or newer | Serving the website; the data pipeline and machine learning |
+| Node.js | 22 or newer | Running the JavaScript tests only |
+| Git | Any | Cloning the repository |
+
+The website loads D3 from a CDN, so it needs an internet connection. There is nothing to install for the website itself, and the processed data it reads is already in the repository.
+
+### 1. Get the code
+
+```bash
+git clone https://github.com/krisunre24/CMSC471-Assignment3-Group4.git
+cd CMSC471-Assignment3-Group4
+```
+
+### 2. Run the website
+
+Serve the folder from the project root, then open <http://localhost:8000>. The page must be served over HTTP: opening `index.html` directly from the file system will not work, because the browser blocks loading the data files.
+
+| | Command |
+|---|---|
+| **macOS / Linux** | `python3 -m http.server 8000` |
+| **Windows** | `python -m http.server 8000` (or `py -m http.server 8000`) |
+
+Press Ctrl+C in the terminal to stop the server.
+
+### 3. Set up Python (data pipeline, models and Python tests)
+
+Skip this section if you only want to run the website.
+
+**macOS**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+If importing XGBoost fails with an error mentioning `libomp`, run `brew install libomp`.
+
+**Linux**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Debian or Ubuntu you may first need `sudo apt install python3-venv`.
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+If PowerShell refuses to run the activation script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use Command Prompt and activate with `venv\Scripts\activate.bat` instead.
+
+`requirements.txt` lists the direct dependencies at pinned versions. `requirements-lock.txt` pins every package, including indirect ones, if you need an exact reproduction.
+
+### 4. Run the tests
+
+From the project root, on any operating system:
+
+```bash
+node --test "tests/*.mjs"      # JavaScript tests (Node.js 22 or newer)
+python -m pytest -q            # Python tests (virtual environment active)
+ruff check scripts tests       # Python lint
+```
+
+Keep the quotes around `"tests/*.mjs"` so that Node, not your shell, expands the pattern. That is what makes the command work on Windows.
+
+### 5. Rebuild the data (optional)
+
+The repository already contains the processed data in `data/processed/` and the intermediate files in `data/intermediate/`. You only need this section to regenerate them.
+
+The original Kaggle files are not stored here (they total 883 MB, and several exceed GitHub's 100 MB file limit). Download them from the sources listed below and place them like this:
+
+```text
+data/raw/fc26/FC26_20250921.csv
+data/raw/transfermarkt/players.csv
+data/raw/transfermarkt/player_valuations.csv
+data/raw/transfermarkt/transfers.csv
+data/raw/transfermarkt/appearances.csv
+data/raw/transfermarkt/game_lineups.csv
+```
+
+The other files in the Transfermarkt download are not used. With the virtual environment active, run these from the project root, in this order. The commands are the same on every operating system:
+
+```bash
+python -m scripts.preprocessing.match_players
+python -m scripts.preprocessing.prepare_valuations
+python -m scripts.preprocessing.prepare_transfers
+python -m scripts.preprocessing.prepare_performance
+python -m scripts.preprocessing.merge_features
+python -m scripts.ml.prepare_features
+python -m scripts.ml.xgboost_model
+python -m scripts.preprocessing.export_frontend_data
+python -m scripts.preprocessing.prepare_chemistry
+python -m scripts.preprocessing.prepare_formations
+```
+
+The whole sequence takes under a minute on a laptop. Most scripts print a validation message when they finish. Run them as modules with `python -m`, as shown, and not as `python scripts/...`, or the imports between scripts fail. The steps are described in `docs/methodology.md`.
+
 ## Visualization Problem
 
 When building a soccer team, clubs have to make difficult decisions about which players to sign and how to spend their money. Signing the highest-rated players might seem like the obvious choice, but clubs also need to stay within their budget, find players who fit their formation, and consider how well those players work together. This raises an interesting question: how can clubs build the strongest possible team with the resources they have?
@@ -59,7 +171,3 @@ The main data fields used in our visualization are summarized below, with Kylian
 The processed data is organized into separate player, transfer history, chemistry, and formation files. This structure allows the application to access the information needed for each visualization without requiring a server-side database.
 
 All underlying player and historical records originate from the two real datasets. Predicted valuations, chemistry scores, and overall team scores are calculated analytical outputs rather than artificially generated source data.
-
-## Data files in this repository
-
-The processed datasets the website loads are in `data/processed/`, and the intermediate files produced by the processing scripts are in `data/intermediate/`. The original Kaggle files (883 MB, several above GitHub's 100 MB limit) are not stored here. To rerun the processing pipeline, download them from the two sources listed above into `data/raw/fc26/` and `data/raw/transfermarkt/`. The processing steps are described in `docs/methodology.md`.
