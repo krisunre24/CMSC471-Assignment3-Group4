@@ -1425,6 +1425,185 @@
             </div>
         </section>
 
+        <!-- Compare two feasible starting XIs under identical constraints. -->
+        <section id="team-comparison" class="chapter" hidden>
+            <div class="chapter-heading">
+                <p class="eyebrow">04 / Understand the trade-offs</p>
+
+                <h2>How does your XI compare?</h2>
+
+                <p>
+                    A team of individually talented players is not
+                    necessarily the strongest or most efficient squad.
+                    Compare your decisions with the computer's alternative
+                    to understand how ability, chemistry and spending
+                    influence overall team quality.
+                </p>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Starting XI comparison</h3>
+
+                        <p class="panel-description">
+                            Both teams must contain eleven eligible players
+                            and satisfy the same formation, budget and
+                            scoring rules.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="comparison-context"
+                   data-comparison="context"></p>
+
+                <p class="comparison-status"
+                   data-comparison="status"
+                   role="status"
+                   aria-live="polite">
+                    Complete your XI and generate a recommendation
+                    to compare both teams.
+                </p>
+
+                <div data-comparison="results" hidden>
+
+                    <div class="comparison-legend">
+                        <span>
+                            <span class="comparison-swatch comparison-user"
+                                  aria-hidden="true"></span>
+                            Your XI
+                        </span>
+
+                        <span>
+                            <span class="comparison-swatch comparison-recommended"
+                                  aria-hidden="true"></span>
+                            Recommended XI
+                        </span>
+                    </div>
+
+                    <div class="comparison-grid">
+
+                        <!-- Compare bounded scores on a common scale. -->
+                        <section class="comparison-card"
+                                 aria-labelledby="comparison-quality-heading">
+
+                            <h3 id="comparison-quality-heading">
+                                Team quality and its components
+                            </h3>
+
+                            <p class="panel-description">
+                                Compare both squads on the same
+                                0-100 point scale.
+                            </p>
+
+                            <div data-comparison="ratings"></div>
+                        </section>
+
+                        <!-- Explain the weighted quality difference. -->
+                        <section class="comparison-card"
+                                 aria-labelledby="comparison-contribution-heading">
+
+                            <h3 id="comparison-contribution-heading">
+                                What explains the quality difference?
+                            </h3>
+
+                            <p class="panel-description">
+                                Ability contributes 85% of overall quality,
+                                while chemistry contributes 15%.
+                            </p>
+
+                            <div data-comparison="contributions"></div>
+
+                            <p class="comparison-chart-note">
+                                Negative contributions favor your XI.
+                                Positive contributions favor the
+                                recommended XI.
+                            </p>
+                        </section>
+
+                        <!-- Compare spending relative to the shared budget. -->
+                        <section class="comparison-card comparison-financial"
+                                 aria-labelledby="comparison-financial-heading">
+
+                            <h3 id="comparison-financial-heading">
+                                Financial comparison
+                            </h3>
+
+                            <p class="panel-description">
+                                Spending is based on listed market
+                                valuations, not model-predicted values.
+                            </p>
+
+                            <div data-comparison="spending"></div>
+
+                            <div class="comparison-table-wrapper">
+                                <table class="comparison-table">
+                                    <caption>
+                                        Financial metrics for both squads
+                                    </caption>
+
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Metric</th>
+                                            <th scope="col">Your XI</th>
+                                            <th scope="col">Recommended XI</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody data-comparison="financial-metrics">
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p class="comparison-chart-note">
+                                Budget efficiency measures quality points
+                                per &euro;100M spent. It is not a percentage
+                                or a measure of absolute team strength.
+                            </p>
+                        </section>
+                    </div>
+
+                    <!-- Explain the comparison using actual score differences. -->
+                    <section class="comparison-insights"
+                             aria-labelledby="comparison-insights-heading">
+
+                        <h3 id="comparison-insights-heading">
+                            Understanding the results
+                        </h3>
+
+                        <div class="comparison-insight-grid"
+                             data-comparison="insights"></div>
+                    </section>
+
+                    <aside class="recommendation-note">
+                        <h3>What should you take away?</h3>
+
+                        <p>
+                            Building a strong squad involves trade-offs.
+                            Higher individual ratings, stronger chemistry
+                            and greater spending do not always improve
+                            team quality together.
+                        </p>
+
+                        <p>
+                            Try replacing players in your XI and observe
+                            how the comparison changes. If you change
+                            the formation or budget, generate a new
+                            recommendation before comparing again.
+                        </p>
+
+                        <p>
+                            Team quality and chemistry are simplified
+                            heuristic scores, not predictions of real
+                            match outcomes. The optimizer is approximate
+                            and is not guaranteed to find the globally
+                            optimal squad.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="site-footer">

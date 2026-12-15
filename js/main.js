@@ -38,6 +38,14 @@ import {
     createRecommendationController
 } from "./comparison/recommendationController.js";
 
+import {
+    compareTeams
+} from "./comparison/teamComparison.js";
+
+import {
+    createTeamComparisonPanel
+} from "./comparison/teamComparisonPanel.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
@@ -147,6 +155,44 @@ function updateSelectedPlayer(state) {
 }
 
 /**
+ * Keep the explanatory comparison synchronized with both starting XIs.
+ * Comparison updates reuse existing evaluations without rerunning
+ * the optimizer or modifying either squad.
+ */
+function initializeTeamComparison(teamBuilder, recommendationController) {
+    const section = document.querySelector("#team-comparison");
+
+    const panel = createTeamComparisonPanel(section);
+
+    /** Read the latest evaluations and refresh the comparison. */
+    function updateComparison() {
+        const formation = teamBuilder.getFormation();
+        const budget = teamBuilder.getBudget();
+
+        const userEvaluation = teamBuilder.getEvaluation();
+
+        const recommendation =
+            recommendationController.getRecommendation();
+
+        const result = compareTeams(
+            userEvaluation,
+            recommendation
+        );
+
+        panel.render(result, formation, budget);
+    }
+
+    // Render the initial state before revealing the section.
+    updateComparison();
+
+    // Refresh whenever either squad's evaluation changes.
+    teamBuilder.subscribe(updateComparison);
+    recommendationController.subscribe(updateComparison);
+
+    section.hidden = false;
+}
+
+/**
  * Show the squad builder. A problem here must not take down the scouting
  * interface.
  */
@@ -175,14 +221,29 @@ async function initializeSquadBuilder(players) {
         );
 
         try {
-            createRecommendationController(
-                recommendationSection,
-                players,
-                chemistry,
-                teamBuilder
-            );
+            const recommendationController =
+                createRecommendationController(
+                    recommendationSection,
+                    players,
+                    chemistry,
+                    teamBuilder
+                );
 
             recommendationSection.hidden = false;
+
+            // Keep comparison failures isolated from the existing interfaces.
+            try {
+                initializeTeamComparison(
+                    teamBuilder,
+                    recommendationController
+                );
+
+            } catch (error) {
+                console.error(
+                    "Team comparison initialization failed:",
+                    error
+                );
+            }
 
         } catch (error) {
             console.error(
