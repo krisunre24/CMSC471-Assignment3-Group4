@@ -1771,3 +1771,436 @@ and generate a recommended starting XI.
 The recommendation should therefore be interpreted as a strong
 feasible alternative under the project's simplified model,
 rather than a definitive prediction of the best real-world team.
+
+
+---
+
+## Explanatory Team Comparison
+
+### Purpose
+
+The explanatory team comparison helps users understand why
+different starting XIs can achieve different outcomes under
+identical financial and positional constraints.
+
+Rather than simply declaring one squad stronger than another,
+the interface explains how position-adjusted ability, team
+chemistry and spending contribute to the observed differences.
+
+This supports the project's central educational objective:
+individual player quality does not necessarily translate
+into collective team quality.
+
+### Comparison Eligibility
+
+A comparison is available only when:
+
+- Both starting XIs contain eleven distinct players.
+- Both squads satisfy the shared structural and positional
+  eligibility requirements.
+- Both squads remain within the selected budget.
+- Both squads use the same formation.
+- Both squads use the same budget.
+- All required evaluation metrics are available and finite.
+
+Incomplete, structurally invalid or over-budget squads cannot
+participate in the final comparison.
+
+The interface provides explanatory status messages when a
+comparison is unavailable.
+
+Changing the formation or budget invalidates the previous
+recommendation. Users must generate a new recommendation
+under the updated constraints.
+
+Changing the user's player assignments does not require
+regenerating the recommendation when the formation and
+budget remain unchanged.
+
+### Shared Scoring Rules
+
+Both squads are evaluated using the existing shared scoring
+implementation in `js/comparison/teamScore.js`.
+
+Overall team quality is calculated as:
+
+Q = 0.85A + 0.15C
+
+where:
+
+- A is mean position-adjusted ability.
+- C is mean chemistry across the formation's evaluated links.
+- Q is overall team quality.
+
+The comparison does not introduce an alternative scoring
+model or modify the existing optimization objective.
+
+Both squads use listed market valuations as their financial
+costs. Machine-learning-predicted valuations remain
+informational and do not determine budget feasibility.
+
+### Metric Differences
+
+All comparison differences are calculated as:
+
+Difference = Recommended XI - User XI
+
+The comparison evaluates differences in:
+
+- Overall team quality.
+- Position-adjusted ability.
+- Team chemistry.
+- Total spending.
+- Remaining budget.
+- Budget utilization.
+- Budget efficiency.
+
+Calculations retain full numerical precision until values
+are formatted for presentation.
+
+A numerical tolerance of 1e-9 prevents negligible
+floating-point differences from creating artificial winners.
+
+Small meaningful differences are preserved rather than
+incorrectly presented as exact ties.
+
+### Weighted Quality Decomposition
+
+The difference in overall team quality is decomposed into
+its two weighted components:
+
+Delta A = A_recommended - A_user
+
+Delta C = C_recommended - C_user
+
+Ability contribution = 0.85 * Delta A
+
+Chemistry contribution = 0.15 * Delta C
+
+Delta Q = (0.85 * Delta A) + (0.15 * Delta C)
+
+This decomposition explains how differences in individual
+ability and chemistry contribute to the final quality
+difference under the shared scoring model.
+
+A squad with lower position-adjusted ability may achieve
+higher overall quality when its weighted chemistry
+advantage outweighs its weighted ability disadvantage.
+
+Conversely, a sufficiently large ability advantage may
+outweigh a chemistry disadvantage.
+
+Opposing contributions may also cancel, producing equal
+overall quality despite different component scores.
+
+### Visual Encodings
+
+The comparison uses coordinated quantitative visualizations
+and explanatory annotations.
+
+#### Paired Rating Bars
+
+Overall quality, position-adjusted ability and chemistry
+are displayed using paired horizontal bars.
+
+All three metrics use a common zero-based scale from
+0 to 100.
+
+The user XI is consistently represented in blue, while the
+recommended XI is represented in green.
+
+Direct numerical labels and team names supplement color,
+allowing comparisons without relying solely on color.
+
+#### Diverging Contribution Bars
+
+Weighted ability and chemistry contributions are displayed
+using horizontal diverging bars centered at zero.
+
+Negative contributions favor the user XI.
+
+Positive contributions favor the recommended XI.
+
+The net quality difference is displayed alongside the
+individual contributions.
+
+All contribution bars share a symmetric quantitative
+domain determined by the largest absolute contribution.
+
+Equal absolute values therefore produce equal bar lengths,
+regardless of direction.
+
+#### Budget-Relative Spending Bars
+
+Spending is visualized relative to the common selected
+budget.
+
+Both squads share the same financial reference scale,
+allowing users to compare budget utilization directly.
+
+The financial comparison table provides numerical values
+for spending, remaining budget, utilization and efficiency.
+
+Budget efficiency is measured as overall quality points
+per 100 million euros spent.
+
+Efficiency remains separate from overall team quality
+and is not included in the optimizer's objective.
+
+A more efficient squad is not necessarily the squad with
+the highest overall quality.
+
+### Dynamic Educational Explanations
+
+The comparison generates five explanatory insights:
+
+1. Overall quality.
+2. Ability versus chemistry.
+3. Financial trade-off.
+4. Budget efficiency.
+5. Chemistry data coverage.
+
+The explanations are generated from the actual comparison
+results rather than fixed example text.
+
+They account for situations in which:
+
+- The recommended XI achieves higher overall quality.
+- The user XI achieves higher overall quality.
+- Both squads achieve equal overall quality.
+- Ability and chemistry favor different squads.
+- Both scoring components favor the same squad.
+- Opposing weighted contributions cancel.
+- Higher quality is achieved with lower spending.
+- Higher quality requires higher spending.
+- Equal quality is achieved at different costs.
+- Budget efficiency and overall quality favor different
+  squads.
+- Historical teammate familiarity data is incomplete.
+
+The recommendation is not automatically treated as superior.
+
+When the user constructs a higher-scoring squad, the
+interface acknowledges that result and explains that the
+optimizer is approximate.
+
+### Chemistry Coverage
+
+The comparison reports historical teammate familiarity
+coverage for both squads.
+
+Unknown historical familiarity contributes no familiarity
+points under the existing chemistry model.
+
+However, unknown history is distinguished from confirmed
+zero shared starts.
+
+Incomplete historical coverage may influence the comparison
+and should be considered when interpreting chemistry scores.
+
+Even complete historical coverage does not establish that
+the chemistry heuristic accurately measures real-world
+team compatibility.
+
+### Interactive Integration
+
+The comparison subscribes to the existing squad builder
+and recommendation controller.
+
+Whenever either evaluation changes, the comparison reads
+the latest available results and updates its visualizations
+and explanatory text.
+
+The comparison does not:
+
+- Modify either starting XI.
+- Rerun the optimizer when only the user squad changes.
+- Introduce a separate scoring implementation.
+- Depend on the current scouting filters.
+- Require additional datasets or external services.
+
+The existing recommendation remains available while users
+experiment with alternative player assignments under the
+same formation and budget.
+
+### Implementation Structure
+
+The comparison is organized into separate calculation,
+presentation and integration responsibilities.
+
+`js/comparison/teamComparison.js`
+
+- Determines whether comparisons are available.
+- Calculates metric differences.
+- Calculates weighted quality contributions.
+- Determines the quality outcome.
+- Generates educational explanations.
+
+`js/comparison/teamComparisonPanel.js`
+
+- Formats numerical comparison values.
+- Prepares visualization data.
+- Calculates quantitative bar geometry.
+- Renders comparison charts and financial metrics.
+- Renders explanatory insights and availability messages.
+
+`js/main.js`
+
+- Initializes the comparison interface.
+- Connects existing squad and recommendation subscriptions.
+- Refreshes the comparison when evaluations change.
+
+`index.html`
+
+- Defines the comparison chapter and semantic containers.
+
+`css/squad.css`
+
+- Defines comparison styling, visual encodings and
+  responsive layouts.
+
+This separation allows the mathematical and explanatory
+functions to be tested independently of the browser
+and visualization rendering.
+
+### Example Comparison
+
+During browser validation, two feasible starting XIs
+were evaluated using a 4-3-3 formation and a budget of
+200 million euros.
+
+| Metric | User XI | Recommended XI |
+|---|---:|---:|
+| Overall quality | 72.20 | 80.88 |
+| Position-adjusted ability | 82.27 | 82.18 |
+| Team chemistry | 15.14 | 73.47 |
+| Spending | EUR 194.25M | EUR 177.50M |
+| Remaining budget | EUR 5.75M | EUR 22.50M |
+| Budget utilization | 97.13% | 88.75% |
+| Budget efficiency | 37.17 | 45.56 |
+
+The recommended XI had slightly lower position-adjusted
+ability but substantially higher chemistry.
+
+The weighted contributions were approximately:
+
+- Ability contribution: -0.08 points.
+- Chemistry contribution: +8.75 points.
+- Net quality difference: +8.67 points.
+
+The recommended XI also spent 16.75 million euros less.
+
+This example demonstrates that maximizing individual
+ability or spending more money does not necessarily
+maximize overall quality under the project's scoring model.
+
+Displayed values are rounded independently. Consequently,
+subtracting displayed scores may differ slightly from
+differences calculated using full-precision values.
+
+This is an illustrative comparison, not evidence that
+the recommended XI would outperform the user XI in a
+real soccer match.
+
+### Automated Testing
+
+Two dedicated unit test files were added:
+
+`tests/test_team_comparison.mjs`
+
+- 96 passing tests.
+- Covers comparison eligibility, metric differences,
+  weighted contributions, quality outcomes, educational
+  explanations, chemistry coverage and input immutability.
+
+`tests/test_team_comparison_panel.mjs`
+
+- 96 passing tests.
+- Covers numerical formatting, bounded bar widths,
+  visualization data, symmetric contribution domains,
+  diverging bar geometry, financial formatting and
+  input immutability.
+
+All 192 new comparison unit tests passed.
+
+The combined scoring, recommendation and comparison
+regression suite passed all 428 tests.
+
+The complete repository-wide regression suite also passed:
+
+- 1,153 JavaScript tests.
+- 400 Python tests.
+- 1,553 automated tests in total.
+- Zero reported failures.
+
+All 19 JavaScript source files passed syntax validation.
+
+Python linting and formatting checks passed, with all
+37 Python files already formatted.
+
+### Browser Validation
+
+Manual browser testing verified:
+
+- Correct rendering for two feasible starting XIs.
+- Appropriate messages for incomplete and over-budget squads.
+- Automatic comparison updates after player replacement.
+- Hidden comparison results after player removal.
+- Restoration of comparison results after feasibility
+  is restored.
+- Recommendation invalidation after formation or budget
+  changes.
+- Deterministic recommendation regeneration.
+- Independence from scouting filters.
+- Correct ties when both squads contain identical players
+  in identical positions.
+- No duplicated charts, financial rows or explanations
+  after repeated updates.
+
+Responsive layouts were checked at:
+
+- Desktop: 1440 x 900.
+- Tablet: 768 x 1024.
+- Mobile: 390 x 844.
+
+Manual checks also confirmed readable visualizations,
+accessible financial tables, visible keyboard focus,
+normal keyboard navigation and understandable encodings
+without relying solely on color.
+
+No horizontal page overflow, duplicate HTML IDs or
+unexpected browser console errors were reported.
+
+These checks constitute practical functional and
+accessibility validation rather than comprehensive
+cross-browser or accessibility certification.
+
+### Limitations
+
+The explanatory comparison inherits the limitations of
+the underlying data, scoring model and optimization method.
+
+- FC26 ratings are game-derived assessments rather than
+  independently validated measures of real-world ability.
+- Listed market valuations are estimates rather than
+  guaranteed transfer prices.
+- The 85% ability and 15% chemistry weights are simplified
+  modeling assumptions.
+- Chemistry is a heuristic estimate of compatibility.
+- Historical teammate familiarity coverage is incomplete
+  for some players.
+- Budget efficiency may favor inexpensive squads and
+  should not be interpreted as absolute team quality.
+- The optimizer is approximate and does not guarantee
+  a globally optimal starting XI.
+- Tactical systems, managerial decisions, injuries,
+  substitutes and match-specific conditions are not
+  explicitly modeled.
+
+The weighted decomposition is an explanation of the
+project's mathematical scoring model, not a causal
+analysis of real-world soccer performance.
+
+The comparison is intended to communicate constrained
+optimization and squad-construction trade-offs rather
+than predict match outcomes.
