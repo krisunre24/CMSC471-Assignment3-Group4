@@ -187,7 +187,7 @@ The main data fields used in our visualization are summarized below, with Kylian
 | **Predicted valuation** | Numerical | Market value estimated by the XGBoost model | €89,432,800 |
 | **Valuation gap** | Numerical | Difference between predicted and listed market values | −€90,567,200 (predicted is below listed) |
 | **Transfer history** | Array | Historical transfers, dates, clubs, and available fees | 8 records; most recent: 1 July 2024, PSG → Real Madrid, free transfer (€0 fee) |
-| **Shared stats** | Integer | Number of historical matches started together by two players | 44 (Mbappé and Federico Valverde) |
+| **Shared starts** | Integer | Number of historical matches started together by two players | 44 (Mbappé and Federico Valverde) |
 
 The processed data is organized into separate player, transfer history, chemistry, and formation files. This structure allows the application to access the information needed for each visualization without requiring a server-side database.
 
