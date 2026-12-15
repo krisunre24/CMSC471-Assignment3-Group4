@@ -1089,16 +1089,19 @@
                     <h3 id="team-score-heading">Evaluate your starting XI</h3>
 
                     <p id="team-score-completion"
+                       data-score="completion"
                        class="panel-description"></p>
 
                     <div class="team-score-primary">
                         <p>Overall team quality</p>
                         <div class="team-score-number">
-                            <strong id="team-quality-value">?</strong>
+                            <strong id="team-quality-value"
+                                    data-score="quality-value">–</strong>
                             <span>/ 100</span>
                         </div>
                         <div class="team-score-track" aria-hidden="true">
                             <div id="team-quality-bar"
+                                 data-score="quality-bar"
                                  class="team-score-fill quality-fill"></div>
                         </div>
                     </div>
@@ -1107,11 +1110,13 @@
                         <div class="team-score-metric">
                             <h4>Position-adjusted ability</h4>
                             <div class="team-score-number">
-                                <strong id="team-ability-value">?</strong>
+                                <strong id="team-ability-value"
+                                        data-score="ability-value">–</strong>
                                 <span>/ 100</span>
                             </div>
                             <div class="team-score-track" aria-hidden="true">
                                 <div id="team-ability-bar"
+                                     data-score="ability-bar"
                                      class="team-score-fill ability-fill"></div>
                             </div>
                             <p>85% of overall quality</p>
@@ -1120,11 +1125,13 @@
                         <div class="team-score-metric">
                             <h4>Team chemistry</h4>
                             <div class="team-score-number">
-                                <strong id="team-chemistry-value">?</strong>
+                                <strong id="team-chemistry-value"
+                                        data-score="chemistry-value">–</strong>
                                 <span>/ 100</span>
                             </div>
                             <div class="team-score-track" aria-hidden="true">
                                 <div id="team-chemistry-bar"
+                                     data-score="chemistry-bar"
                                      class="team-score-fill chemistry-fill"></div>
                             </div>
                             <p>15% of overall quality</p>
@@ -1133,25 +1140,30 @@
                         <div class="team-score-metric">
                             <h4>Budget efficiency</h4>
                             <div class="team-score-number">
-                                <strong id="team-efficiency-value">?</strong>
+                                <strong id="team-efficiency-value"
+                                        data-score="efficiency-value">–</strong>
                             </div>
-                            <p>Quality points per ?100M spent</p>
+                            <p>Quality points per €100M spent</p>
                         </div>
 
                         <div class="team-score-metric">
                             <h4>Budget utilization</h4>
                             <div class="team-score-number">
-                                <strong id="team-utilization-value">?</strong>
+                                <strong id="team-utilization-value"
+                                        data-score="utilization-value">–</strong>
                             </div>
-                            <p id="team-score-spending"></p>
+                            <p id="team-score-spending"
+                               data-score="spending"></p>
                         </div>
                     </div>
 
                     <p id="team-score-status"
+                       data-score="status"
                        class="team-score-status"
                        role="status"></p>
 
                     <p id="team-score-coverage"
+                       data-score="coverage"
                        class="panel-description"></p>
 
                     <p class="panel-description">
@@ -1208,6 +1220,208 @@
                         unknown history adds no points.
                     </p>
                 </div>
+            </div>
+        </section>
+
+        <!-- Computer-generated starting XI. -->
+        <section id="recommended-xi" class="chapter" hidden>
+            <div class="chapter-heading">
+                <p class="eyebrow">03 / Discover an alternative</p>
+
+                <h2>What would the computer choose?</h2>
+
+                <p>
+                    Building a strong squad requires balancing individual
+                    ability, positional suitability, team chemistry and
+                    financial constraints. Explore an alternative starting
+                    XI generated under the same formation and budget
+                    as your own team.
+                </p>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="recommendation-controls">
+                    <h3>Discover a recommended starting XI</h3>
+
+                    <p class="panel-description">
+                        The computer searches the full eligible player
+                        dataset, regardless of your scouting filters.
+                        It uses the same scoring rules and listed market
+                        valuations as your squad.
+                    </p>
+
+                    <p class="recommendation-context"
+                       data-recommendation="context"></p>
+
+                    <button type="button"
+                            class="squad-button recommendation-generate"
+                            data-recommendation="generate">
+                        Generate recommended XI
+                    </button>
+
+                    <p class="recommendation-status"
+                       data-recommendation="status"
+                       role="status"
+                       aria-live="polite"></p>
+                </div>
+
+                <div class="recommendation-results"
+                     data-recommendation="results"
+                     hidden>
+
+                    <div class="recommendation-layout">
+                        <div class="recommendation-lineup">
+                            <h3>Recommended lineup</h3>
+
+                            <p class="panel-description">
+                                Each player is evaluated using the base
+                                rating for their assigned position.
+                            </p>
+
+                            <div class="pitch-layout"
+                                 data-recommendation="pitch"></div>
+
+                            <ul class="chemistry-legend">
+                                <li>
+                                    <span class="legend-line is-weak"></span>
+                                    Weak link
+                                </li>
+                                <li>
+                                    <span class="legend-line is-strong"></span>
+                                    Strong link
+                                </li>
+                                <li>
+                                    <span class="legend-line is-unknown"></span>
+                                    Unknown history
+                                </li>
+                            </ul>
+
+                            <p class="panel-description">
+                                Dashed player outlines indicate positions
+                                outside a player's listed natural positions.
+                                This lineup is read-only and does not change
+                                your own squad.
+                            </p>
+                        </div>
+
+                        <section class="team-score-panel recommendation-score"
+                                 data-recommendation="score"
+                                 aria-labelledby="recommendation-score-heading">
+
+                            <h3 id="recommendation-score-heading">
+                                Recommended team scores
+                            </h3>
+
+                            <p data-score="completion"
+                               class="panel-description"></p>
+
+                            <div class="team-score-primary">
+                                <p>Overall team quality</p>
+
+                                <div class="team-score-number">
+                                    <strong data-score="quality-value">–</strong>
+                                    <span>/ 100</span>
+                                </div>
+
+                                <div class="team-score-track"
+                                     aria-hidden="true">
+                                    <div data-score="quality-bar"
+                                         class="team-score-fill quality-fill">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="team-score-grid">
+                                <div class="team-score-metric">
+                                    <h4>Position-adjusted ability</h4>
+
+                                    <div class="team-score-number">
+                                        <strong data-score="ability-value">–</strong>
+                                        <span>/ 100</span>
+                                    </div>
+
+                                    <div class="team-score-track"
+                                         aria-hidden="true">
+                                        <div data-score="ability-bar"
+                                             class="team-score-fill ability-fill">
+                                        </div>
+                                    </div>
+
+                                    <p>85% of overall quality</p>
+                                </div>
+
+                                <div class="team-score-metric">
+                                    <h4>Team chemistry</h4>
+
+                                    <div class="team-score-number">
+                                        <strong data-score="chemistry-value">–</strong>
+                                        <span>/ 100</span>
+                                    </div>
+
+                                    <div class="team-score-track"
+                                         aria-hidden="true">
+                                        <div data-score="chemistry-bar"
+                                             class="team-score-fill chemistry-fill">
+                                        </div>
+                                    </div>
+
+                                    <p>15% of overall quality</p>
+                                </div>
+
+                                <div class="team-score-metric">
+                                    <h4>Budget efficiency</h4>
+
+                                    <div class="team-score-number">
+                                        <strong data-score="efficiency-value">–</strong>
+                                    </div>
+
+                                    <p>Quality points per €100M spent</p>
+                                </div>
+
+                                <div class="team-score-metric">
+                                    <h4>Budget utilization</h4>
+
+                                    <div class="team-score-number">
+                                        <strong data-score="utilization-value">–</strong>
+                                    </div>
+
+                                    <p data-score="spending"></p>
+                                </div>
+                            </div>
+
+                            <p data-score="status"
+                               class="team-score-status"></p>
+
+                            <p data-score="coverage"
+                               class="panel-description"></p>
+                        </section>
+                    </div>
+                </div>
+
+                <aside class="recommendation-note">
+                    <h3>How does the computer decide?</h3>
+
+                    <p>
+                        The optimizer uses beam search followed by local
+                        search to find a strong feasible starting XI.
+                        Overall team quality combines 85% position-adjusted
+                        ability and 15% team chemistry.
+                    </p>
+
+                    <p>
+                        The recommendation must contain eleven distinct
+                        players, respect goalkeeper eligibility and stay
+                        within the selected budget. Spending the entire
+                        budget is not required.
+                    </p>
+
+                    <p>
+                        This is an approximate solution, not a guaranteed
+                        global optimum. The scoring weights are simplified
+                        modeling assumptions, and the recommendation does
+                        not predict real match performance.
+                    </p>
+                </aside>
             </div>
         </section>
 

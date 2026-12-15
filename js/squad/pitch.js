@@ -148,10 +148,17 @@ function drawMarkings(svg) {
  *
  * Filled markers can be dragged. canDrop(from, to) says whether a drop is
  * allowed, and onDrop(from, to) is called when a marker lands on a slot.
+ * Set readOnly to true to display a squad without editing interactions.
  */
 export function createPitch(
     container,
-    { onSlotSelect, onLinkSelect, canDrop, onDrop } = {}
+    {
+        onSlotSelect,
+        onLinkSelect,
+        canDrop,
+        onDrop,
+        readOnly = false
+    } = {}
 ) {
     const root = d3.select(container);
 
@@ -159,6 +166,7 @@ export function createPitch(
 
     const svg = root.append("svg")
         .attr("class", "pitch-svg")
+        .classed("is-read-only", readOnly)
         .attr("viewBox", [
             -PITCH_PADDING,
             -PITCH_PADDING,
@@ -304,7 +312,7 @@ export function createPitch(
         const hits = groups.select(".link-hit");
 
         setEnds(hits);
-        hits.on("click", (event, item) => {
+        hits.on("click", readOnly ? null : (event, item) => {
             if (item.link) {
                 onLinkSelect?.(item.key);
             }
@@ -341,10 +349,14 @@ export function createPitch(
             .join(enter => {
                 const group = enter.append("g")
                     .attr("class", "pitch-slot")
-                    .attr("role", "button")
-                    .attr("tabindex", 0)
-                    .attr("transform", getTransform)
-                    .call(drag);
+                    .attr("role", readOnly ? "img" : "button")
+                    .attr("tabindex", readOnly ? null : 0)
+                    .attr("transform", getTransform);
+
+                // Only the editable pitch supports dragging players.
+                if (!readOnly) {
+                    group.call(drag);
+                }
 
                 group.append("circle")
                     .attr("r", SLOT_RADIUS);
@@ -368,7 +380,9 @@ export function createPitch(
             .classed("is-selected", slot => slot.slot_id === selectedSlotId)
             .classed("is-filled", slot => squad.has(slot.slot_id))
             .classed("is-out-of-position", isOutOfPosition)
-            .attr("aria-pressed", slot => slot.slot_id === selectedSlotId)
+            .attr("aria-pressed", slot =>
+                readOnly ? null : slot.slot_id === selectedSlotId
+            )
             .attr("aria-label", slot => {
                 const player = squad.get(slot.slot_id);
                 const position =
@@ -381,8 +395,10 @@ export function createPitch(
                 return `${position}, ${player.short_name}`
                     + (isOutOfPosition(slot) ? ", out of position" : "");
             })
-            .on("click", (event, slot) => onSlotSelect?.(slot))
-            .on("keydown", (event, slot) => {
+            .on("click", readOnly ? null : (event, slot) => {
+                onSlotSelect?.(slot);
+            })
+            .on("keydown", readOnly ? null : (event, slot) => {
                 if (event.key === "Enter" || event.key === " ") {
                     // Stop the space bar from scrolling the page.
                     event.preventDefault();

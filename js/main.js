@@ -34,6 +34,10 @@ import {
     createTeamBuilder
 } from "./squad/teamBuilder.js";
 
+import {
+    createRecommendationController
+} from "./comparison/recommendationController.js";
+
 const DATA_PATHS = {
     players: "./data/processed/players.json",
     metadata: "./data/processed/metadata.json",
@@ -155,8 +159,37 @@ async function initializeSquadBuilder(players) {
             d3.json(DATA_PATHS.chemistry)
         ]);
 
-        createTeamBuilder(section, players, formations, chemistry);
+        // Retain the team builder to share its formation and budget.
+        const teamBuilder = createTeamBuilder(
+            section,
+            players,
+            formations,
+            chemistry
+        );
+
         section.hidden = false;
+
+        // Initialize recommendations using the already-loaded datasets.
+        const recommendationSection = document.querySelector(
+            "#recommended-xi"
+        );
+
+        try {
+            createRecommendationController(
+                recommendationSection,
+                players,
+                chemistry,
+                teamBuilder
+            );
+
+            recommendationSection.hidden = false;
+
+        } catch (error) {
+            console.error(
+                "Recommendation initialization failed:",
+                error
+            );
+        }
 
     } catch (error) {
         console.error("Squad builder initialization failed:", error);

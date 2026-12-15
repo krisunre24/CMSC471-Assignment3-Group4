@@ -1465,3 +1465,309 @@ strategies, playing styles or player-specific tactical responsibilities.
 
 More sophisticated tactical compatibility modeling is reserved for
 future work.
+
+
+## Computer-Recommended Starting XI
+
+### Purpose
+
+The recommended XI provides an alternative solution to the squad
+construction problem. It demonstrates how individual player ability,
+positional suitability, team chemistry, and financial constraints
+interact when constructing a complete starting lineup.
+
+The recommendation uses the same formation, budget, eligible player
+population, and scoring rules as the user's manually constructed squad.
+
+### Optimization Objective and Constraints
+
+The optimizer maximizes overall team quality:
+
+Q = 0.85A + 0.15C
+
+where A is mean position-adjusted ability and C is mean chemistry
+across the formation's neighboring position links.
+
+The optimization problem is subject to the following constraints:
+
+- Exactly eleven distinct players must be assigned.
+- Every formation slot must contain one eligible player.
+- Goalkeepers may only occupy goalkeeper positions.
+- Outfield players may only occupy outfield positions.
+- Each player must have a valid base rating for the assigned position.
+- Total listed market valuation must not exceed the selected budget.
+- All candidates must belong to the eligible frontend player population.
+
+Listed market valuations determine squad costs. Machine learning
+predictions are not used as transfer prices.
+
+Budget efficiency is reported separately and is not part of the
+optimization objective. The optimizer does not receive additional
+points for spending the entire budget or retaining unused funds.
+
+### Optimization Algorithm
+
+The production optimizer implements beam search followed by local
+search, based on the experiments described in
+[optimization_research.md](optimization_research.md).
+
+The main search procedure consists of the following stages:
+
+1. Construct eligible candidate pools for each formation position.
+2. Reduce candidate pools using price-rating frontier selection.
+3. Include eligible clubmates of neighboring assigned players to
+   preserve potentially valuable chemistry combinations.
+4. Calculate a lower bound on the minimum required squad cost.
+5. Construct an inexpensive feasible starting squad when possible.
+6. Use beam search to explore promising partial lineups.
+7. Select the stronger feasible starting solution.
+8. Improve the lineup through single-player and two-player
+   replacements.
+9. Independently validate the final recommendation using the shared
+   squad evaluation function.
+
+The default beam width is 300, the default frontier limit is 8,
+and local search is limited to 100 iterations.
+
+Candidate ordering and tie handling are deterministic. Repeated
+execution with identical inputs produces the same recommendation.
+
+The optimizer distinguishes between insufficient players,
+insufficient budget, unsuccessful search, and invalid results.
+An unsuccessful heuristic search is not presented as proof that
+no feasible squad exists.
+
+### Shared Scoring and Validation
+
+The recommendation uses the same evaluation implementation as the
+manual squad builder.
+
+The final evaluation reports:
+
+- Overall team quality.
+- Position-adjusted ability.
+- Team chemistry.
+- Budget efficiency.
+- Budget utilization.
+- Total spending and remaining budget.
+- Formation completion and feasibility.
+- Chemistry link coverage and unknown historical familiarity.
+
+Using a shared evaluation function prevents inconsistent scoring
+between manually constructed and computer-generated squads.
+
+### Web Worker Architecture
+
+Optimization runs in a separate browser Web Worker rather than
+blocking the main application thread.
+
+The recommendation controller prepares a reduced player dataset
+containing only the attributes required by the optimizer:
+
+- Canonical player ID.
+- Goalkeeper eligibility.
+- Listed market valuation.
+- Base position ratings.
+- Club, league, and nationality identifiers.
+
+The worker also receives historical chemistry data and constructs
+its familiarity index during initialization.
+
+Each optimization request includes the current formation, budget,
+and a request identifier. Successful responses contain formation
+slot IDs and recommended player IDs rather than complete player
+records.
+
+The main application reconstructs the recommendation using the
+original player records and independently checks its feasibility
+before displaying the result.
+
+Request identifiers and constraint tracking prevent outdated
+recommendations from being displayed after the formation or budget
+changes.
+
+### Visual Design and Interaction
+
+The recommendation interface includes:
+
+- Current formation and budget information.
+- An explicit recommendation generation button.
+- Loading, success, and failure messages.
+- A read-only formation pitch.
+- Chemistry links between neighboring positions.
+- Position-adjusted player ratings.
+- Dashed outlines for non-natural position assignments.
+- Overall quality, ability, and chemistry rating bars.
+- Budget efficiency, utilization, and spending information.
+- Explanatory notes describing the optimization procedure and its
+  limitations.
+
+The interface reuses the existing pitch and scoring components.
+Both scoring panels use container-scoped data attributes so that
+their visualizations remain independent.
+
+The recommended lineup and scoring panel appear side by side on
+larger screens and stack vertically on smaller screens.
+
+### State and Constraint Synchronization
+
+Recommendations are generated explicitly rather than automatically
+after every interaction.
+
+Changing the formation or budget invalidates the existing
+recommendation. The user can then generate a new lineup under
+the updated constraints.
+
+Changes to the user's manually constructed squad do not modify
+the recommended lineup when the formation and budget remain
+unchanged.
+
+Scouting filters do not restrict the optimizer. Recommendations
+always search the full eligible player population.
+
+### Implementation
+
+The primary implementation files are:
+
+- `js/comparison/optimizer.js`: Production optimization algorithm.
+- `js/comparison/optimizerWorker.js`: Background optimization.
+- `js/comparison/recommendationController.js`: Request management,
+  constraint synchronization, result validation, and visualization.
+- `js/comparison/teamScore.js`: Shared squad evaluation.
+- `js/comparison/teamScorePanel.js`: Reusable scoring visualization.
+- `js/squad/pitch.js`: Editable and read-only pitch rendering.
+- `js/main.js`: Application initialization and component integration.
+- `index.html`: Recommendation interface structure.
+- `css/squad.css`: Recommendation layout and responsive styling.
+
+The implementation uses JavaScript, D3.js, HTML, CSS, and native
+browser Web Workers. No additional runtime dependency or backend
+service is required.
+
+### Production Benchmark Results
+
+The production optimizer was evaluated using 9,086 eligible
+players, six formations, and five budget levels.
+
+| Benchmark characteristic | Result |
+|---|---:|
+| Eligible players | 9,086 |
+| Formations | 6 |
+| Budget levels | 5 |
+| Benchmark scenarios | 30 |
+| Feasible recommendations | 30/30 |
+| Quality matches against research implementation | 30/30 |
+| Mean overall team quality | 80.9923 |
+| Median production runtime | 657.4 ms |
+| Maximum observed production runtime | 841.3 ms |
+
+Runtime measurements were collected locally using Node.js and
+include production optimizer preprocessing and final evaluation.
+They should not be interpreted as guaranteed browser runtimes.
+
+Additional benchmark checks covered insufficient budgets,
+minimum-cost feasibility, supported budget endpoints, and
+deterministic behavior.
+
+### Validation and Testing
+
+Focused automated testing includes:
+
+- 73 production optimizer tests.
+- 37 recommendation controller helper-function tests.
+- Independent verification of squad feasibility and scoring.
+- Candidate eligibility and frontier selection.
+- Budget and formation validation.
+- Duplicate player prevention.
+- Deterministic recommendations.
+- Preservation of original player data.
+- Recommendation reconstruction and constraint tracking.
+
+The complete repository regression checks produced the following
+results:
+
+| Validation | Result |
+|---|---:|
+| JavaScript tests | 961/961 passed |
+| Python tests | 400/400 passed |
+| Combined automated tests | 1,361 passed |
+| JavaScript source syntax checks | 18/18 passed |
+| Python linting | Passed |
+| Python formatting | 37/37 files formatted |
+| Production benchmark scenarios | 30/30 passed |
+| Manual browser checks | 21/21 passed |
+
+Manual browser validation covered recommendation generation,
+read-only pitch behavior, user squad independence, deterministic
+results, budget and formation synchronization, scouting filter
+independence, loading states, rapid interactions, stale request
+handling, and supported budget endpoints.
+
+Responsive testing covered desktop (1440 x 900), tablet
+(768 x 1024), and mobile (390 x 844) layouts.
+
+Targeted accessibility testing covered keyboard navigation,
+visible focus, read-only marker behavior, and reduced-motion
+preferences.
+
+### Reproduction
+
+Run the focused recommendation tests from the repository root:
+
+```bash
+node --test tests/test_recommended_xi.mjs
+node --test tests/test_recommendation_controller.mjs
+```
+
+Run the complete automated test suites:
+
+```bash
+node --test tests/*.mjs
+python -m pytest -q
+```
+
+With the required processed datasets available, reproduce the
+production optimization benchmark:
+
+```bash
+node scripts/research/benchmark_production.mjs
+```
+
+Serve the website locally:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`, select a formation and budget,
+and generate a recommended starting XI.
+
+### Limitations
+
+- Beam search and local search are approximate optimization
+  methods and do not guarantee a globally optimal lineup.
+- Candidate reduction and bounded search can exclude potentially
+  stronger feasible combinations.
+- Increasing the available budget does not guarantee a higher
+  quality result from the heuristic search.
+- The minimum-cost bound is a lower bound and may not represent
+  an attainable assignment for every possible candidate dataset.
+- The scoring weights are modeling assumptions rather than
+  empirically validated predictors of match performance.
+- Players may occupy non-natural outfield positions when they
+  have valid ratings for those positions.
+- Missing historical familiarity contributes no familiarity
+  points, potentially disadvantaging players with limited
+  historical coverage.
+- Listed market valuations are estimates rather than guaranteed
+  transfer prices.
+- Local benchmark runtimes may differ across browsers, devices,
+  and hardware configurations.
+- Automated controller tests cover core helper functions;
+  browser lifecycle behavior was evaluated through manual testing.
+- Accessibility testing is targeted and does not establish
+  comprehensive accessibility compliance.
+
+The recommendation should therefore be interpreted as a strong
+feasible alternative under the project's simplified model,
+rather than a definitive prediction of the best real-world team.
