@@ -1,6 +1,23 @@
 # CMSC471-Assignment3-Group4
 Interactive soccer team builder using EA FC 26 player attributes, Transfermarkt market values, machine learning, and squad optimization.
 
+## Table of contents
+
+- [Running the project](#running-the-project)
+  - [What you need](#what-you-need)
+  - [1. Get the code](#1-get-the-code)
+  - [2. Run the website](#2-run-the-website)
+  - [3. Set up Python (data pipeline, models and Python tests)](#3-set-up-python-data-pipeline-models-and-python-tests)
+    - [macOS](#macos)
+    - [Linux](#linux)
+    - [Windows (PowerShell)](#windows-powershell)
+  - [4. Run the tests](#4-run-the-tests)
+  - [5. Rebuild the data (optional)](#5-rebuild-the-data-optional)
+- [Visualization Problem](#visualization-problem)
+- [Dataset Description](#dataset-description)
+  - [Data Sources](#data-sources)
+  - [Data Transformations](#data-transformations)
+  - [Dataset Size and Schema](#dataset-size-and-schema)
 
 ## Running the project
 
@@ -37,7 +54,7 @@ Press Ctrl+C in the terminal to stop the server.
 
 Skip this section if you only want to run the website.
 
-**macOS**
+#### macOS
 
 ```bash
 python3 -m venv venv
@@ -47,7 +64,7 @@ pip install -r requirements.txt
 
 If importing XGBoost fails with an error mentioning `libomp`, run `brew install libomp`.
 
-**Linux**
+#### Linux
 
 ```bash
 python3 -m venv venv
@@ -57,7 +74,7 @@ pip install -r requirements.txt
 
 On Debian or Ubuntu you may first need `sudo apt install python3-venv`.
 
-**Windows (PowerShell)**
+#### Windows (PowerShell)
 
 ```powershell
 py -m venv venv
